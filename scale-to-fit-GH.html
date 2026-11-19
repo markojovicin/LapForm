@@ -1,0 +1,372 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<title>Scale to FIT</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
+<style>
+/* Layout: black icon rail on the left (top bar on phones), white work area with a compact multi-column field grid, blue primary action */
+:root{
+  --rail:#111111; --rail-ink:#ffffff; --page:#f2f2f2; --surface:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#d9d9d9; --field:#ffffff; --chip:#e9e9e9; --blue:#1565d8; --blue-hover:#0f52b5; --blue-soft:#e8f0fc; --warn:#c0392b; --warn-soft:#fdecea;
+  --font:"Open Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+html,body{background:var(--page)}
+body{color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.45}
+.shell{display:flex;min-height:100%}
+.rail{background:var(--rail);color:var(--rail-ink);width:64px;flex:none;display:flex;flex-direction:column;align-items:center;padding-block:14px;gap:10px}
+.rail .logo{margin-bottom:8px}
+.rail{position:sticky;top:0;height:100vh;box-sizing:border-box;align-self:flex-start}
+.logo{width:30px;height:30px}
+.rail svg{display:block}
+.rbtn{all:unset;box-sizing:border-box;width:52px;padding:8px 0 6px;border-radius:6px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#cfcfcf;cursor:pointer;font:600 10px var(--font);letter-spacing:.02em;text-decoration:none}
+.rbtn:hover{background:#2a2a2a;color:#fff}
+.rbtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.rail .support{margin-top:auto;color:#ffd27a}
+.rail .support:hover{color:#ffe2a6}
+.foot{border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--muted)}
+.foot{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.foot a{color:var(--blue);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.foot a:hover{text-decoration:underline}
+.rbtn[aria-disabled="true"]{opacity:.35;cursor:not-allowed}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{background:var(--surface);border-bottom:1px solid var(--line);height:56px;display:flex;align-items:center;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));gap:12px}
+.topbar .crumb{color:var(--muted);font-size:13px}
+.content{background:var(--surface);margin:0 auto;width:100%;max-width:1100px;box-sizing:border-box;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));padding-block:24px 40px;display:flex;flex-direction:column;gap:18px;flex:1}
+h1{font-weight:300;font-size:34px;margin:0;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:2px 0 0;max-width:70ch}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#mstatus{display:none;font-size:13px;color:var(--muted)}
+#mstatus.ok{color:var(--blue)} #mstatus.err{color:var(--warn)}
+.toolbar .status{flex:1;min-width:180px;color:var(--muted);font-size:13px;text-align:right}
+.status.ok{color:var(--blue)} .status.err{color:var(--warn)}
+button{font:600 15px var(--font);border-radius:4px;padding:10px 18px;cursor:pointer;border:0;background:var(--chip);color:var(--ink)}
+button:hover{background:#dedede}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button.primary{background:var(--blue);color:#fff}
+button.primary:hover{background:var(--blue-hover)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.link{background:transparent;color:var(--muted);font-weight:400;font-size:13px;padding:4px 8px}
+button.link:hover{color:var(--warn);background:transparent}
+.entry{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.entry-head{display:flex;align-items:baseline;gap:10px}
+.entry-head h2{font-weight:400;font-size:20px;margin:0;flex:1;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px 12px}
+label{display:block;font-size:12px;color:var(--muted)}
+input{display:block;margin-top:3px;width:100%;box-sizing:border-box;min-width:0;font:400 16px var(--font);font-variant-numeric:tabular-nums;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:7px 9px}
+input:focus{outline:2px solid var(--blue);outline-offset:-1px;border-color:var(--blue)}
+input::placeholder{color:#b3b3b3}
+input.bad{border-color:var(--warn);background:var(--warn-soft)}
+.msg{font-size:12px;color:var(--muted);margin:0;min-height:1em}
+.msg.warn{color:var(--warn)}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px}
+.stat{border-top:1px solid var(--line);padding-top:6px;min-width:70px}
+.stat b{display:block;font-weight:300;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat span{font-size:12px;color:var(--muted)}
+.help{border-top:1px solid var(--line);padding-top:12px}
+.help summary{cursor:pointer;font-size:16px}
+.help ol{margin:10px 0 0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px}
+.help p{color:var(--muted);font-size:13px;margin:10px 0 0;max-width:80ch}
+.help a{color:var(--blue)}
+.hrow{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-top:12px}
+.hrow label{width:128px}
+.hrow p{margin:0;flex:1;min-width:200px}
+@media (max-width:640px){
+  .shell{flex-direction:column}
+  .rail{width:auto;height:auto;align-self:stretch;flex-direction:row;justify-content:space-between;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));gap:4px;position:sticky;top:0;z-index:5}
+  .rail .logo{margin:0 6px 0 0;width:26px;height:26px}
+  .rbtn{flex:1;width:auto}
+  .rail .support{margin-top:0}
+  .stats{display:none}
+  .content{padding-block:14px 28px;gap:12px}
+  .toolbar{display:none}
+  .msg:empty{display:none}
+  .topbar{display:none}
+  .content{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  h1{font-size:24px}
+  .sub{font-size:13px}
+  #mstatus{display:block!important}
+  #mstatus{display:none;font-size:13px;color:var(--muted)}
+#mstatus.ok{color:var(--blue)} #mstatus.err{color:var(--warn)}
+.toolbar .status{text-align:left;flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="shell">
+  <nav class="rail" aria-label="Actions">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M10 14a6 6 0 0 1 12 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M16 14l3-3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <button type="button" class="rbtn" id="r-dl" title="Download FIT" aria-label="Download FIT"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Download</span></button>
+    <button type="button" class="rbtn" id="r-add" title="Add weigh-in" aria-label="Add weigh-in"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>Add</span></button>
+    <a class="rbtn" href="https://connect.garmin.com/modern/import-data" target="_blank" rel="noopener" title="Open Garmin Connect Import Data" aria-label="Open Garmin Connect Import Data"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18H6a4 4 0 0 1-.6-8A6 6 0 0 1 17 8.5 4.5 4.5 0 0 1 18 18h-1M12 20v-8m0 0l-3 3m3-3l3 3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Import</span></a>
+    <button type="button" class="rbtn" id="r-help" title="How it works" aria-label="How it works"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6V14M12 17.5v.01" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Help</span></button>
+    <a class="rbtn support" href="https://ko-fi.com/markojovicin" target="_blank" rel="noopener" title="Support on Ko-fi" aria-label="Support on Ko-fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v2M12 3.5v2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Support</span></a>
+  </nav>
+  <div class="main">
+    <div class="topbar"><span class="crumb">Health Stats › Weight › Manual entry</span></div>
+    <main class="content">
+      <header>
+        <h1>Scale to FIT</h1>
+        <p class="sub">Huawei scale readings → .fit file for Garmin Connect import.</p>
+      </header>
+
+      <div id="mstatus" aria-live="polite"></div>
+      <div class="stats" id="stats" aria-live="polite"></div>
+
+      <div class="toolbar">
+        <button id="dl" class="primary" type="button">Download FIT</button>
+        <button id="add" type="button">Add Weigh-in</button>
+        <span id="status" class="status">Enter at least the weight.</span>
+      </div>
+
+      <div id="list" style="display:flex;flex-direction:column;gap:14px"></div>
+
+      <details class="help" id="help">
+        <summary>How to import into Garmin Connect</summary>
+        <p style="margin-top:8px">The file is built in your browser; nothing is sent anywhere. Grey numbers in empty fields are an example (17 Nov reading).</p>
+        <ol>
+          <li>Click <b>Download FIT</b>.</li>
+          <li>On a computer, open <a href="https://connect.garmin.com/modern/import-data" target="_blank" rel="noopener">connect.garmin.com → Import Data</a> (the phone app has no import).</li>
+          <li>Drop the file in and click <b>Import Data</b>. The reading shows up under Health Stats → Weight.</li>
+        </ol>
+        <p>Importing a reading with the same date and time replaces the existing one, and empty fields get cleared, so fix a mistake by importing the same time again. Metabolic age and protein are left out on purpose: Garmin shows the first as a nonsense number and doesn't accept the second.</p>
+        <div class="hrow">
+          <label for="height">Height for BMI (cm)<input id="height" inputmode="decimal" value="176"></label>
+          <p class="msg">BMI is calculated if left empty. Skeletal muscle is estimated as 0.574 × total muscle if you only enter total muscle.</p>
+        </div>
+      </details>
+      <footer class="foot"><span>Made by Marko Jovicin</span>
+        <a href="https://ko-fi.com/markojovicin" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zM16 10h1.5a2.5 2.5 0 0 1 0 5H16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Buy me a coffee</a>
+        <a href="https://www.instagram.com/marko.jovicin/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2.2" fill="none"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2.2" fill="none"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Instagram</a>
+        <a href="https://www.strava.com/athletes/147837433" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l6-12 4 8M14 16l3-6 3 10" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Strava</a></footer>
+    </main>
+  </div>
+</div>
+
+<template id="tpl">
+  <section class="entry">
+    <div class="entry-head"><h2>Weigh-in</h2><button type="button" class="link rm">Remove</button></div>
+    <div class="grid">
+      <label>Date<input type="date" data-k="d"></label>
+      <label>Time<input type="time" data-k="t"></label>
+      <label>Weight (kg)<input data-k="weight" inputmode="decimal" placeholder="70.6"></label>
+      <label>Body Fat (%)<input data-k="fat" inputmode="decimal" placeholder="17.9"></label>
+      <label>Body Water (%)<input data-k="water" inputmode="decimal" placeholder="56.6"></label>
+      <label>Bone Mass (kg)<input data-k="bone" inputmode="decimal" placeholder="3.0"></label>
+      <label>Skeletal Muscle (kg)<input data-k="muscle" inputmode="decimal" placeholder="32.0"></label>
+      <label>Total Muscle (kg)<input data-k="musTotal" inputmode="decimal" placeholder="optional"></label>
+      <label>Visceral Fat (1–59)<input data-k="visceral" inputmode="numeric" placeholder="8"></label>
+      <label>BMR (kcal/day)<input data-k="bmr" inputmode="numeric" placeholder="1596"></label>
+      <label>BMI<input data-k="bmi" inputmode="decimal" placeholder="auto"></label>
+    </div>
+    <p class="msg"></p>
+  </section>
+</template>
+<script>
+// ---- FIT weight-scale encoder (pure, no DOM) ----
+const FIT_EPOCH = 631065600; // 1989-12-31T00:00:00Z
+const CRC_T = [0x0000,0xCC01,0xD801,0x1400,0xF001,0x3C00,0x2800,0xE401,0xA001,0x6C00,0x7800,0xB401,0x5000,0x9C01,0x8801,0x4400];
+function fitCrc(bytes, crc = 0) {
+  for (const b of bytes) {
+    let t = CRC_T[crc & 0xF]; crc = (crc >> 4) & 0x0FFF; crc = crc ^ t ^ CRC_T[b & 0xF];
+    t = CRC_T[crc & 0xF]; crc = (crc >> 4) & 0x0FFF; crc = crc ^ t ^ CRC_T[(b >> 4) & 0xF];
+  }
+  return crc;
+}
+// weight_scale (global 30) fields: [defNum, size, baseType, scale]
+const WS_FIELDS = {
+  weight:      [0, 2, 0x84, 100],
+  fat:         [1, 2, 0x84, 100],
+  water:       [2, 2, 0x84, 100],
+  bone:        [4, 2, 0x84, 100],
+  muscle:      [5, 2, 0x84, 100],
+  bmr:         [7, 2, 0x84, 4],
+  physique:    [8, 1, 0x02, 1],
+  visceral:    [11, 1, 0x02, 1],
+  bmi:         [13, 2, 0x84, 10],
+};
+const FIELD_ORDER = ['weight','fat','water','bone','muscle','bmr','physique','visceral','bmi'];
+
+function toFitTime(date) { return Math.round(date.getTime() / 1000) - FIT_EPOCH; }
+
+// records: [{date: Date, weight, fat, water, bone, muscle, bmr, visceral, bmi, physique}] (numbers or null)
+function buildWeightFit(records, now = new Date()) {
+  const body = [];
+  const u8 = v => body.push(v & 0xFF);
+  const u16 = v => { body.push(v & 0xFF, (v >> 8) & 0xFF); };
+  const u32 = v => { body.push(v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF); };
+
+  // file_id definition (local 0, global 0)
+  body.push(0x40, 0, 0); u16(0); body.push(5);
+  body.push(0,1,0x00, 1,2,0x84, 2,2,0x84, 3,4,0x8C, 4,4,0x86);
+  // file_id data
+  body.push(0x00); u8(9); u16(255); u16(0);
+  u32((Math.floor(Math.random() * 0x7FFFFFFE) + 1) >>> 0); u32(toFitTime(now));
+
+  const sorted = [...records].sort((a, b) => a.date - b.date);
+  for (const r of sorted) {
+    const present = FIELD_ORDER.filter(k => r[k] != null && !Number.isNaN(r[k]));
+    // definition: local 0, global 30
+    body.push(0x40, 0, 0); u16(30); body.push(1 + present.length);
+    body.push(253, 4, 0x86);
+    for (const k of present) { const [n, s, bt] = WS_FIELDS[k]; body.push(n, s, bt); }
+    // data
+    body.push(0x00); u32(toFitTime(r.date));
+    for (const k of present) {
+      const [, s, , scale] = WS_FIELDS[k];
+      const raw = Math.round(r[k] * scale);
+      if (s === 1) u8(raw); else u16(raw);
+    }
+  }
+
+  const header = [14, 0x20, 0, 0, 0, 0, 0, 0, 0x2E, 0x46, 0x49, 0x54, 0, 0]; // proto 2.0
+  const prof = 2132; header[2] = prof & 0xFF; header[3] = prof >> 8;
+  const n = body.length;
+  header[4] = n & 0xFF; header[5] = (n >> 8) & 0xFF; header[6] = (n >> 16) & 0xFF; header[7] = (n >> 24) & 0xFF;
+  const hc = fitCrc(header.slice(0, 12)); header[12] = hc & 0xFF; header[13] = hc >> 8;
+  const all = new Uint8Array(14 + n + 2);
+  all.set(header, 0); all.set(body, 14);
+  const fc = fitCrc(all.subarray(0, 14 + n));
+  all[14 + n] = fc & 0xFF; all[15 + n] = fc >> 8;
+  return all;
+}
+
+// ---- minimal ZIP (store, one file) ----
+const CRC32_T = (() => { const t = new Uint32Array(256); for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[i] = c >>> 0; } return t; })();
+function crc32(b) { let c = 0xFFFFFFFF; for (const x of b) c = CRC32_T[(c ^ x) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipOne(name, data, when = new Date()) {
+  const nm = new TextEncoder().encode(name);
+  const crc = crc32(data), sz = data.length;
+  const dt = ((when.getFullYear() - 1980) << 9) | ((when.getMonth() + 1) << 5) | when.getDate();
+  const tm = (when.getHours() << 11) | (when.getMinutes() << 5) | (when.getSeconds() >> 1);
+  const out = [];
+  const w16 = v => out.push(v & 0xFF, (v >> 8) & 0xFF);
+  const w32 = v => out.push(v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF);
+  w32(0x04034b50); w16(20); w16(0); w16(0); w16(tm); w16(dt); w32(crc); w32(sz); w32(sz); w16(nm.length); w16(0);
+  out.push(...nm); const dataOff = out.length;
+  const cdStart = dataOff + sz;
+  const cd = [];
+  const c16 = v => cd.push(v & 0xFF, (v >> 8) & 0xFF);
+  const c32 = v => cd.push(v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF);
+  c32(0x02014b50); c16(20); c16(20); c16(0); c16(0); c16(tm); c16(dt); c32(crc); c32(sz); c32(sz); c16(nm.length); c16(0); c16(0); c16(0); c16(0); c32(0); c32(0);
+  cd.push(...nm);
+  const end = [];
+  const e16 = v => end.push(v & 0xFF, (v >> 8) & 0xFF);
+  const e32 = v => end.push(v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF);
+  e32(0x06054b50); e16(0); e16(0); e16(1); e16(1); e32(cd.length); e32(cdStart); e16(0);
+  const res = new Uint8Array(cdStart + cd.length + end.length);
+  res.set(out, 0); res.set(data, dataOff); res.set(cd, cdStart); res.set(end, cdStart + cd.length);
+  return res;
+}
+if (typeof module !== 'undefined') module.exports = { buildWeightFit, zipOne, fitCrc };
+const RANGES = {weight:[25,250],fat:[2,70],water:[20,80],bone:[0.5,10],muscle:[5,120],musTotal:[10,150],visceral:[1,59],bmr:[500,5000],bmi:[8,80]};
+const NUM_KEYS = Object.keys(RANGES);
+const $ = s => document.querySelector(s);
+const list = $('#list'), tpl = $('#tpl'), statusEl = $('#status');
+const pad = n => String(n).padStart(2,'0');
+
+function num(v){ if(v==null) return null; v=String(v).trim().replace(',', '.'); if(!v) return null; const x=Number(v); return Number.isFinite(x)?x:NaN; }
+
+function addCard(vals){
+  const node = tpl.content.firstElementChild.cloneNode(true);
+  const now = new Date();
+  const v = vals || {d:`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`, t:`${pad(now.getHours())}:${pad(now.getMinutes())}`};
+  node.querySelectorAll('input').forEach(inp => { const k=inp.dataset.k; if(v[k]!=null) inp.value=v[k]; inp.addEventListener('input', refresh); });
+  node.querySelector('.rm').addEventListener('click', () => { node.remove(); refresh(); });
+  list.appendChild(node); refresh();
+  return node;
+}
+
+function readCard(card){
+  const g = k => card.querySelector(`[data-k="${k}"]`);
+  const out = {errors:[], notes:[]};
+  const d = g('d').value, t = g('t').value || '07:00';
+  if(!d) out.errors.push('Enter a date.');
+  out.date = d ? new Date(`${d}T${t}`) : null;
+  for(const k of NUM_KEYS){
+    const inp = g(k); const x = num(inp.value); inp.classList.remove('bad');
+    if(x==null){ out[k]=null; continue; }
+    const [lo,hi]=RANGES[k];
+    if(Number.isNaN(x) || x<lo || x>hi){ inp.classList.add('bad'); out.errors.push(`${inp.parentElement.firstChild.textContent.trim()}: expected a number from ${lo} to ${hi}.`); out[k]=null; continue; }
+    out[k]=x;
+  }
+  if(out.weight==null && !out.errors.some(e=>e.startsWith('Weight'))) out.errors.push('Weight is required.');
+  if(out.muscle==null && out.musTotal!=null){ out.muscle = Math.round(out.musTotal*0.574*10)/10; out.notes.push(`Skeletal muscle estimated: ${out.muscle.toFixed(1)} kg.`); }
+  const h = num($('#height').value);
+  if(out.bmi==null && out.weight!=null && h && h>100 && h<230){ out.bmi = Math.round(out.weight/((h/100)**2)*10)/10; g('bmi').placeholder = out.bmi.toFixed(1); out.notes.push(`BMI calculated: ${out.bmi.toFixed(1)}.`); }
+  else if(out.bmi==null) g('bmi').placeholder='auto';
+  if(out.visceral!=null) out.visceral=Math.round(out.visceral);
+  return out;
+}
+
+function collect(){
+  const cards=[...list.querySelectorAll('.entry')];
+  const recs=[]; let bad=0;
+  const seen=new Set(); let dup=false;
+  cards.forEach((c,i)=>{
+    c.querySelector('h2').textContent = cards.length>1 ? `Weigh-in ${i+1} of ${cards.length}` : 'Weigh-in';
+    c.querySelector('.rm').hidden = cards.length<2;
+    const r=readCard(c); const msg=c.querySelector('.msg');
+    msg.textContent = r.errors.length ? r.errors.join(' ') : r.notes.join(' ');
+    msg.classList.toggle('warn', r.errors.length>0);
+    if(r.errors.length){ bad++; return; }
+    const key=r.date.getTime(); if(seen.has(key)) dup=true; seen.add(key);
+    recs.push(r);
+  });
+  return {recs,bad,dup};
+}
+
+function save(){
+  try{ const rows=[...list.querySelectorAll('.entry')].map(c=>Object.fromEntries([...c.querySelectorAll('input')].map(i=>[i.dataset.k,i.value]))); localStorage.setItem('scale-fit-draft',JSON.stringify({rows,h:$('#height').value})); }catch(e){}
+}
+
+function setStatus(text,cls){ statusEl.textContent=text; statusEl.className='status'+(cls?' '+cls:''); const m=document.getElementById('mstatus'); m.textContent=text; m.className=cls||''; }
+
+function refresh(){
+  const {recs,bad,dup}=collect();
+  const off = bad>0 || recs.length===0 || dup; $('#dl').disabled = off; $('#r-dl').setAttribute('aria-disabled', off?'true':'false');
+  if(dup) setStatus('Two weigh-ins have the same date and time. Change one of them.','err');
+  else if(bad) setStatus(bad===1?'One weigh-in needs fixing.':`${bad} weigh-ins need fixing.`,'err');
+  else setStatus(recs.length===1?'Ready: 1 weigh-in.':`Ready: ${recs.length} weigh-ins.`);
+  renderStats(recs);
+  save();
+}
+
+$('#add').addEventListener('click',()=>{ const last=[...list.querySelectorAll('.entry')].pop(); const n=addCard(); n.querySelector('[data-k="weight"]').focus(); });
+$('#height').addEventListener('input',refresh);
+$('#r-dl').addEventListener('click',()=>{ if($('#r-dl').getAttribute('aria-disabled')!=='true') $('#dl').click(); else { const bad=document.querySelector('input.bad')||document.querySelector('[data-k="weight"]'); bad&&bad.focus(); } });
+$('#r-add').addEventListener('click',()=>$('#add').click());
+$('#r-help').addEventListener('click',()=>{ const h=$('#help'); h.open=!h.open; if(h.open) h.scrollIntoView({behavior:'smooth',block:'start'}); });
+
+const IN_CLAUDE = !!(window.claude && window.claude.use);
+let downloadsP = IN_CLAUDE ? window.claude.use('downloads') : Promise.resolve(null);
+
+$('#dl').addEventListener('click', async ()=>{
+  const {recs,bad,dup}=collect(); if(bad||dup||!recs.length) return;
+  const fit=buildWeightFit(recs);
+  const first=recs.map(r=>r.date).sort((a,b)=>a-b)[0];
+  const base=`weight-${first.getFullYear()}-${pad(first.getMonth()+1)}-${pad(first.getDate())}${recs.length>1?`-${recs.length}-weigh-ins`:''}`;
+  const zip=zipOne(base+'.fit',fit);
+  let dl=null; try{ dl=await downloadsP; }catch(e){}
+  if(dl){
+    try{ await dl.save({filename:base+'.zip',data:new Blob([zip],{type:'application/zip'})}); setStatus(`Saved ${base}.zip. Now import it in Garmin Connect.`,'ok'); }
+    catch(e){ const c=e&&e.code; setStatus(c==='declined'?'Download cancelled.':c==='rate_limited'?'A save dialog is already open.':'Download is not available here. Use the desktop file.','err'); }
+  } else {
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([fit],{type:'application/octet-stream'})); a.download=base+'.fit'; document.body.appendChild(a); a.click(); a.remove();
+    setStatus(`Downloaded ${base}.fit. Now import it in Garmin Connect.`,'ok');
+  }
+});
+
+(function init(){
+  let d=null; try{ d=JSON.parse(localStorage.getItem('scale-fit-draft')||'null'); }catch(e){}
+  if(d && d.h) $('#height').value=d.h;
+  if(d && Array.isArray(d.rows) && d.rows.length) d.rows.forEach(r=>addCard(r)); else addCard();
+})();
+
+function renderStats(recs){
+  const el=document.getElementById('stats'); const r=recs[recs.length-1]||null;
+  const f=(v,d,u)=>v==null?'–':v.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d})+(u?' '+u:'');
+  const items=[['Weight',f(r&&r.weight,1,'kg')],['BMI',f(r&&r.bmi,1)],['Body Fat',f(r&&r.fat,1,'%')],['Skeletal Muscle',f(r&&r.muscle,1,'kg')],['Bone Mass',f(r&&r.bone,1,'kg')],['Body Water',f(r&&r.water,1,'%')]];
+  el.replaceChildren(...items.map(([l,v])=>{const d=document.createElement('div');d.className='stat';const b=document.createElement('b');b.textContent=v;const s=document.createElement('span');s.textContent=l;d.append(b,s);return d;}));
+}
+</script>
+</body></html>
