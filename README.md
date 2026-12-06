@@ -1,2 +1,5 @@
-# scale-to-fit
-Free browser tool: type in readings from any smart scale and download a .fit file for Garmin Connect Import. Nothing leaves your browser.
+# LAPFORM
+
+Swim, run and bike records from your watch data, decoded in your browser. Live: https://markojovicin.github.io/lapform/
+
+This repository contains only the published, built web app. © 2026 Marko Jovičin. All rights reserved. See LICENSE.
