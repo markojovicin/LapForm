@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LAPFORM – Swim performance, decoded</title>
 <meta name="description" content="Drop your Garmin export and see your pool swimming personal bests for every stroke and distance, 50 to 2000 m, running records 100 m to marathon with GPS glitches removed, plus a scale-to-Garmin tool. Everything runs in your browser – nothing is uploaded.">
-<meta name="theme-color" content="#07111E">
+<meta name="theme-color" content="#050B14">
 <link rel="icon" href="assets/lapform-ikona.svg" type="image/svg+xml">
 <script src="jezik.js"></script>
 <style>
@@ -14,7 +14,7 @@
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url(assets/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url(assets/fonts/jetbrains-mono-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{
-  --bg:#07111E;--bg2:#0A1626;--karta:#0F1E32;--karta2:#112238;--linija:#1E3A5F;--linija2:#172D47;
+  --bg:#050B14;--bg2:#081321;--karta:#0F1E32;--karta2:#112238;--linija:#1E3A5F;--linija2:#172D47;
   --tekst:#F8FAFC;--tekst2:#CBD5E1;--sivo:#94A3B8;--sivo2:#64748B;--sivo3:#334155;
   --cijan:#00E5FF;--plava:#0284C7;--zelena:#10B981;--crveno:#F87171;--zuto:#FBBF24;
   --c-slobodno:#00E5FF;--c-ledno:#38BDF8;--c-prsno:#10B981;--c-delfin:#F59E0B;--c-mesovito:#A855F7;
@@ -32,7 +32,7 @@ a{color:var(--cijan)}
 .omot{max-width:1180px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
 
 /* ---------- Header ---------- */
-header.top{position:sticky;top:0;z-index:20;background:rgba(7,17,30,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linija2)}
+header.top{position:sticky;top:0;z-index:20;background:rgba(5,11,20,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linija2)}
 header.top .omot{display:flex;align-items:center;gap:16px;height:68px}
 .brend{display:flex;align-items:center;gap:12px;color:var(--tekst);text-decoration:none}
 .brend svg{width:38px;height:38px;flex:none}
@@ -43,7 +43,7 @@ header.top .omot{display:flex;align-items:center;gap:16px;height:68px}
 header.top .razmak{flex:1}
 .dugme-mali{font:inherit;font-size:14px;font-weight:600;color:var(--tekst2);background:var(--karta);border:1px solid var(--linija);border-radius:9px;padding:7px 12px;cursor:pointer;white-space:nowrap}
 .dugme-mali:hover{border-color:var(--cijan);color:var(--tekst)}
-.jezik{display:inline-flex;border:1px solid var(--linija);border-radius:9px;overflow:hidden;background:var(--karta)}
+.jezik{flex:none;display:inline-flex;border:1px solid var(--linija);border-radius:9px;overflow:hidden;background:var(--karta)}
 .jezik button{all:unset;cursor:pointer;font-family:var(--mono);font-size:13px;font-weight:700;padding:7px 11px;color:var(--sivo2)}
 .jezik button[aria-pressed=true]{color:var(--bg);background:var(--cijan)}
 .jezik button:focus-visible{outline:2px solid var(--cijan);outline-offset:-2px}
@@ -92,6 +92,7 @@ body.ucitano .hero h1{font-size:clamp(26px,3.6vw,36px);max-width:none}
 .samo-ext{display:none}
 body.ekstenzija .samo-ext{display:block!important}
 body.ekstenzija span.samo-ext{display:inline!important}
+body.ekstenzija .uvoz-mini-dugme.samo-ext{display:inline-flex!important}
 body.ekstenzija .samo-web{display:none!important}
 body.ucitano .uvoz{grid-template-columns:auto 1fr;margin-top:6px}
 body.ucitano .kartica.sync.samo-web{display:none}
@@ -350,7 +351,7 @@ body.modul-trcanje.ucitano .uvoz,body.modul-trcanje .uvoz{margin-top:0}
 @media (max-width:1000px){.kartice5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:620px){.kartice5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rek.tr th.sve{color:var(--cijan)}
-#tr-istorija li{grid-template-columns:118px 170px 1fr auto}
+#tr-istorija li{grid-template-columns:118px 170px 1fr auto auto}
 .tr-opcija{font-size:14px;color:var(--sivo);display:flex;gap:6px;align-items:center;cursor:pointer}
 .tr-staro{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.4);color:#FDE68A;border-radius:12px;padding:12px 16px;margin:0 0 16px;font-weight:600;font-size:14.5px}
 .tr-poruka{background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.3);color:#A5F3FC;padding:12px 16px;border-radius:12px;margin:0 0 16px;font-weight:600;font-size:15px}
@@ -412,22 +413,110 @@ body.modul-vaga footer details{display:none}
   .najduze-k{background:none!important;color:#000;border-color:#999}.najduze-k .vel{color:#000}
   .rek{color:#000}
 }
+
+/* ================= LAPFORM 2.0 · visual system ================= */
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+:root{
+  --bg:#050B14;--bg2:#081321;--karta:#0B1726;--karta2:#0E1D2E;
+  --linija:rgba(0,229,255,.14);--linija2:rgba(148,163,184,.12);
+  --tekst:#F4F8FC;--tekst2:#C5D2DF;--sivo:#8799AD;--sivo2:#60748A;
+  --cijan:#00E5FF;--zelena:#34D399;
+  --shadow-card:0 12px 32px rgba(0,0,0,.22);
+}
+body{background-color:var(--bg);background-image:radial-gradient(ellipse at 82% 0%,rgba(0,229,255,.055),transparent 36%),linear-gradient(90deg,transparent calc(50% - .5px),rgba(30,58,95,.10) 50%,transparent calc(50% + .5px));}
+header.top{background:rgba(5,11,20,.84);border-bottom-color:rgba(0,229,255,.12);backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);}
+.brend svg{filter:drop-shadow(0 0 10px rgba(0,229,255,.18));transition:filter .22s ease,transform .22s ease}
+.brend:hover svg{filter:drop-shadow(0 0 14px rgba(0,229,255,.4));transform:translateY(-1px)}
+.brend .rec{letter-spacing:-.045em}
+.moduli{gap:4px!important;border-color:rgba(148,163,184,.13)!important;background:rgba(255,255,255,.025)!important}
+.moduli button{display:inline-flex;align-items:center;gap:8px;padding:8px 12px!important;border-radius:8px!important;transition:background .18s ease,color .18s ease,transform .18s ease}
+.moduli button:hover{transform:translateY(-1px)}
+.moduli button[aria-pressed=true]{background:rgba(0,229,255,.10)!important;box-shadow:inset 0 0 0 1px rgba(0,229,255,.22)!important;color:var(--cijan)!important}
+.nav-ikona{width:17px;height:17px;flex:none;display:block}
+.btn-ikona{width:16px;height:16px;flex:none;vertical-align:-3px;margin-right:5px}
+button,.glavno{transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease}
+.akcije button:hover,.dugme-mali:hover,.glavno:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(0,0,0,.2)}
+.stil-k{position:relative;overflow:hidden;border-color:rgba(148,163,184,.13)!important;background:linear-gradient(145deg,rgba(15,30,48,.94),rgba(8,19,32,.98))!important;box-shadow:0 10px 24px rgba(0,0,0,.14);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.stil-k:hover:not(:disabled){transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 45%,transparent)!important;box-shadow:0 16px 32px rgba(0,0,0,.25)}
+.stil-k .naz{padding-right:84px}
+.stil-k .meta{padding-right:76px}
+.lapform-spark{position:absolute;right:13px;top:13px;width:78px;height:30px;overflow:visible;opacity:.95}
+.lapform-spark path{fill:none;stroke:var(--c,#00E5FF);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lapform-spark circle{fill:var(--c,#00E5FF);stroke:var(--karta);stroke-width:1.5}
+.lapform-delta{position:absolute;right:12px;bottom:11px;border:1px solid rgba(52,211,153,.22);background:rgba(16,185,129,.09);color:#6EE7B7;border-radius:6px;padding:3px 6px;font:600 10px/1.3 var(--mono);letter-spacing:-.02em}
+.progress-wrap{margin:18px 0 24px;padding:16px 18px 12px;border:1px solid rgba(0,229,255,.13);border-radius:15px;background:linear-gradient(145deg,rgba(12,27,43,.9),rgba(7,17,29,.92));box-shadow:var(--shadow-card)}
+.progress-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px;flex-wrap:wrap}
+.progress-title{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--tekst2);text-transform:uppercase}
+.progress-filters{display:flex;gap:8px;flex-wrap:wrap}
+.progress-filters select{min-width:112px;max-width:180px;padding:7px 10px;border:1px solid rgba(148,163,184,.18);border-radius:8px;background:#0A1726;color:var(--tekst2);font:500 12px var(--font)}
+.progress-plot{position:relative;min-height:180px}
+.progress-plot svg{display:block;width:100%;height:190px;overflow:visible}
+.progress-grid{stroke:rgba(148,163,184,.12);stroke-width:1;stroke-dasharray:3 5}
+.progress-line{fill:none;stroke:var(--chart-color,#00E5FF);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.progress-area{fill:url(#lapform-area-gradient);opacity:.13}
+.progress-point{fill:#07111E;stroke:var(--chart-color,#00E5FF);stroke-width:2.2;cursor:crosshair}
+.progress-point:hover{fill:var(--chart-color,#00E5FF);r:5}
+.progress-axis{fill:#75899E;font:10px var(--mono)}
+.progress-tooltip{position:absolute;z-index:5;display:none;min-width:170px;max-width:220px;padding:9px 11px;border:1px solid rgba(0,229,255,.25);border-radius:9px;background:rgba(4,12,21,.96);box-shadow:0 10px 28px rgba(0,0,0,.4);font-size:11px;line-height:1.55;color:#DCE8F2;pointer-events:none}
+.progress-tooltip b{display:block;color:#fff;font:700 13px var(--mono);margin-bottom:2px}
+.progress-empty{padding:28px 8px;text-align:center;color:var(--sivo);font-size:13px}
+#istorija-lista,.istorija-lista{position:relative;list-style:none;padding:0 0 0 27px;margin:18px 0 10px;display:grid;gap:0}
+#istorija-lista:before,.istorija-lista:before{content:"";position:absolute;left:8px;top:8px;bottom:14px;width:1px;background:linear-gradient(var(--cijan),rgba(0,229,255,.08))}
+#istorija-lista li,.istorija-lista li{position:relative;display:grid;grid-template-columns:minmax(90px,130px) auto auto minmax(100px,1fr) auto;align-items:center;gap:10px;padding:12px 14px;margin:0 0 8px;border:1px solid rgba(148,163,184,.11);border-radius:11px;background:rgba(12,25,40,.72);cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+#istorija-lista li{grid-template-columns:minmax(90px,130px) auto auto minmax(100px,1fr) auto auto}
+#istorija-lista li:before,.istorija-lista li:before{content:"";position:absolute;left:-24px;top:50%;width:9px;height:9px;transform:translateY(-50%);border-radius:50%;background:var(--c,var(--cijan));border:2px solid #07111E;box-shadow:0 0 0 2px color-mix(in srgb,var(--c,var(--cijan)) 28%,transparent)}
+#istorija-lista li:hover,.istorija-lista li:hover{background:rgba(16,37,57,.9);border-color:rgba(0,229,255,.2);transform:translateX(2px)}
+#istorija-lista .vreme,.istorija-lista .vreme{font:700 13px var(--mono);color:var(--tekst)}
+#istorija-lista .tempo,.istorija-lista .tempo{display:block;color:var(--sivo);font:10px var(--mono)}
+.timeline-delta{justify-self:end;padding:4px 7px;border-radius:6px;background:rgba(16,185,129,.09);border:1px solid rgba(52,211,153,.2);color:#6EE7B7;font:600 10px var(--mono);white-space:nowrap}
+.timeline-more{display:block;margin:10px auto 22px;padding:8px 15px;border:1px solid rgba(0,229,255,.2);border-radius:8px;background:rgba(0,229,255,.06);color:var(--cijan);font:600 12px var(--font);cursor:pointer}
+.timeline-more:hover{background:rgba(0,229,255,.12)}
+.uvoz-mini{display:none}
+@media (max-width:1320px){#otvori-vodic .duzi{display:none}}
+@media (max-width:560px){body.ucitano .uvoz .uvoz-mini .uvoz-mini-vreme{display:none}body.ucitano .uvoz .uvoz-mini .uvoz-mini-dugme{margin-left:auto}}
+body.ucitano .uvoz{margin:8px auto 14px!important;padding:0!important;min-height:44px!important;height:44px!important;overflow:hidden!important;border:1px solid rgba(0,229,255,.16)!important;border-radius:11px!important;background:rgba(9,22,36,.86)!important;box-shadow:0 7px 20px rgba(0,0,0,.16)}
+body.ucitano .uvoz>*:not(.uvoz-mini){display:none!important}
+body.ucitano .uvoz .uvoz-mini{display:flex!important;align-items:center;gap:10px;height:44px;padding:0 13px}
+.uvoz-indikator{width:7px;height:7px;border-radius:50%;background:#34D399;box-shadow:0 0 0 4px rgba(52,211,153,.10);flex:none}
+.uvoz-mini-naziv{font-size:12px;font-weight:700;color:var(--tekst2);white-space:nowrap}
+.uvoz-mini-vreme{margin-left:auto;color:var(--sivo);font:10px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uvoz-mini-dugme{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid rgba(0,229,255,.2);border-radius:7px;background:rgba(0,229,255,.07);color:var(--cijan);font:600 11px var(--font);cursor:pointer;white-space:nowrap}
+.uvoz-mini-dugme .btn-ikona{width:14px;height:14px;margin:0}
+@media(max-width:700px){
+ .moduli button{padding:7px 8px!important;gap:5px;font-size:12px!important}.nav-ikona{width:15px;height:15px}
+ .progress-wrap{padding:12px}.progress-plot svg{height:160px}
+ #istorija-lista li,.istorija-lista li{grid-template-columns:1fr auto;gap:4px 10px;padding:11px}
+ #istorija-lista li .ses,.istorija-lista li .ses{display:none}
+ #istorija-lista li .vreme,.istorija-lista li .vreme{grid-column:2;grid-row:1/3}
+ .timeline-delta{grid-column:2;grid-row:3}
+ .uvoz-mini-vreme{max-width:36vw;font-size:9px}
+}
+@media print{
+ .progress-wrap,.timeline-more,.lapform-spark,.lapform-delta{display:none!important}
+ #istorija-lista li,.istorija-lista li{background:#fff!important;color:#111!important;border:1px solid #ccc!important;break-inside:avoid}
+ #istorija-lista li .vreme,.istorija-lista li .vreme{color:#111!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
 <header class="top">
   <div class="omot">
     <a class="brend" href="./" aria-label="LAPFORM">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F253E"/><stop offset="1" stop-color="#07111E"/></linearGradient><linearGradient id="lg-v" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs>
-        <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#lg-t)" stroke="#1E3A5F" stroke-width="1.5"/>
-        <path d="M12 22H52M12 32H52M12 42H52" stroke="#1E3A5F" stroke-width="3" stroke-linecap="round"/>
-        <path d="M12 22c6 0 7-6 13-6s8 6 14 6 6-3 13-3" fill="none" stroke="url(#lg-v)" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M12 32c6 0 7 6 13 6s8-6 14-6 6 3 13 3" fill="none" stroke="url(#lg-v)" stroke-width="3.5" stroke-linecap="round" opacity=".75"/>
-        <circle cx="47" cy="47" r="8" fill="#10B981"/><path d="M43.5 47l2.5 2.5 4.5-5" fill="none" stroke="#07111E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <path d="M7 39h9c5 0 7-3 9-9s4-9 9-9h2c5 0 6 3 8 9s4 9 9 9h4" fill="none" stroke="#00E5FF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 47h13c6 0 8-2 10-6s5-6 10-6h15" fill="none" stroke="#38BDF8" stroke-width="1.7" stroke-linecap="round" opacity=".7"/>
+        <circle cx="46" cy="22" r="5" fill="#07111E" stroke="#6EE7B7" stroke-width="2"/>
+        <circle cx="46" cy="22" r="1.8" fill="#6EE7B7"/>
+        <path d="M46 13v-2m9 11h2m-11 9v2" stroke="#6EE7B7" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
       <span class="rec">LAP<b>FORM</b></span>
     </a>
     <span class="bedz"><i></i><span data-l="en">100% local · zero upload</span><span data-l="sr">100% lokalno · bez slanja</span></span>
-    <nav class="moduli" aria-label="Sections"><button type="button" data-modul="plivanje" aria-pressed="true">🏊 <span data-l="en">Swim</span><span data-l="sr">Plivanje</span></button><button type="button" data-modul="trcanje" aria-pressed="false">🏃 <span data-l="en">Run</span><span data-l="sr">Trčanje</span></button><button type="button" data-modul="bicikl" aria-pressed="false">🚴 <span data-l="en">Bike</span><span data-l="sr">Bicikl</span></button><button type="button" data-modul="predvidjanja" aria-pressed="false">🎯 <span data-l="en">Predict</span><span data-l="sr">Predviđanja</span></button><button type="button" data-modul="vaga" aria-pressed="false">⚖️ <span data-l="en">Scale</span><span data-l="sr">Vaga</span></button></nav>
+    <nav class="moduli" aria-label="Sections"><button type="button" data-modul="plivanje" aria-pressed="true"><svg class="nav-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c1.4 0 1.8-1.2 3.2-1.2S8 16 9.5 16s1.8-1.2 3.2-1.2 1.8 1.2 3.3 1.2 1.8-1.2 3.2-1.2 1.8 1.2 2.8 1.2"/><path d="M5 11.5c1.2-2.2 3.4-3.5 6-3.5 2 0 3.2.8 4.5 2.3"/><circle cx="17.5" cy="7" r="2.2"/></svg> <span data-l="en">Swim</span><span data-l="sr">Plivanje</span></button><button type="button" data-modul="trcanje" aria-pressed="false"><svg class="nav-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="15.5" cy="4.5" r="2"/><path d="m12.5 9 3.5 2.5 3.5-.5M12.5 9l-3 4 3.5 2.5-2 5M12.5 9l-2.5-1.5-3 2M16 11.5l-1 4 3.5 3"/></svg> <span data-l="en">Run</span><span data-l="sr">Trčanje</span></button><button type="button" data-modul="bicikl" aria-pressed="false"><svg class="nav-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16.5" r="4"/><circle cx="18" cy="16.5" r="4"/><path d="m6 16.5 4-7h4l4 7m-8-7 3 7H6m4-10h3"/></svg> <span data-l="en">Bike</span><span data-l="sr">Bicikl</span></button><button type="button" data-modul="predvidjanja" aria-pressed="false"><svg class="nav-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 9 14l3 2 7-8"/><path d="M14 8h5v5"/><circle cx="5" cy="5" r="1.5"/><path d="M5 8v2"/></svg> <span data-l="en">Predict</span><span data-l="sr">Predviđanja</span></button><button type="button" data-modul="vaga" aria-pressed="false"><svg class="nav-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 6h14M7 6l-4 7h8L7 6Zm10 0-4 7h8l-4-7ZM8 21h8"/></svg> <span data-l="en">Scale</span><span data-l="sr">Vaga</span></button></nav>
     <span class="razmak"></span>
     <button class="dugme-mali" id="otvori-vodic" type="button">?<span class="duzi"> <span data-l="en">How to export from Garmin</span><span data-l="sr">Kako da izvezem iz Garmin-a</span></span></button>
     <div class="jezik" role="group" aria-label="Language / Jezik"><button type="button" data-postavi="en" aria-pressed="false">EN</button><button type="button" data-postavi="sr" aria-pressed="false">SR</button></div>
@@ -455,10 +544,17 @@ body.modul-vaga footer details{display:none}
   </section>
 
   <section class="uvoz" aria-label="Import">
+    <div class="uvoz-mini" id="lapform-uvoz-mini">
+      <span class="uvoz-indikator" aria-hidden="true"></span>
+      <span class="uvoz-mini-naziv"><span data-l="en">LAPFORM data ready</span><span data-l="sr">LAPFORM podaci učitani</span></span>
+      <span class="uvoz-mini-vreme" id="lapform-sync-time"><span data-l="en">Local data</span><span data-l="sr">Lokalni podaci</span></span>
+      <button type="button" class="uvoz-mini-dugme samo-ext" id="lapform-sync-garmin"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg><span data-l="en">Sync Garmin</span><span data-l="sr">Sinhronizuj Garmin</span></button>
+      <button type="button" class="uvoz-mini-dugme" id="lapform-add-file"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-4-4 4 4 4-4"/><path d="M4 17v3h16v-3"/></svg><span data-l="en">Add files</span><span data-l="sr">Dodaj fajlove</span></button>
+    </div>
     <div class="kartica sync samo-ext">
       <h2><span data-l="en">Direct import from Garmin Connect</span><span data-l="sr">Direktan uvoz iz Garmin Connect-a</span></h2>
       <p><span data-l="en">Pulls all your pool swims and runs if you're signed in to Garmin Connect in this browser.</span><span data-l="sr">Povlači sva tvoja plivanja u bazenu i trčanja ako si prijavljen na Garmin Connect u ovom browseru.</span></p>
-      <button id="ucitaj-garmin" class="glavno" type="button">⬇ <span data-l="en">Load from Garmin Connect</span><span data-l="sr">Učitaj iz Garmin Connect-a</span></button>
+      <button id="ucitaj-garmin" class="glavno" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg> <span data-l="en">Load from Garmin Connect</span><span data-l="sr">Učitaj iz Garmin Connect-a</span></button>
       <div id="ext-status" role="status" hidden></div>
       <div id="ext-vreme"></div>
     </div>
@@ -499,11 +595,11 @@ body.modul-vaga footer details{display:none}
       <div id="tabovi" role="tablist" aria-label="Pool length"></div>
       <div id="info"></div>
       <div class="akcije">
-        <button id="osvezi" type="button" title="">↻ <span class="samo-ext"><span data-l="en">Sync Garmin</span><span data-l="sr">Osveži iz Garmin-a</span></span><span class="samo-web"><span data-l="en">Add / reload file</span><span data-l="sr">Dodaj / učitaj fajl</span></span></button>
-        <button id="slika" type="button">📷 <span data-l="en">PB card</span><span data-l="sr">PB kartica</span></button>
-        <button id="pdf" type="button">📄 PDF</button>
-        <button id="uvezi-isp" type="button">📥 <span data-l="en">Import fixes</span><span data-l="sr">Uvezi ispravke</span></button>
-        <button id="izvezi-isp" type="button">📤 <span data-l="en">Export fixes</span><span data-l="sr">Izvezi ispravke</span></button>
+        <button id="osvezi" type="button" title=""><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg> <span class="samo-ext"><span data-l="en">Sync Garmin</span><span data-l="sr">Osveži iz Garmin-a</span></span><span class="samo-web"><span data-l="en">Add / reload file</span><span data-l="sr">Dodaj / učitaj fajl</span></span></button>
+        <button id="slika" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 16v-3m4 3V8m4 8v-5"/></svg> <span data-l="en">PB card</span><span data-l="sr">PB kartica</span></button>
+        <button id="pdf" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M8.5 15h7M8.5 18h5"/><path d="M8.5 11h2a1.5 1.5 0 0 1 0 3h-2z"/></svg> PDF</button>
+        <button id="uvezi-isp" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Import fixes</span><span data-l="sr">Uvezi ispravke</span></button>
+        <button id="izvezi-isp" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Export fixes</span><span data-l="sr">Izvezi ispravke</span></button>
         <input id="ulaz-isp" type="file" accept=".json,application/json" hidden>
       </div>
     </div>
@@ -517,7 +613,9 @@ body.modul-vaga footer details{display:none}
     <section id="istorija">
       <h2 class="sekcija"><span data-l="en">Record history</span><span data-l="sr">Istorija rekorda</span></h2>
       <p class="sekcija-pod" id="istorija-pod"></p>
+      <div class="progress-wrap" id="lapform-swim-chart"></div>
       <ol id="istorija-lista"></ol>
+      <button class="timeline-more" id="lapform-swim-more" type="button" hidden><span data-l="en">Show all records</span><span data-l="sr">Prikaži sve rekorde</span></button>
     </section>
 
     <details id="cudni" hidden><summary><span data-l="en">Swims in a pool of unusual length</span><span data-l="sr">Plivanja u bazenu neobične dužine</span></summary><ul class="lista"></ul></details>
@@ -538,11 +636,11 @@ body.modul-vaga footer details{display:none}
       <div class="alati"><div id="tr-info"></div>
         <label id="tr-traka-l" class="tr-opcija"><input type="checkbox" id="tr-traka"> <span data-l="en">Include treadmill</span><span data-l="sr">Uključi traku</span></label>
         <div class="akcije">
-          <button id="tr-osvezi" type="button">↻ <span class="samo-ext"><span data-l="en">Sync Garmin</span><span data-l="sr">Osveži iz Garmin-a</span></span><span class="samo-web"><span data-l="en">Add / reload file</span><span data-l="sr">Dodaj / učitaj fajl</span></span></button>
-          <button id="tr-slika" type="button">📷 <span data-l="en">PB card</span><span data-l="sr">PB kartica</span></button>
-          <button id="tr-pdf" type="button">📄 PDF</button>
-          <button id="tr-uvezi" type="button">📥 <span data-l="en">Import fixes</span><span data-l="sr">Uvezi ispravke</span></button>
-          <button id="tr-izvezi" type="button">📤 <span data-l="en">Export fixes</span><span data-l="sr">Izvezi ispravke</span></button>
+          <button id="tr-osvezi" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg> <span class="samo-ext"><span data-l="en">Sync Garmin</span><span data-l="sr">Osveži iz Garmin-a</span></span><span class="samo-web"><span data-l="en">Add / reload file</span><span data-l="sr">Dodaj / učitaj fajl</span></span></button>
+          <button id="tr-slika" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 16v-3m4 3V8m4 8v-5"/></svg> <span data-l="en">PB card</span><span data-l="sr">PB kartica</span></button>
+          <button id="tr-pdf" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M8.5 15h7M8.5 18h5"/><path d="M8.5 11h2a1.5 1.5 0 0 1 0 3h-2z"/></svg> PDF</button>
+          <button id="tr-uvezi" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Import fixes</span><span data-l="sr">Uvezi ispravke</span></button>
+          <button id="tr-izvezi" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Export fixes</span><span data-l="sr">Izvezi ispravke</span></button>
         </div></div>
       <div id="tr-poruka" class="tr-poruka" role="status" hidden></div>
       <h2 class="naslov-stampa tr-stampa"><span data-l="en">LAPFORM · Running records</span><span data-l="sr">LAPFORM · Rekordi u trčanju</span></h2>
@@ -552,7 +650,9 @@ body.modul-vaga footer details{display:none}
       <div class="skrol" id="tr-tabela"></div>
       <p class="legenda"><span data-l="en">💡 Click a time for details. The small grey “raw” time is what you'd get if GPS glitches were counted.</span><span data-l="sr">💡 Klikni vreme za detalje. Malo sivo „sirovo” vreme je rezultat kad bi se računali i GPS skokovi.</span></p>
       <h2 class="tr-nasl"><span data-l="en">Record progression</span><span data-l="sr">Kako su padali rekordi</span></h2>
+      <div class="progress-wrap" id="lapform-run-chart"></div>
       <ol id="tr-istorija" class="istorija-lista"></ol>
+      <button class="timeline-more" id="lapform-run-more" type="button" hidden><span data-l="en">Show all records</span><span data-l="sr">Prikaži sve rekorde</span></button>
       <details id="tr-isk" hidden><summary><span data-l="en">Excluded runs</span><span data-l="sr">Isključena trčanja</span></summary><ul></ul></details>
     </div>
   </section>
@@ -567,11 +667,11 @@ body.modul-vaga footer details{display:none}
       <div class="alati"><div id="bc-info"></div>
         <label id="bc-sobno-l" class="tr-opcija"><input type="checkbox" id="bc-sobno"> <span data-l="en">Include indoor trainer</span><span data-l="sr">Uključi sobni trenažer</span></label>
         <div class="akcije">
-          <button id="bc-osvezi" type="button">↻ <span class="samo-ext"><span data-l="en">Sync Garmin</span><span data-l="sr">Osveži iz Garmin-a</span></span><span class="samo-web"><span data-l="en">Add / reload file</span><span data-l="sr">Dodaj / učitaj fajl</span></span></button>
-          <button id="bc-slika" type="button">📷 <span data-l="en">PB card</span><span data-l="sr">PB kartica</span></button>
-          <button id="bc-pdf" type="button">📄 PDF</button>
-          <button id="bc-uvezi" type="button">📥 <span data-l="en">Import fixes</span><span data-l="sr">Uvezi ispravke</span></button>
-          <button id="bc-izvezi" type="button">📤 <span data-l="en">Export fixes</span><span data-l="sr">Izvezi ispravke</span></button>
+          <button id="bc-osvezi" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg> <span class="samo-ext"><span data-l="en">Sync Garmin</span><span data-l="sr">Osveži iz Garmin-a</span></span><span class="samo-web"><span data-l="en">Add / reload file</span><span data-l="sr">Dodaj / učitaj fajl</span></span></button>
+          <button id="bc-slika" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 16v-3m4 3V8m4 8v-5"/></svg> <span data-l="en">PB card</span><span data-l="sr">PB kartica</span></button>
+          <button id="bc-pdf" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M8.5 15h7M8.5 18h5"/><path d="M8.5 11h2a1.5 1.5 0 0 1 0 3h-2z"/></svg> PDF</button>
+          <button id="bc-uvezi" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Import fixes</span><span data-l="sr">Uvezi ispravke</span></button>
+          <button id="bc-izvezi" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Export fixes</span><span data-l="sr">Izvezi ispravke</span></button>
         </div></div>
       <div id="bc-poruka" class="tr-poruka" role="status" hidden></div>
       <h2 class="naslov-stampa tr-stampa"><span data-l="en">LAPFORM · Cycling records</span><span data-l="sr">LAPFORM · Rekordi u biciklizmu</span></h2>
@@ -735,7 +835,7 @@ body.modul-vaga footer details{display:none}
 </dialog>
 <dialog id="editor" aria-labelledby="editor-h">
   <div class="ed-glava">
-    <h3 id="editor-h">✏️ <span data-l="en">Edit lengths</span><span data-l="sr">Uredi dužine</span></h3>
+    <h3 id="editor-h"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5 5 5M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/></svg> <span data-l="en">Edit lengths</span><span data-l="sr">Uredi dužine</span></h3>
     <div id="editor-naslov"></div>
     <div id="editor-zbir"></div>
   </div>
