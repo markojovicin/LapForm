@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#050B14">
 <link rel="icon" href="assets/lapform-ikona.svg?v=3.1.2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/lapform-ikona-180.png?v=3.1.2">
-<script src="jezik.js?v=3.2.2"></script>
+<script src="jezik.js?v=3.2.3"></script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -183,6 +183,11 @@ table.rek{border-collapse:collapse;width:100%;min-width:max-content}
 .std-ik{width:26px;height:26px;flex:none;color:var(--cijan);margin-top:1px}
 .std-nasl{font-size:14.5px;color:var(--tekst)}.std-nasl b{letter-spacing:.02em}.std-nasl span{color:var(--sivo)}
 .std-tekst{font-size:13px;color:var(--sivo);margin-top:3px}.std-tekst a{color:var(--cijan)}
+.alati-nasl{margin:26px 0 6px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--sivo)}
+.alati-traka{margin-bottom:6px}
+.alati-prazno{margin:6px 2px 10px}
+.alati-crta{border:0;border-top:1px solid var(--linija);margin:40px 0 30px}
+#vaga #cudni,#vaga details#plivanja{margin-top:8px}
 .legenda{color:var(--sivo2);font-size:13.5px;margin:12px 2px 30px}
 
 h2.sekcija{font-size:22px;letter-spacing:-.02em;margin:34px 0 4px}
@@ -685,7 +690,7 @@ body.bez-ext .uvoz{grid-template-columns:1fr}
       <span class="brend-tekst"><span class="rec">LAP<b>FORM</b></span><span class="brend-pod">Triathlon &amp; swim telemetry</span></span>
     </a>
     <span class="bedz"><i></i><span data-l="en">100% local · zero upload</span><span data-l="sr">100% lokalno · bez slanja</span></span>
-    <nav class="moduli" aria-label="Sections"><button type="button" data-modul="plivanje" aria-pressed="true"><svg class="nav-ikona" width="20" height="20" aria-hidden="true"><use href="#ico-swim-pro"/></svg> <span data-l="en">Swim</span><span data-l="sr">Plivanje</span></button><button type="button" data-modul="trcanje" aria-pressed="false"><svg class="nav-ikona" width="20" height="20" aria-hidden="true"><use href="#ico-run-pro"/></svg> <span data-l="en">Run</span><span data-l="sr">Trčanje</span></button><button type="button" data-modul="bicikl" aria-pressed="false"><svg class="nav-ikona" width="20" height="20" aria-hidden="true"><use href="#ico-bike-pro"/></svg> <span data-l="en">Bike</span><span data-l="sr">Bicikl</span></button><button type="button" data-modul="predvidjanja" aria-pressed="false"><svg class="nav-ikona" width="20" height="20" aria-hidden="true"><use href="#ico-stopwatch-pro"/></svg> <span data-l="en">Predict</span><span data-l="sr">Predviđanja</span></button><button type="button" data-modul="vaga" aria-pressed="false"><svg class="nav-ikona" width="20" height="20" aria-hidden="true"><use href="#ico-scale-pro"/></svg> <span data-l="en">Scale</span><span data-l="sr">Vaga</span></button></nav>
+    <nav class="moduli" aria-label="Sections"><button type="button" data-modul="plivanje" aria-pressed="true"><svg class="nav-ikona" width="20" height="20" aria-hidden="true"><use href="#ico-swim-pro"/></svg> <span data-l="en">Swim</span><span data-l="sr">Plivanje</span></button><button type="button" data-modul="trcanje" aria-pressed="false"><svg class="nav-ikona" width="20" height="20" aria-hidden="true"><use href="#ico-run-pro"/></svg> <span data-l="en">Run</span><span data-l="sr">Trčanje</span></button><button type="button" data-modul="bicikl" aria-pressed="false"><svg class="nav-ikona" width="20" height="20" aria-hidden="true"><use href="#ico-bike-pro"/></svg> <span data-l="en">Bike</span><span data-l="sr">Bicikl</span></button><button type="button" data-modul="predvidjanja" aria-pressed="false"><svg class="nav-ikona" width="20" height="20" aria-hidden="true"><use href="#ico-stopwatch-pro"/></svg> <span data-l="en">Predict</span><span data-l="sr">Predviđanja</span></button><button type="button" data-modul="vaga" aria-pressed="false"><svg class="nav-ikona" width="20" height="20" aria-hidden="true"><use href="#ico-scale-pro"/></svg> <span data-l="en">Tools</span><span data-l="sr">Alati</span></button></nav>
     <span class="razmak"></span>
     <button class="dugme-mali" id="otvori-vodic" type="button">?<span class="duzi"> <span data-l="en">How to export from Garmin</span><span data-l="sr">Kako da izvezem iz Garmin-a</span></span></button>
     <div class="jezik" role="group" aria-label="Language / Jezik"><button type="button" data-postavi="en" aria-pressed="false">EN</button><button type="button" data-postavi="sr" aria-pressed="false">SR</button></div>
@@ -762,9 +767,6 @@ body.bez-ext .uvoz{grid-template-columns:1fr}
         <button id="osvezi" type="button" title=""><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg> <span class="samo-ext"><span data-l="en">Sync Garmin</span><span data-l="sr">Osveži iz Garmin-a</span></span><span class="samo-web"><span data-l="en">Add / reload file</span><span data-l="sr">Dodaj / učitaj fajl</span></span></button>
         <button id="slika" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 16v-3m4 3V8m4 8v-5"/></svg> <span data-l="en">PB card</span><span data-l="sr">PB kartica</span></button>
         <button id="pdf" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M8.5 15h7M8.5 18h5"/><path d="M8.5 11h2a1.5 1.5 0 0 1 0 3h-2z"/></svg> PDF</button>
-        <button id="uvezi-isp" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Import fixes</span><span data-l="sr">Uvezi ispravke</span></button>
-        <button id="izvezi-isp" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Export fixes</span><span data-l="sr">Izvezi ispravke</span></button>
-        <input id="ulaz-isp" type="file" accept=".json,application/json" hidden>
       </div>
     </div>
     <div id="isp-poruka" role="status" hidden></div>
@@ -787,12 +789,6 @@ body.bez-ext .uvoz{grid-template-columns:1fr}
       <button class="timeline-more" id="lapform-swim-more" type="button" hidden><span data-l="en">Show all records</span><span data-l="sr">Prikaži sve rekorde</span></button>
     </section>
 
-    <details id="cudni" hidden><summary><span data-l="en">Swims in a pool of unusual length</span><span data-l="sr">Plivanja u bazenu neobične dužine</span></summary><ul class="lista"></ul></details>
-    <details id="plivanja">
-      <summary><span data-l="en">All swims, my pools &amp; corrections</span><span data-l="sr">Sva plivanja, moji bazeni i ispravke</span></summary>
-      <div id="masovno"></div>
-      <ul id="lista-plivanja" class="lista"></ul>
-    </details>
   </section>
 
   <section id="trcanje" aria-labelledby="tr-h">
@@ -810,8 +806,6 @@ body.bez-ext .uvoz{grid-template-columns:1fr}
           <button id="tr-osvezi" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg> <span class="samo-ext"><span data-l="en">Sync Garmin</span><span data-l="sr">Osveži iz Garmin-a</span></span><span class="samo-web"><span data-l="en">Add / reload file</span><span data-l="sr">Dodaj / učitaj fajl</span></span></button>
           <button id="tr-slika" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 16v-3m4 3V8m4 8v-5"/></svg> <span data-l="en">PB card</span><span data-l="sr">PB kartica</span></button>
           <button id="tr-pdf" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M8.5 15h7M8.5 18h5"/><path d="M8.5 11h2a1.5 1.5 0 0 1 0 3h-2z"/></svg> PDF</button>
-          <button id="tr-uvezi" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Import fixes</span><span data-l="sr">Uvezi ispravke</span></button>
-          <button id="tr-izvezi" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Export fixes</span><span data-l="sr">Izvezi ispravke</span></button>
         </div></div>
       <div id="tr-poruka" class="tr-poruka" role="status" hidden></div>
       <h2 class="naslov-stampa tr-stampa"><span data-l="en">LAPFORM · Running records</span><span data-l="sr">LAPFORM · Rekordi u trčanju</span></h2>
@@ -825,7 +819,6 @@ body.bez-ext .uvoz{grid-template-columns:1fr}
       <div class="progress-wrap" id="lapform-run-chart"></div>
       <ol id="tr-istorija" class="istorija-lista"></ol>
       <button class="timeline-more" id="lapform-run-more" type="button" hidden><span data-l="en">Show all records</span><span data-l="sr">Prikaži sve rekorde</span></button>
-      <details id="tr-isk" hidden><summary><span data-l="en">Excluded runs</span><span data-l="sr">Isključena trčanja</span></summary><ul></ul></details>
     </div>
   </section>
 
@@ -844,8 +837,6 @@ body.bez-ext .uvoz{grid-template-columns:1fr}
           <button id="bc-osvezi" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg> <span class="samo-ext"><span data-l="en">Sync Garmin</span><span data-l="sr">Osveži iz Garmin-a</span></span><span class="samo-web"><span data-l="en">Add / reload file</span><span data-l="sr">Dodaj / učitaj fajl</span></span></button>
           <button id="bc-slika" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 16v-3m4 3V8m4 8v-5"/></svg> <span data-l="en">PB card</span><span data-l="sr">PB kartica</span></button>
           <button id="bc-pdf" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M8.5 15h7M8.5 18h5"/><path d="M8.5 11h2a1.5 1.5 0 0 1 0 3h-2z"/></svg> PDF</button>
-          <button id="bc-uvezi" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Import fixes</span><span data-l="sr">Uvezi ispravke</span></button>
-          <button id="bc-izvezi" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Export fixes</span><span data-l="sr">Izvezi ispravke</span></button>
         </div></div>
       <div id="bc-poruka" class="tr-poruka" role="status" hidden></div>
       <h2 class="naslov-stampa tr-stampa"><span data-l="en">LAPFORM · Cycling records</span><span data-l="sr">LAPFORM · Rekordi u biciklizmu</span></h2>
@@ -853,7 +844,6 @@ body.bez-ext .uvoz{grid-template-columns:1fr}
       <div id="bc-kartice" class="kartice5"></div>
       <div id="bc-tabele"></div>
       <p class="legenda fus-standard"><span data-l="en">Cycling has no official amateur distances, so the standard here is triathlon: 20 km (sprint), 40 km (Olympic), 90 km (70.3) and 180 km (Ironman). “Show common distances too” adds 5, 10, 50, 100 km, 100 miles and 200 km. The power curve is always shown.</span><span data-l="sr">Biciklizam nema zvanične amaterske distance, pa je ovde standard triatlon: 20 km (sprint), 40 km (olimpijski), 90 km (70.3) i 180 km (Ironman). „Prikaži i uobičajene distance” dodaje 5, 10, 50, 100 km, 100 milja i 200 km. Kriva snage se uvek prikazuje.</span></p>
-      <details id="bc-isk" hidden><summary><span data-l="en">Excluded rides</span><span data-l="sr">Isključene vožnje</span></summary><ul></ul></details>
     </div>
   </section>
 
@@ -880,6 +870,30 @@ body.bez-ext .uvoz{grid-template-columns:1fr}
   </section>
 
   <section id="vaga" aria-labelledby="vaga-h">
+
+    <div class="v-glava alati-glava">
+      <h1 id="alati-h"><span data-l="en">Data <em>fixes</em></span><span data-l="sr">Ispravke <em>podataka</em></span></h1>
+      <p class="pod"><span data-l="en">Everything that cleans your data in one place: pool lengths, swims with an unusual pool, excluded runs and rides, and moving fixes between browsers. Records in Swim, Run and Bike update right away.</span><span data-l="sr">Sve što čisti tvoje podatke na jednom mestu: dužine bazena, plivanja u neobičnom bazenu, isključena trčanja i vožnje i prenos ispravki između browsera. Rekordi u plivanju, trčanju i biciklu se odmah preračunaju.</span></p>
+    </div>
+    <div class="v-traka alati-traka"><button id="uvezi-isp" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Import fixes</span><span data-l="sr">Uvezi ispravke</span></button>
+      <button id="izvezi-isp" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Export fixes</span><span data-l="sr">Izvezi ispravke</span></button>
+      <input id="ulaz-isp" type="file" accept=".json,application/json" hidden>
+      <span id="alat-poruka" class="v-status" role="status" hidden></span>
+    </div>
+    <h3 class="alati-nasl"><span data-l="en">Swimming</span><span data-l="sr">Plivanje</span></h3>
+    <details id="cudni" hidden><summary><span data-l="en">Swims in a pool of unusual length</span><span data-l="sr">Plivanja u bazenu neobične dužine</span></summary><ul class="lista"></ul></details>
+    <details id="plivanja">
+      <summary><span data-l="en">All swims, my pools &amp; corrections</span><span data-l="sr">Sva plivanja, moji bazeni i ispravke</span></summary>
+      <div id="masovno"></div>
+      <ul id="lista-plivanja" class="lista"></ul>
+    </details>
+    <h3 class="alati-nasl"><span data-l="en">Running</span><span data-l="sr">Trčanje</span></h3>
+    <p class="legenda alati-prazno" id="tr-isk-prazno"><span data-l="en">No excluded runs. Open a run in Run and click “Exclude this run from records”.</span><span data-l="sr">Nema isključenih trčanja. Otvori trčanje u sekciji Trčanje i klikni „Isključi ovo trčanje iz rekorda”.</span></p>
+    <details id="tr-isk" hidden><summary><span data-l="en">Excluded runs</span><span data-l="sr">Isključena trčanja</span></summary><ul></ul></details>
+    <h3 class="alati-nasl"><span data-l="en">Cycling</span><span data-l="sr">Biciklizam</span></h3>
+    <p class="legenda alati-prazno" id="bc-isk-prazno"><span data-l="en">No excluded rides. Open a ride in Bike and click “Exclude this ride from records”.</span><span data-l="sr">Nema isključenih vožnji. Otvori vožnju u sekciji Bicikl i klikni „Isključi ovu vožnju iz rekorda”.</span></p>
+    <details id="bc-isk" hidden><summary><span data-l="en">Excluded rides</span><span data-l="sr">Isključene vožnje</span></summary><ul></ul></details>
+    <hr class="alati-crta">
     <div class="v-glava">
       <h1 id="vaga-h"><span data-l="en">Scale <em>to Garmin</em></span><span data-l="sr">Vaga <em>u Garmin</em></span></h1>
       <p class="pod"><span data-l="en">Type in the readings from your smart scale app (Huawei, Xiaomi, Withings…) and get a .fit file that Garmin Connect imports as weigh-ins. Nothing is sent anywhere.</span><span data-l="sr">Upiši merenja iz aplikacije svoje pametne vage (Huawei, Xiaomi, Withings…) i dobij .fit fajl koji Garmin Connect uvozi kao merenja. Ništa se nigde ne šalje.</span></p>
@@ -1028,6 +1042,6 @@ body.bez-ext .uvoz{grid-template-columns:1fr}
     </div>
   </div>
 </dialog>
-<script type="module" src="app.js?v=3.2.2"></script>
+<script type="module" src="app.js?v=3.2.3"></script>
 </body>
 </html>
