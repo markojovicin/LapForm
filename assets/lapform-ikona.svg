@@ -2,16 +2,16 @@
   <defs>
     <linearGradient id="ic-bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#10243E"/><stop offset="100%" stop-color="#060D18"/></linearGradient>
     <linearGradient id="ic-l" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00E5FF"/><stop offset="100%" stop-color="#0284C7"/></linearGradient>
-    <linearGradient id="ic-f" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="#34D399"/></linearGradient>
+    <linearGradient id="ic-f" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="#34D399"/></linearGradient>
   </defs>
   <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#ic-bg)" stroke="#1E3A5F" stroke-width="1.5"/>
-  <g transform="translate(12, 13) scale(0.88) skewX(-9)">
-    <rect x="4" y="0" width="9" height="42" rx="3" fill="url(#ic-l)"/>
-    <rect x="17" y="34" width="21" height="8" rx="2" fill="#00E5FF"/>
-    <polygon points="36,31 48,42 36,42" fill="#00E5FF"/>
-    <rect x="17" y="0" width="21" height="8" rx="2" fill="url(#ic-f)"/>
-    <polygon points="36,0 48,0 36,11" fill="#34D399"/>
-    <rect x="17" y="17" width="16" height="8" rx="2" fill="url(#ic-f)"/>
-    <polygon points="31.5,15.5 41,21 31.5,26.5" fill="#34D399"/>
+  <g transform="translate(13, 12) skewX(-9)">
+    <rect x="2" y="0" width="8" height="40" rx="2.5" fill="url(#ic-l)"/>
+    <rect x="2" y="32" width="17" height="8" rx="2.5" fill="#00E5FF"/>
+    <rect x="24" y="0" width="8" height="40" rx="2.5" fill="url(#ic-f)"/>
+    <rect x="24" y="0" width="16" height="8" rx="2.5" fill="url(#ic-f)"/>
+    <polygon points="38,0 47,0 38,8" fill="#34D399"/>
+    <rect x="24" y="16" width="12" height="8" rx="2.5" fill="url(#ic-f)"/>
+    <polygon points="34.5,15 42,20 34.5,25" fill="#34D399"/>
   </g>
 </svg>
