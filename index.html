@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#050B14">
 <link rel="icon" href="assets/lapform-ikona.svg?v=3.1.2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/lapform-ikona-180.png?v=3.1.2">
-<script src="jezik.js?v=3.2.1"></script>
+<script src="jezik.js?v=3.2.2"></script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -179,6 +179,10 @@ table.rek{border-collapse:collapse;width:100%;min-width:max-content}
 .celija .dat{font-family:var(--mono);font-size:11px;color:var(--sivo2)}
 .celija .garmin{font-family:var(--mono);font-size:10.5px;color:#56708A}
 .celija.najnovije{background:color-mix(in srgb,var(--c) 10%,transparent);border-color:color-mix(in srgb,var(--c) 35%,transparent)}
+.standard-traka{display:flex;gap:12px;align-items:flex-start;margin:14px 0;padding:12px 14px;border:1px solid var(--linija);border-left:3px solid var(--cijan);border-radius:12px;background:rgba(0,229,255,.05)}
+.std-ik{width:26px;height:26px;flex:none;color:var(--cijan);margin-top:1px}
+.std-nasl{font-size:14.5px;color:var(--tekst)}.std-nasl b{letter-spacing:.02em}.std-nasl span{color:var(--sivo)}
+.std-tekst{font-size:13px;color:var(--sivo);margin-top:3px}.std-tekst a{color:var(--cijan)}
 .legenda{color:var(--sivo2);font-size:13.5px;margin:12px 2px 30px}
 
 h2.sekcija{font-size:22px;letter-spacing:-.02em;margin:34px 0 4px}
@@ -770,6 +774,7 @@ body.bez-ext .uvoz{grid-template-columns:1fr}
     <div id="najduze" hidden></div>
     <div id="lapform-telemetrija" class="telemetrija" hidden></div>
     <div class="pl-opcije"><label class="tr-opcija uobicajene-l"><input type="checkbox" class="uobicajene" id="pl-uobicajene"> <span data-l="en">Show common distances too</span><span data-l="sr">Prikaži i uobičajene distance</span></label></div>
+    <div class="standard-traka"><svg class="std-ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.2 2.9 7.9 7 9.5 4.1-1.6 7-5.3 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg><div><div class="std-nasl"><b>World Aquatics</b> <span data-l="sr">(bivša FINA) · zvanične discipline</span><span data-l="en">(formerly FINA) · official events</span></div><div class="std-tekst"><span data-l="sr">Mešovito redom delfin, leđno, prsno, slobodno. Distance i stilovi kao u zvaničnim disciplinama; vremena su tvoja lična, iz sata, i nisu zvanično ratifikovani rekordi.</span><span data-l="en">Medley order: butterfly, backstroke, breaststroke, freestyle. Events follow the official rules; times are your own, from your watch, and are not officially ratified records.</span> <a href="https://www.worldaquatics.com/swimming/rules" target="_blank" rel="noopener"><span data-l="sr">Pravila</span><span data-l="en">Rules</span></a></div></div></div>
     <div id="tabele" class="matrica"></div>
     <p class="legenda fus-standard"><span data-l="en">Standard events: World Aquatics (formerly FINA): freestyle 50–1500 m, backstroke, breaststroke and butterfly 50–200 m, IM 100 (25 m pool only), 200 and 400 m. Tick “Show common distances too” for 750, 1000, 1900 (70.3), 2000 and 3800 m (Ironman) and other stroke/distance pairs.</span><span data-l="sr">Zvanične discipline: World Aquatics (bivša FINA): slobodno 50–1500 m, leđno, prsno i delfin 50–200 m, mešovito 100 (samo bazen 25 m), 200 i 400 m. Uz „Prikaži i uobičajene distance” vide se i 750, 1000, 1900 (70.3), 2000 i 3800 m (Ironman) i ostale kombinacije stila i distance.</span></p>
     <p class="legenda"><svg class="ik-in" aria-hidden="true"><use href="#ico-tip-pro"/></svg> <span data-l="en">Click any time to see every length and fix the watch's turns by hand. The small grey “Garmin” time is what you'd get if suspicious lengths (false turns, miscounts) were counted too.</span><span data-l="sr">Klikni na bilo koje vreme da vidiš svaku dužinu i ručno ispraviš okrete. Sitno sivo „Garmin” vreme je ono koje bi se dobilo kad bi se računale i sumnjive dužine (lažni okreti, pogrešno brojanje).</span></p>
@@ -797,6 +802,7 @@ body.bez-ext .uvoz{grid-template-columns:1fr}
     </div>
     <p id="tr-prazno" class="legenda"><span data-l="en">Load your Garmin data above (export file) to see your running records.</span><span data-l="sr">Učitaj Garmin podatke gore (izvoz) da vidiš rekorde u trčanju.</span> <button type="button" class="prazno-ucitaj"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Load data</span><span data-l="sr">Učitaj podatke</span></button></p>
     <div id="tr-rezultati" hidden>
+      <div class="standard-traka"><svg class="std-ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.2 2.9 7.9 7 9.5 4.1-1.6 7-5.3 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg><div><div class="std-nasl"><b>World Athletics</b> <span data-l="sr">(bivša IAAF) · staza i drum</span><span data-l="en">(formerly IAAF) · track and road</span></div><div class="std-tekst"><span data-l="sr">Distance i stilovi kao u zvaničnim disciplinama; vremena su tvoja lična, iz sata, i nisu zvanično ratifikovani rekordi.</span><span data-l="en">Events follow the official rules; times are your own, from your watch, and are not officially ratified records.</span> <a href="https://worldathletics.org/about-iaaf/documents/book-of-rules" target="_blank" rel="noopener"><span data-l="sr">Pravila</span><span data-l="en">Rules</span></a></div></div></div>
       <div class="alati"><div id="tr-info"></div>
         <label class="tr-opcija uobicajene-l"><input type="checkbox" class="uobicajene" id="tr-uobicajene"> <span data-l="en">Show common distances too</span><span data-l="sr">Prikaži i uobičajene distance</span></label>
         <label id="tr-traka-l" class="tr-opcija"><input type="checkbox" id="tr-traka"> <span data-l="en">Include treadmill</span><span data-l="sr">Uključi traku</span></label>
@@ -830,6 +836,7 @@ body.bez-ext .uvoz{grid-template-columns:1fr}
     </div>
     <p id="bc-prazno" class="legenda"><span data-l="en">Load your Garmin data above (export file) to see your cycling records.</span><span data-l="sr">Učitaj Garmin podatke gore (izvoz) da vidiš rekorde u biciklizmu.</span> <button type="button" class="prazno-ucitaj"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Load data</span><span data-l="sr">Učitaj podatke</span></button></p>
     <div id="bc-rezultati" hidden>
+      <div class="standard-traka"><svg class="std-ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.2 2.9 7.9 7 9.5 4.1-1.6 7-5.3 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg><div><div class="std-nasl"><b>World Triathlon</b> <span data-l="sr">· distance biciklističkog dela</span><span data-l="en">· bike-leg distances</span></div><div class="std-tekst"><span data-l="sr">Za amaterski drumski biciklizam UCI nema zvanične distance, pa se koriste triatlon distance (20 / 40 / 90 / 180 km). Distance i stilovi kao u zvaničnim disciplinama; vremena su tvoja lična, iz sata, i nisu zvanično ratifikovani rekordi.</span><span data-l="en">UCI has no official amateur road distances, so triathlon bike legs are used (20 / 40 / 90 / 180 km). Events follow the official rules; times are your own, from your watch, and are not officially ratified records.</span> <a href="https://triathlon.org/documents/competition-rules" target="_blank" rel="noopener"><span data-l="sr">Pravila</span><span data-l="en">Rules</span></a></div></div></div>
       <div class="alati"><div id="bc-info"></div>
         <label class="tr-opcija uobicajene-l"><input type="checkbox" class="uobicajene" id="bc-uobicajene"> <span data-l="en">Show common distances too</span><span data-l="sr">Prikaži i uobičajene distance</span></label>
         <label id="bc-sobno-l" class="tr-opcija"><input type="checkbox" id="bc-sobno"> <span data-l="en">Include indoor trainer</span><span data-l="sr">Uključi sobni trenažer</span></label>
@@ -1021,6 +1028,6 @@ body.bez-ext .uvoz{grid-template-columns:1fr}
     </div>
   </div>
 </dialog>
-<script type="module" src="app.js?v=3.2.1"></script>
+<script type="module" src="app.js?v=3.2.2"></script>
 </body>
 </html>
