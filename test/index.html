@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#050B14">
 <link rel="icon" href="assets/lapform-ikona.svg?v=3.1.2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/lapform-ikona-180.png?v=3.1.2">
-<script src="jezik.js?v=3.2.0"></script>
+<script src="jezik.js?v=3.2.1"></script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -76,6 +76,7 @@ body.ucitano .hero h1{font-size:clamp(26px,3.6vw,36px);max-width:none}
 .glavno:hover{filter:brightness(1.08)}
 .glavno:disabled{opacity:.5;cursor:not-allowed}
 .sync .kako{font-size:14px;color:var(--sivo2);margin-top:12px}
+#ucitaj-garmin-puno{display:block;margin-top:8px}
 #ext-status{margin-top:14px;font-weight:600;color:var(--cijan);font-size:15.5px}
 #ext-status.greska{color:var(--crveno)}
 #ext-vreme{color:var(--sivo2);font-size:13.5px;margin-top:8px;font-family:var(--mono)}
@@ -717,8 +718,9 @@ body.bez-ext .uvoz{grid-template-columns:1fr}
     </div>
     <div class="kartica sync samo-ext">
       <h2><span data-l="en">Direct import from Garmin Connect</span><span data-l="sr">Direktan uvoz iz Garmin Connect-a</span></h2>
-      <p><span data-l="en">Pulls all your pool swims and runs if you're signed in to Garmin Connect in this browser.</span><span data-l="sr">Povlači sva tvoja plivanja u bazenu i trčanja ako si prijavljen na Garmin Connect u ovom browseru.</span></p>
+      <p><span data-l="en">Pulls your pool swims, runs and rides if you're signed in to Garmin Connect in this browser. After the first time, only activities added since the last sync are downloaded.</span><span data-l="sr">Povlači tvoja plivanja u bazenu, trčanja i vožnje ako si prijavljen na Garmin Connect u ovom browseru. Posle prvog puta preuzima samo aktivnosti dodate od poslednje sinhronizacije.</span></p>
       <button id="ucitaj-garmin" class="glavno" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg> <span data-l="en">Load from Garmin Connect</span><span data-l="sr">Učitaj iz Garmin Connect-a</span></button>
+      <button id="ucitaj-garmin-puno" class="tekst" type="button" title=""><span data-l="en">Full sync (re-download everything)</span><span data-l="sr">Puna sinhronizacija (sve ponovo)</span></button>
       <div id="ext-status" role="status" hidden></div>
       <div id="ext-vreme"></div>
     </div>
@@ -1027,6 +1029,6 @@ body.bez-ext .uvoz{grid-template-columns:1fr}
     </div>
   </div>
 </dialog>
-<script type="module" src="app.js?v=3.2.0"></script>
+<script type="module" src="app.js?v=3.2.1"></script>
 </body>
 </html>
