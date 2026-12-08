@@ -2,6 +2,7 @@
 <html lang="en" data-jezik="en">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LAPFORM – Swim performance, decoded</title>
 <meta name="description" content="Drop your Garmin export and see your pool swimming personal bests for every stroke and distance, 50 to 2000 m, running records 100 m to marathon with GPS glitches removed, plus a scale-to-Garmin tool. Everything runs in your browser – nothing is uploaded.">
@@ -574,9 +575,10 @@ nav.moduli button[aria-pressed="true"] .nav-ikona{color:var(--disc);opacity:1;fi
 .brend-tekst{display:flex;flex-direction:column;line-height:1.05}
 .brend-pod{font-family:var(--mono);font-size:8.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#64748B;margin-top:3px;white-space:nowrap}
 @media (max-width:1180px){.brend-pod{display:none}}
+body.bez-ext .uvoz{grid-template-columns:1fr}
 </style>
 </head>
-<body>
+<body class="bez-ext">
 <!-- LAPFORM 3.1 · thin-line triathlon icon sprite (32×32, currentColor) -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
   <defs>
@@ -691,18 +693,12 @@ nav.moduli button[aria-pressed="true"] .nav-ikona{color:var(--disc);opacity:1;fi
       <div id="ext-status" role="status" hidden></div>
       <div id="ext-vreme"></div>
     </div>
-    <div class="kartica sync samo-web">
-      <h2><span data-l="en">Direct import from Garmin Connect</span><span data-l="sr">Direktan uvoz iz Garmin Connect-a</span></h2>
-      <p><span data-l="en">With the free LAPFORM Chrome extension, one click loads every pool swim from your Garmin Connect account. No export, no waiting for e-mails.</span><span data-l="sr">Uz besplatnu LAPFORM ekstenziju za Chrome, jedan klik učitava sva plivanja u bazenu sa tvog Garmin Connect naloga. Bez izvoza i čekanja mejla.</span></p>
-      <a class="glavno" href="extension/lapform-ekstenzija.zip" download="lapform-ekstenzija.zip"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 17v3h16v-3"/></svg> <span data-l="en">Get the Chrome extension</span><span data-l="sr">Preuzmi ekstenziju za Chrome</span></a>
-      <div class="kako"><span data-l="en">Unzip, open chrome://extensions, turn on Developer mode, “Load unpacked”.</span><span data-l="sr">Raspakuj, otvori chrome://extensions, uključi Developer mode, „Load unpacked”.</span></div>
-    </div>
     <div class="izvori" role="group" aria-label="Data source">
       <span class="izvori-n"><span data-l="en">Your watch / app:</span><span data-l="sr">Tvoj sat / aplikacija:</span></span>
       <button type="button" data-izvor="garmin">Garmin</button><button type="button" data-izvor="coros">Coros</button><button type="button" data-izvor="suunto">Suunto</button><button type="button" data-izvor="strava">Strava</button><button type="button" data-izvor="apple">Apple Health</button><button type="button" data-izvor="ostalo"><span data-l="en">Other</span><span data-l="sr">Ostalo</span></button>
     </div>
     <div class="izvor-upustvo">
-      <p data-izvor-txt="garmin"><span data-l="en"><b>Garmin:</b> easiest with the Chrome extension above (one click). Or drop the full “Export Your Data” archive, or single activities exported with “Export Original”.</span><span data-l="sr"><b>Garmin:</b> najlakše preko Chrome ekstenzije iznad (jedan klik). Ili prevuci ceo „Export Your Data” arhiv, ili pojedinačne aktivnosti preuzete sa „Export Original”.</span></p>
+      <p data-izvor-txt="garmin"><span data-l="en"><b>Garmin:</b> drop the full “Export Your Data” archive, or single activities exported with “Export Original”.</span><span data-l="sr"><b>Garmin:</b> prevuci ceo „Export Your Data” arhiv, ili pojedinačne aktivnosti preuzete sa „Export Original”.</span></p>
       <p data-izvor-txt="coros"><span data-l="en"><b>Coros:</b> open an activity in COROS Training Hub (t.coros.com) or the COROS app and export it as <b>FIT</b>, then drop the files here. For your whole history at once: connect COROS to Strava and use the Strava archive.</span><span data-l="sr"><b>Coros:</b> otvori aktivnost u COROS Training Hub-u (t.coros.com) ili COROS aplikaciji i izvezi je kao <b>FIT</b>, pa prevuci fajlove ovde. Za celu istoriju odjednom: poveži COROS sa Stravom i koristi Strava arhiv.</span></p>
       <p data-izvor-txt="suunto"><span data-l="en"><b>Suunto:</b> in the Suunto app open an activity, tap ⋯ and export the <b>FIT</b> file, then drop it here. For your whole history at once: connect Suunto to Strava and use the Strava archive.</span><span data-l="sr"><b>Suunto:</b> u Suunto aplikaciji otvori aktivnost, tapni ⋯ i izvezi <b>FIT</b> fajl, pa ga prevuci ovde. Za celu istoriju odjednom: poveži Suunto sa Stravom i koristi Strava arhiv.</span></p>
       <p data-izvor-txt="strava"><span data-l="en"><b>Strava:</b> on strava.com go to Settings → My Account → “Download or Delete Your Account” → “Request your archive”. Strava e-mails you a zip: drop the whole zip here. It contains the original files from any watch.</span><span data-l="sr"><b>Strava:</b> na strava.com idi na Settings → My Account → „Download or Delete Your Account” → „Request your archive”. Strava ti pošalje zip mejlom: prevuci ceo zip ovde. U njemu su originalni fajlovi sa bilo kog sata.</span></p>
@@ -766,7 +762,7 @@ nav.moduli button[aria-pressed="true"] .nav-ikona{color:var(--disc);opacity:1;fi
       <h1 id="tr-h"><span data-l="en">Running records <em>you can trust.</em></span><span data-l="sr">Rekordi u trčanju <em>kojima veruješ.</em></span></h1>
       <p class="pod"><span data-l="en">Best times from 100 m to the marathon, found anywhere inside your runs, per year and all-time. GPS jumps are detected and kept out, and you can exclude any run.</span><span data-l="sr">Najbolja vremena od 100 m do maratona, bilo gde unutar tvojih trčanja, po godinama i ukupno. GPS skokovi se otkrivaju i ne ulaze u rekord, a svako trčanje možeš da isključiš.</span></p>
     </div>
-    <p id="tr-prazno" class="legenda"><span data-l="en">Load your Garmin data above (extension or export file) to see your running records.</span><span data-l="sr">Učitaj Garmin podatke gore (ekstenzija ili izvoz) da vidiš rekorde u trčanju.</span></p>
+    <p id="tr-prazno" class="legenda"><span data-l="en">Load your Garmin data above (export file) to see your running records.</span><span data-l="sr">Učitaj Garmin podatke gore (izvoz) da vidiš rekorde u trčanju.</span></p>
     <div id="tr-rezultati" hidden>
       <div class="alati"><div id="tr-info"></div>
         <label id="tr-traka-l" class="tr-opcija"><input type="checkbox" id="tr-traka"> <span data-l="en">Include treadmill</span><span data-l="sr">Uključi traku</span></label>
@@ -797,7 +793,7 @@ nav.moduli button[aria-pressed="true"] .nav-ikona{color:var(--disc);opacity:1;fi
       <h1 id="bc-h"><span data-l="en">Cycling records <em>from your rides.</em></span><span data-l="sr">Rekordi u biciklizmu <em>iz tvojih vožnji.</em></span></h1>
       <p class="pod"><span data-l="en">Fastest 5 km to 200 km found anywhere inside your rides, best power for 5 s to 60 min (if you ride with a power meter), biggest climbs in 5–60 min, and your longest rides. GPS jumps are repaired, and you can exclude any ride.</span><span data-l="sr">Najbrži 5 km do 200 km bilo gde unutar tvojih vožnji, najbolja snaga od 5 s do 60 min (ako voziš sa meračem snage), najveći usponi za 5–60 min i najduže vožnje. GPS skokovi se ispravljaju, a svaku vožnju možeš da isključiš.</span></p>
     </div>
-    <p id="bc-prazno" class="legenda"><span data-l="en">Load your Garmin data above (extension or export file) to see your cycling records.</span><span data-l="sr">Učitaj Garmin podatke gore (ekstenzija ili izvoz) da vidiš rekorde u biciklizmu.</span></p>
+    <p id="bc-prazno" class="legenda"><span data-l="en">Load your Garmin data above (export file) to see your cycling records.</span><span data-l="sr">Učitaj Garmin podatke gore (izvoz) da vidiš rekorde u biciklizmu.</span></p>
     <div id="bc-rezultati" hidden>
       <div class="alati"><div id="bc-info"></div>
         <label id="bc-sobno-l" class="tr-opcija"><input type="checkbox" id="bc-sobno"> <span data-l="en">Include indoor trainer</span><span data-l="sr">Uključi sobni trenažer</span></label>
@@ -822,7 +818,7 @@ nav.moduli button[aria-pressed="true"] .nav-ikona{color:var(--disc);opacity:1;fi
       <h1 id="pr-h"><span data-l="en">Race predictions <em>from your records.</em></span><span data-l="sr">Predviđanja <em>iz tvojih rekorda.</em></span></h1>
       <p class="pod"><span data-l="en">What your clean records say you can run, swim and ride today: running VDOT and training paces, swim CSS and open-water times, bike estimates, and full triathlon, aquathlon and duathlon times with your own transitions.</span><span data-l="sr">Šta tvoji čisti rekordi kažu da danas možeš da istrčiš, otplivaš i odvoziš: VDOT i trening tempa za trčanje, CSS i vremena u otvorenoj vodi, procene za bicikl i cela vremena za triatlon, akvatlon i duatlon sa tvojim tranzicijama.</span></p>
     </div>
-    <p id="pr-prazno" class="legenda"><span data-l="en">Load your Garmin data above (extension or export file) to see predictions.</span><span data-l="sr">Učitaj Garmin podatke gore (ekstenzija ili izvoz) da vidiš predviđanja.</span></p>
+    <p id="pr-prazno" class="legenda"><span data-l="en">Load your Garmin data above (export file) to see predictions.</span><span data-l="sr">Učitaj Garmin podatke gore (izvoz) da vidiš predviđanja.</span></p>
     <div id="pr-rezultati" hidden>
       <div class="pr-polja">
         <label><span data-l="en">Form from</span><span data-l="sr">Forma iz</span><select id="pr-period"><option value="12m">last 12 months</option><option value="sve">all-time records</option></select></label>
@@ -868,7 +864,7 @@ nav.moduli button[aria-pressed="true"] .nav-ikona{color:var(--disc);opacity:1;fi
     <div class="kartica">
       <div class="ik"><svg width="22" height="22" aria-hidden="true" class="ik-cijan"><use href="#ico-track-pro"/></svg></div><svg class="wm-ikona" aria-hidden="true"><use href="#ico-track-pro"/></svg>
       <h3><span data-l="en">How it works</span><span data-l="sr">Kako radi</span></h3>
-      <ol class="koraci-mini"><li><span data-l="en">Export your data from Garmin (or use the extension).</span><span data-l="sr">Izvezi podatke iz Garmin-a (ili koristi ekstenziju).</span></li><li><span data-l="en">Drop the file here.</span><span data-l="sr">Prevuci fajl ovde.</span></li><li><span data-l="en">See your best time for every stroke and distance.</span><span data-l="sr">Vidi najbolje vreme za svaki stil i distancu.</span></li></ol>
+      <ol class="koraci-mini"><li><span data-l="en">Export your data from Garmin.</span><span data-l="sr">Izvezi podatke iz Garmin-a.</span></li><li><span data-l="en">Drop the file here.</span><span data-l="sr">Prevuci fajl ovde.</span></li><li><span data-l="en">See your best time for every stroke and distance.</span><span data-l="sr">Vidi najbolje vreme za svaki stil i distancu.</span></li></ol>
     </div>
     <div class="kartica">
       <div class="ik"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><svg class="wm-ikona" aria-hidden="true"><use href="#ico-swim-pro"/></svg>
