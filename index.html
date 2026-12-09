@@ -5,11 +5,11 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LAPFORM – Swim · Bike · Run Performance</title>
-<meta name="description" content="Drop your Garmin export and see clean personal bests for pool swimming (every stroke and distance), cycling and running with GPS glitches removed, race predictions for triathlon and running, plus a scale-to-Garmin tool. Everything runs in your browser – nothing is uploaded.">
+<meta name="description" content="Drop your watch export (Garmin, Coros, Suunto, Strava, Apple Health) and see clean personal bests for pool swimming (every stroke and distance), cycling and running with GPS glitches removed, race predictions for triathlon and running, plus a scale-to-Garmin tool. Everything runs in your browser – nothing is uploaded.">
 <meta name="theme-color" content="#050B14">
 <link rel="icon" href="assets/lapform-ikona.svg?v=3.1.2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/lapform-ikona-180.png?v=3.1.2">
-<script src="jezik.js?v=3.2.10"></script>
+<script src="jezik.js?v=3.2.11"></script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -717,7 +717,7 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
     <span class="bedz"><i></i><span data-l="en">100% local · zero upload</span><span data-l="sr">100% lokalno · bez slanja</span></span>
     <nav class="moduli" aria-label="Sections"><button type="button" data-modul="plivanje" aria-pressed="true"><svg class="nav-ikona" width="20" height="20" aria-hidden="true"><use href="#ico-swim-pro"/></svg> <span data-l="en">Swim</span><span data-l="sr">Plivanje</span></button><button type="button" data-modul="bicikl" aria-pressed="false"><svg class="nav-ikona" width="20" height="20" aria-hidden="true"><use href="#ico-bike-pro"/></svg> <span data-l="en">Bike</span><span data-l="sr">Bicikl</span></button><button type="button" data-modul="trcanje" aria-pressed="false"><svg class="nav-ikona" width="20" height="20" aria-hidden="true"><use href="#ico-run-pro"/></svg> <span data-l="en">Run</span><span data-l="sr">Trčanje</span></button><button type="button" data-modul="predvidjanja" aria-pressed="false"><svg class="nav-ikona" width="20" height="20" aria-hidden="true"><use href="#ico-stopwatch-pro"/></svg> <span data-l="en">Predict</span><span data-l="sr">Predviđanja</span></button><button type="button" data-modul="vaga" aria-pressed="false"><svg class="nav-ikona" width="20" height="20" aria-hidden="true"><use href="#ico-scale-pro"/></svg> <span data-l="en">Tools</span><span data-l="sr">Alati</span></button></nav>
     <span class="razmak"></span>
-    <button class="dugme-mali" id="otvori-vodic" type="button">?<span class="duzi"> <span data-l="en">How to export from Garmin</span><span data-l="sr">Kako da izvezem iz Garmin-a</span></span></button>
+    <button class="dugme-mali" id="otvori-vodic" type="button">?<span class="duzi"> <span data-l="en">How to export your data</span><span data-l="sr">Kako da izvezem podatke</span></span></button>
     <div class="jezik"><select id="jezik-izbor" aria-label="Language / Jezik / Sprache / Sprog"><option value="en">EN</option><option value="sr">SR</option><option value="de">DE</option><option value="da">DA</option></select></div>
   </div>
 </header>
@@ -733,11 +733,11 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
     </svg>
     <p class="eyebrow"><span data-l="en">Swim performance, decoded</span><span data-l="sr">Plivanje, dešifrovano</span></p>
     <h1><span data-l="en">Every stroke has a <em>personal best.</em></span><span data-l="sr">Svaki stil ima svoj <em>lični rekord.</em></span></h1>
-    <p class="pod"><span data-l="en">Your fastest pool times for every stroke and distance, straight from your Garmin data. False turns filtered, nothing uploaded.</span><span data-l="sr">Tvoja najbrža vremena u bazenu za svaki stil i distancu, direktno iz Garmin podataka. Lažni okreti filtrirani, ništa se ne šalje.</span></p>
+    <p class="pod"><span data-l="en">Your fastest pool times for every stroke and distance, straight from your watch data. False turns filtered, nothing uploaded.</span><span data-l="sr">Tvoja najbrža vremena u bazenu za svaki stil i distancu, direktno iz podataka sa sata. Lažni okreti filtrirani, ništa se ne šalje.</span></p>
     <ul class="cipovi">
       <li><span class="t" style="background:var(--c-slobodno)"></span><span data-l="en">5 strokes incl. IM</span><span data-l="sr">5 stilova sa mešovitim</span></li>
       <li><span class="t" style="background:var(--c-ledno)"></span>50 – 2000 m</li>
-      <li><span class="t" style="background:var(--c-prsno)"></span>Garmin FIT · ZIP</li>
+      <li><span class="t" style="background:var(--c-prsno)"></span>FIT · GPX · ZIP</li>
       <li><span class="t" style="background:var(--c-delfin)"></span><span data-l="en">Runs in your browser</span><span data-l="sr">Radi u tvom browseru</span></li>
     </ul>
   </section>
@@ -775,7 +775,7 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
       <div>
         <div class="veliko"><span class="mis"><span data-l="en">Drop your .zip, .fit or .gpx files here</span><span data-l="sr">Prevuci .zip, .fit ili .gpx fajlove ovde</span></span><span class="dodir"><span data-l="en">Choose .zip, .fit or .gpx files</span><span data-l="sr">Izaberi .zip, .fit ili .gpx fajlove</span></span></div>
         <div class="malo"><span data-l="en">Garmin, Coros, Suunto, Strava archive, Apple Health export or single activities</span><span data-l="sr">Garmin, Coros, Suunto, Strava arhiv, Apple Health izvoz ili pojedinačne aktivnosti</span></div>
-        <div class="linkovi"><button type="button" id="primer-link" class="primer-dugme samo-web"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.2"/><path d="M5.5 20c.6-3.6 3.2-5.8 6.5-5.8s5.9 2.2 6.5 5.8"/></svg><span data-l="en">Load sample athlete (Swim · Bike · Run)</span><span data-l="sr">Učitaj primer sportiste (plivanje · bicikl · trčanje)</span></button><a href="#" id="izaberi-link"><span data-l="en">or choose a file</span><span data-l="sr">ili izaberi fajl</span></a><button type="button" id="vodic-link"><span data-l="en">How do I get my Garmin export?</span><span data-l="sr">Kako da preuzmem izvoz iz Garmin-a?</span></button></div>
+        <div class="linkovi"><button type="button" id="primer-link" class="primer-dugme samo-web"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.2"/><path d="M5.5 20c.6-3.6 3.2-5.8 6.5-5.8s5.9 2.2 6.5 5.8"/></svg><span data-l="en">Load sample athlete (Swim · Bike · Run)</span><span data-l="sr">Učitaj primer sportiste (plivanje · bicikl · trčanje)</span></button><a href="#" id="izaberi-link"><span data-l="en">or choose a file</span><span data-l="sr">ili izaberi fajl</span></a><button type="button" id="vodic-link"><span data-l="en">How do I export my data?</span><span data-l="sr">Kako da izvezem podatke?</span></button></div>
       </div>
     </div>
     <input id="ulaz" type="file" accept=".zip,.fit,.tcx,.gpx,.gz,.json,.xml" multiple hidden>
@@ -804,7 +804,7 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
     <div class="standard-traka"><svg class="std-ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.2 2.9 7.9 7 9.5 4.1-1.6 7-5.3 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg><div><div class="std-nasl"><b>World Aquatics</b> <span data-l="sr">(bivša FINA) · zvanične discipline</span><span data-l="en">(formerly FINA) · official events</span></div><div class="std-tekst"><span data-l="sr">Mešovito redom delfin, leđno, prsno, slobodno. Distance i stilovi kao u zvaničnim disciplinama; vremena su tvoja lična, iz sata, i nisu zvanično ratifikovani rekordi.</span><span data-l="en">Medley order: butterfly, backstroke, breaststroke, freestyle. Events follow the official rules; times are your own, from your watch, and are not officially ratified records.</span> <a href="https://www.worldaquatics.com/swimming/rules" target="_blank" rel="noopener"><span data-l="sr">Pravila</span><span data-l="en">Rules</span></a></div></div></div>
     <div id="tabele" class="matrica"></div>
     <p class="legenda fus-standard"><span data-l="en">Standard events: World Aquatics (formerly FINA): freestyle 50–1500 m, backstroke, breaststroke and butterfly 50–200 m, IM 100 (25 m pool only), 200 and 400 m. Tick “Show common distances too” for 750, 1000, 1900 (70.3), 2000 and 3800 m (Ironman) and other stroke/distance pairs.</span><span data-l="sr">Zvanične discipline: World Aquatics (bivša FINA): slobodno 50–1500 m, leđno, prsno i delfin 50–200 m, mešovito 100 (samo bazen 25 m), 200 i 400 m. Uz „Prikaži i uobičajene distance” vide se i 750, 1000, 1900 (70.3), 2000 i 3800 m (Ironman) i ostale kombinacije stila i distance.</span></p>
-    <p class="legenda"><svg class="ik-in" aria-hidden="true"><use href="#ico-tip-pro"/></svg> <span data-l="en">Click any time to see every length and fix the watch's turns by hand. The small grey “Garmin” time is what you'd get if suspicious lengths (false turns, miscounts) were counted too.</span><span data-l="sr">Klikni na bilo koje vreme da vidiš svaku dužinu i ručno ispraviš okrete. Sitno sivo „Garmin” vreme je ono koje bi se dobilo kad bi se računale i sumnjive dužine (lažni okreti, pogrešno brojanje).</span></p>
+    <p class="legenda"><svg class="ik-in" aria-hidden="true"><use href="#ico-tip-pro"/></svg> <span data-l="en">Click any time to see every length and fix the watch's turns by hand. The small grey “raw” time is what you'd get if suspicious lengths (false turns, miscounts) were counted too.</span><span data-l="sr">Klikni na bilo koje vreme da vidiš svaku dužinu i ručno ispraviš okrete. Sitno sivo „sirovo” vreme je ono koje bi se dobilo kad bi se računale i sumnjive dužine (lažni okreti, pogrešno brojanje).</span></p>
 
     <section id="istorija">
       <h2 class="sekcija"><span data-l="en">Record history</span><span data-l="sr">Istorija rekorda</span></h2>
@@ -821,7 +821,7 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
       <h1 id="tr-h"><span data-l="en">Running records <em>you can trust.</em></span><span data-l="sr">Rekordi u trčanju <em>kojima veruješ.</em></span></h1>
       <p class="pod"><span data-l="en">Best times from 100 m to the marathon, found anywhere inside your runs, per year and all-time. GPS jumps are detected and kept out, and you can exclude any run.</span><span data-l="sr">Najbolja vremena od 100 m do maratona, bilo gde unutar tvojih trčanja, po godinama i ukupno. GPS skokovi se otkrivaju i ne ulaze u rekord, a svako trčanje možeš da isključiš.</span></p>
     </div>
-    <p id="tr-prazno" class="legenda"><span data-l="en">Load your Garmin data above (export file) to see your running records.</span><span data-l="sr">Učitaj Garmin podatke gore (izvoz) da vidiš rekorde u trčanju.</span> <button type="button" class="prazno-ucitaj"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Load data</span><span data-l="sr">Učitaj podatke</span></button></p>
+    <p id="tr-prazno" class="legenda"><span data-l="en">Load your watch data above (export file) to see your running records.</span><span data-l="sr">Učitaj podatke sa sata gore (izvoz) da vidiš rekorde u trčanju.</span> <button type="button" class="prazno-ucitaj"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Load data</span><span data-l="sr">Učitaj podatke</span></button></p>
     <div id="tr-rezultati" hidden>
       <div class="standard-traka"><svg class="std-ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.2 2.9 7.9 7 9.5 4.1-1.6 7-5.3 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg><div><div class="std-nasl"><b>World Athletics</b> <span data-l="sr">(bivša IAAF) · staza i drum</span><span data-l="en">(formerly IAAF) · track and road</span></div><div class="std-tekst"><span data-l="sr">Distance i stilovi kao u zvaničnim disciplinama; vremena su tvoja lična, iz sata, i nisu zvanično ratifikovani rekordi.</span><span data-l="en">Events follow the official rules; times are your own, from your watch, and are not officially ratified records.</span> <a href="https://worldathletics.org/about-iaaf/documents/book-of-rules" target="_blank" rel="noopener"><span data-l="sr">Pravila</span><span data-l="en">Rules</span></a></div></div></div>
       <div class="alati"><div id="tr-info"></div>
@@ -852,7 +852,7 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
       <h1 id="bc-h"><span data-l="en">Cycling records <em>from your rides.</em></span><span data-l="sr">Rekordi u biciklizmu <em>iz tvojih vožnji.</em></span></h1>
       <p class="pod"><span data-l="en">Fastest 5 km to 200 km found anywhere inside your rides, best power for 5 s to 60 min (if you ride with a power meter), biggest climbs in 5–60 min, and your longest rides. GPS jumps are repaired, and you can exclude any ride.</span><span data-l="sr">Najbrži 5 km do 200 km bilo gde unutar tvojih vožnji, najbolja snaga od 5 s do 60 min (ako voziš sa meračem snage), najveći usponi za 5–60 min i najduže vožnje. GPS skokovi se ispravljaju, a svaku vožnju možeš da isključiš.</span></p>
     </div>
-    <p id="bc-prazno" class="legenda"><span data-l="en">Load your Garmin data above (export file) to see your cycling records.</span><span data-l="sr">Učitaj Garmin podatke gore (izvoz) da vidiš rekorde u biciklizmu.</span> <button type="button" class="prazno-ucitaj"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Load data</span><span data-l="sr">Učitaj podatke</span></button></p>
+    <p id="bc-prazno" class="legenda"><span data-l="en">Load your watch data above (export file) to see your cycling records.</span><span data-l="sr">Učitaj podatke sa sata gore (izvoz) da vidiš rekorde u biciklizmu.</span> <button type="button" class="prazno-ucitaj"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Load data</span><span data-l="sr">Učitaj podatke</span></button></p>
     <div id="bc-rezultati" hidden>
       <div class="standard-traka"><svg class="std-ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.2 2.9 7.9 7 9.5 4.1-1.6 7-5.3 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg><div><div class="std-nasl"><b>World Triathlon</b> <span data-l="sr">· distance biciklističkog dela</span><span data-l="en">· bike-leg distances</span></div><div class="std-tekst"><span data-l="sr">Za amaterski drumski biciklizam UCI nema zvanične distance, pa se koriste triatlon distance (20 / 40 / 90 / 180 km). Distance i stilovi kao u zvaničnim disciplinama; vremena su tvoja lična, iz sata, i nisu zvanično ratifikovani rekordi.</span><span data-l="en">UCI has no official amateur road distances, so triathlon bike legs are used (20 / 40 / 90 / 180 km). Events follow the official rules; times are your own, from your watch, and are not officially ratified records.</span> <a href="https://triathlon.org/documents/competition-rules" target="_blank" rel="noopener"><span data-l="sr">Pravila</span><span data-l="en">Rules</span></a></div></div></div>
       <div class="alati"><div id="bc-info"></div>
@@ -877,7 +877,7 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
       <h1 id="pr-h"><span data-l="en">Race predictions <em>from your records.</em></span><span data-l="sr">Predviđanja <em>iz tvojih rekorda.</em></span></h1>
       <p class="pod"><span data-l="en">What your clean records say you can run, swim and ride today: running VDOT and training paces, swim CSS and open-water times, bike estimates, and full triathlon, aquathlon and duathlon times with your own transitions.</span><span data-l="sr">Šta tvoji čisti rekordi kažu da danas možeš da istrčiš, otplivaš i odvoziš: VDOT i trening tempa za trčanje, CSS i vremena u otvorenoj vodi, procene za bicikl i cela vremena za triatlon, akvatlon i duatlon sa tvojim tranzicijama.</span></p>
     </div>
-    <p id="pr-prazno" class="legenda"><span data-l="en">Load your Garmin data above (export file) to see predictions.</span><span data-l="sr">Učitaj Garmin podatke gore (izvoz) da vidiš predviđanja.</span> <button type="button" class="prazno-ucitaj"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Load data</span><span data-l="sr">Učitaj podatke</span></button></p>
+    <p id="pr-prazno" class="legenda"><span data-l="en">Load your watch data above (export file) to see predictions.</span><span data-l="sr">Učitaj podatke sa sata gore (izvoz) da vidiš predviđanja.</span> <button type="button" class="prazno-ucitaj"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Load data</span><span data-l="sr">Učitaj podatke</span></button></p>
     <div id="pr-rezultati" hidden>
       <div class="pr-polja">
         <label><span data-l="en">Form from</span><span data-l="sr">Forma iz</span><select id="pr-period"><option value="12m">last 12 months</option><option value="sve">all-time records</option></select></label>
@@ -947,12 +947,12 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
     <div class="kartica">
       <div class="ik"><svg width="22" height="22" aria-hidden="true" class="ik-cijan"><use href="#ico-track-pro"/></svg></div><svg class="wm-ikona" aria-hidden="true"><use href="#ico-track-pro"/></svg>
       <h3><span data-l="en">How it works</span><span data-l="sr">Kako radi</span></h3>
-      <ol class="koraci-mini"><li><span data-l="en">Export your data from Garmin.</span><span data-l="sr">Izvezi podatke iz Garmin-a.</span></li><li><span data-l="en">Drop the file here.</span><span data-l="sr">Prevuci fajl ovde.</span></li><li><span data-l="en">See your best time for every stroke and distance.</span><span data-l="sr">Vidi najbolje vreme za svaki stil i distancu.</span></li></ol>
+      <ol class="koraci-mini"><li><span data-l="en">Export your data from your watch or app.</span><span data-l="sr">Izvezi podatke iz sata ili aplikacije.</span></li><li><span data-l="en">Drop the file here.</span><span data-l="sr">Prevuci fajl ovde.</span></li><li><span data-l="en">See your best time for every stroke and distance.</span><span data-l="sr">Vidi najbolje vreme za svaki stil i distancu.</span></li></ol>
     </div>
     <div class="kartica">
       <div class="ik"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><svg class="wm-ikona" aria-hidden="true"><use href="#ico-swim-pro"/></svg>
       <h3><span data-l="en">Private by design</span><span data-l="sr">Privatno od starta</span></h3>
-      <p><span data-l="en">No account, no install, no server. Your files are read in this browser using Garmin's official FIT SDK and never leave your device.</span><span data-l="sr">Bez naloga, instalacije i servera. Fajlovi se čitaju u ovom browseru zvaničnim Garmin FIT SDK-om i nikad ne napuštaju tvoj uređaj.</span></p>
+      <p><span data-l="en">No account, no install, no server. Your files are read in this browser using the official FIT SDK and never leave your device.</span><span data-l="sr">Bez naloga, instalacije i servera. Fajlovi se čitaju u ovom browseru zvaničnim FIT SDK-om i nikad ne napuštaju tvoj uređaj.</span></p>
     </div>
     <div class="kartica">
       <div class="ik"><svg width="22" height="22" aria-hidden="true" class="ik-zlato"><use href="#ico-stopwatch-pro"/></svg></div><svg class="wm-ikona" aria-hidden="true"><use href="#ico-stopwatch-pro"/></svg>
@@ -969,8 +969,8 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
         <li><b>IM</b> = butterfly, backstroke, breaststroke, freestyle in that order, each stroke about a quarter of the lengths (e.g. 3+2+3+2 for 200 m in a 20 m pool).</li>
         <li><b>Distances</b> 50, 100, 200, 400, 750, 800, 1000, 1500, 2000 m. Lengths = distance / pool length; if that's not a whole number (e.g. 750 m in a 20 m pool), the distance is skipped.</li>
         <li><b>Longest non-stop swim</b> = the most consecutive lengths without a rest, any stroke (ties: the faster one).</li>
-        <li>Every pool length (20, 25, 50 m, 25 yd…) gets its own table, plus the “All pools” table. The pool length comes from Garmin Connect when the export contains it (so later edits count), otherwise from the watch. You can correct it per swim or set a permanent rule under “My pools”.</li>
-        <li><b>Suspicious length</b> = shorter than 70% of the usual time for that stroke in that swim (if the swim has fewer than 4 lengths of that stroke, all your swims in the same pool length are used) or faster than the world record. Exception: a fast length with a normal stroke count inside a fast set (e.g. a 4×25 sprint after a rest) is a real sprint, not a false turn, and counts. Runs containing one are left out of the record; the grey “Garmin” time shows what you'd get with them. A short “rest” in the middle of a length (the watch splits the length) is merged back automatically.</li>
+        <li>Every pool length (20, 25, 50 m, 25 yd…) gets its own table, plus the “All pools” table. The pool length comes from the watch; with a full Garmin export it comes from Garmin Connect (so later edits there count). You can correct it per swim or set a permanent rule under “My pools”.</li>
+        <li><b>Suspicious length</b> = shorter than 70% of the usual time for that stroke in that swim (if the swim has fewer than 4 lengths of that stroke, all your swims in the same pool length are used) or faster than the world record. Exception: a fast length with a normal stroke count inside a fast set (e.g. a 4×25 sprint after a rest) is a real sprint, not a false turn, and counts. Runs containing one are left out of the record; the grey “raw” time shows what you'd get with them. A short “rest” in the middle of a length (the watch splits the length) is merged back automatically.</li>
         <li>Each length is rounded to hundredths; a record is the sum of those times.</li>
         <li><b>Pools slightly off standard</b> (within 3% of 20, 25 or 50 m, e.g. 20.5 m across an Olympic pool): distances are approximate, the same number of lengths as the standard pool is counted, and the real distance is shown.</li>
       </ul>
@@ -979,20 +979,22 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
         <li><b>Mešovito</b> = delfin, leđno, prsno, slobodno tim redom, svaki stil oko četvrtine dužina (npr. 3+2+3+2 za 200 m u bazenu od 20 m).</li>
         <li><b>Distance</b> 50, 100, 200, 400, 750, 800, 1000, 1500, 2000 m. Broj dužina = distanca / dužina bazena; ako nije ceo broj (npr. 750 m u bazenu od 20 m), ta distanca se preskače.</li>
         <li><b>Najduže bez pauze</b> = najviše uzastopnih dužina bez pauze, bilo kojim stilom (pri istom broju pobeđuje brže).</li>
-        <li>Svaka dužina bazena (20, 25, 50 m, 25 yd…) je posebna tabela, uz tabelu „Svi bazeni”. Dužina bazena se uzima iz Garmin Connect-a ako je u izvozu (tako važe i naknadne izmene), inače sa sata. Možeš je ispraviti za svako plivanje ili postaviti trajno pravilo u „Moji bazeni”.</li>
-        <li><b>Sumnjiva dužina</b> = kraća od 70% uobičajenog vremena tog stila u tom plivanju (ako u plivanju ima manje od 4 dužine tog stila, poredi se sa svim tvojim plivanjima u bazenu iste dužine) ili brža od svetskog rekorda. Izuzetak: brza dužina sa normalnim brojem zaveslaja unutar brze serije (npr. sprint 4×25 posle pauze) je stvaran sprint, a ne lažni okret, i ulazi u rekord. Nizovi sa sumnjivom dužinom ne ulaze u rekord, a sivo „Garmin” vreme pokazuje rezultat sa njima. Kratka „pauza” usred dužine (sat podeli dužinu) automatski se ponovo spaja.</li>
+        <li>Svaka dužina bazena (20, 25, 50 m, 25 yd…) je posebna tabela, uz tabelu „Svi bazeni”. Dužina bazena se uzima sa sata; kod punog Garmin izvoza iz Garmin Connect-a (tako važe i naknadne izmene tamo). Možeš je ispraviti za svako plivanje ili postaviti trajno pravilo u „Moji bazeni”.</li>
+        <li><b>Sumnjiva dužina</b> = kraća od 70% uobičajenog vremena tog stila u tom plivanju (ako u plivanju ima manje od 4 dužine tog stila, poredi se sa svim tvojim plivanjima u bazenu iste dužine) ili brža od svetskog rekorda. Izuzetak: brza dužina sa normalnim brojem zaveslaja unutar brze serije (npr. sprint 4×25 posle pauze) je stvaran sprint, a ne lažni okret, i ulazi u rekord. Nizovi sa sumnjivom dužinom ne ulaze u rekord, a sivo „sirovo” vreme pokazuje rezultat sa njima. Kratka „pauza” usred dužine (sat podeli dužinu) automatski se ponovo spaja.</li>
         <li>Vreme svake dužine se zaokružuje na stotinke, a rekord je zbir tih vremena.</li>
         <li><b>Bazen malo drugačije dužine</b> (do 3% od 20, 25 ili 50 m, npr. 20,5 m po širini olimpijskog bazena): distance su približne, broji se isti broj dužina kao u standardnom bazenu, a ispod distance piše stvarna.</li>
       </ul>
     </details>
-    <div class="dno"><span>LAPFORM · <span data-l="en">Powered by Garmin FIT SDK · Works offline</span><span data-l="sr">Garmin FIT SDK · Radi bez interneta</span></span><span><span data-l="en">Not affiliated with Garmin Ltd.</span><span data-l="sr">Nije povezano sa kompanijom Garmin.</span></span></div>
+    <div class="dno"><span>LAPFORM · <span data-l="en">Powered by the FIT SDK · Works offline</span><span data-l="sr">FIT SDK · Radi bez interneta</span></span><span><span data-l="en">Not affiliated with Garmin, Coros, Suunto, Strava or Apple.</span><span data-l="sr">Nije povezano sa kompanijama Garmin, Coros, Suunto, Strava ni Apple.</span></span></div>
     <div class="dno prava"><span>© 2026 LAPFORM · All rights reserved</span><a href="mailto:support@lapform.app">support@lapform.app</a></div>
   </footer>
 </main>
 
 <dialog id="vodic" aria-labelledby="vodic-h">
-  <div class="glava"><h3 id="vodic-h"><span data-l="en">Get your Garmin export</span><span data-l="sr">Kako da dobiješ Garmin izvoz</span></h3><button class="dugme-mali" type="button" data-zatvori>✕</button></div>
+  <div class="glava"><h3 id="vodic-h"><span class="vodic-n-garmin"><span data-l="en">Get your Garmin export</span><span data-l="sr">Kako da dobiješ Garmin izvoz</span></span><span class="vodic-n-ostalo" hidden><span data-l="en">How to export your data</span><span data-l="sr">Kako da izvezem podatke</span></span></h3><button class="dugme-mali" type="button" data-zatvori>✕</button></div>
   <div class="telo">
+    <div id="vodic-ostalo" class="izvor-upustvo" hidden></div>
+    <div id="vodic-garmin">
     <ol class="koraci">
       <li>
         <svg viewBox="0 0 260 150" role="img" aria-label="Garmin account, Data Management">
@@ -1042,6 +1044,7 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
       </li>
     </ol>
     <p style="font-size:15px;color:var(--sivo)"><b style="color:var(--tekst)"><span data-l="en">Faster, for a single swim:</span><span data-l="sr">Brže, za jedno plivanje:</span></b> <span data-l="en">in Garmin Connect open the swim, click ⚙ ›</span><span data-l="sr">u Garmin Connect-u otvori plivanje, klikni ⚙ ›</span> <span class="putanja">Export Original</span> <span data-l="en">and drop that zip here. Several at once work too.</span><span data-l="sr">i prevuci taj zip ovde. Može i više odjednom.</span></p>
+    </div>
   </div>
 </dialog>
 <dialog id="detalji" aria-label="Record details">
@@ -1068,6 +1071,6 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
     </div>
   </div>
 </dialog>
-<script type="module" src="app.js?v=3.2.10"></script>
+<script type="module" src="app.js?v=3.2.11"></script>
 </body>
 </html>
