@@ -2,6 +2,8 @@
 <html lang="en" data-jezik="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LAPFORM – Swim · Bike · Run Performance</title>
@@ -9,7 +11,7 @@
 <meta name="theme-color" content="#050B14">
 <link rel="icon" href="assets/lapform-ikona.svg?v=3.1.2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/lapform-ikona-180.png?v=3.1.2">
-<script src="jezik.js?v=3.2.11"></script>
+<script src="jezik.js?v=3.3.0"></script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -324,11 +326,42 @@ ol.duzine .r{display:block;font-size:11.5px;font-weight:400;font-family:var(--fo
 button:disabled{opacity:.4;cursor:not-allowed}
 @media (max-width:480px){.ed-dno{padding:10px 12px 12px;gap:8px}.ed-glava{padding:14px 14px 8px}#editor-lista{padding:4px 6px}#editor-lista .red{grid-template-columns:22px 28px 92px 1fr;gap:6px;padding:5px 4px}#editor-lista .red .potvrdi{grid-column:3/-1;justify-self:start}}
 
+/* ---------- Privatnost (3.3) ---------- */
+.privatnost{display:flex;align-items:center;gap:16px;margin:0 0 18px;padding:14px 18px;border-radius:var(--r);background:#0B1F24;border:1px solid #155E4B}
+.privatnost .pv-ik{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#0A2E2A;border:1px solid #1C6B57;color:var(--zelena)}
+.privatnost .pv-ik svg{width:24px;height:24px}
+.privatnost .pv-tekst{flex:1;min-width:0}
+.privatnost p{margin:0}
+.privatnost .pv-naslov{font-weight:700;font-size:17px;color:var(--tekst)}
+.privatnost .pv-pod{font-size:15px;color:var(--tekst2)}
+.privatnost .pv-link{flex:none;font-size:14px;font-weight:600;color:var(--zelena);text-decoration:none;border:1px solid #1C6B57;border-radius:9px;padding:7px 12px;white-space:nowrap}
+.privatnost .pv-link:hover{background:#0A2E2A}
+@media (max-width:700px){.privatnost{flex-wrap:wrap}.privatnost .pv-link{margin-left:58px}}
+.pv-obrisi{margin-top:12px;font:inherit;font-size:14px;font-weight:600;color:var(--tekst2);background:var(--karta);border:1px solid var(--linija);border-radius:9px;padding:7px 12px;cursor:pointer}
+.pv-obrisi:hover{border-color:var(--crveno);color:var(--crveno)}
+.pv-obrisi.potvrda{border-color:var(--crveno);color:#FFF;background:#7F1D1D}
+.pv-status{margin:8px 0 0!important;font-size:14px!important;color:var(--zelena)}
+body.ucitano .privatnost,body.modul-predvidjanja .privatnost,body.modul-bicikl .privatnost,body.modul-trcanje .privatnost,body.modul-vaga .privatnost{display:none!important}
+footer .dno.prava .pravno{display:flex;gap:14px;flex-wrap:wrap}
+
+dialog.ot{max-width:420px;width:calc(100% - 32px);background:var(--karta);color:var(--tekst);border:1px solid var(--linija);border-radius:var(--r);padding:24px}
+dialog.ot::backdrop{background:#000000B3}
+dialog.ot h2{margin:0 0 4px;font-size:22px}
+dialog.ot ul{padding-left:20px;color:var(--tekst2)}
+dialog.ot .ot-cena{margin:0 0 8px;color:var(--sivo)}dialog.ot .ot-cena b{color:var(--tekst);font-size:20px}
+dialog.ot .ot-proba{color:var(--zelena);font-size:14px}
+dialog.ot .ot-dugme{display:inline-block;font:inherit;font-weight:700;color:#04121A;background:var(--cijan);border:0;border-radius:10px;padding:10px 16px;cursor:pointer;text-decoration:none}
+dialog.ot .ot-tekst{display:block;margin:10px 0 0;font:inherit;font-size:14px;color:var(--cijan);background:none;border:0;padding:0;cursor:pointer}
+dialog.ot .ot-forma{display:flex;gap:8px;margin-top:10px}dialog.ot .ot-forma[hidden]{display:none}
+dialog.ot input{flex:1;min-width:0;font:inherit;font-family:var(--mono);font-size:14px;color:var(--tekst);background:var(--bg2);border:1px solid var(--linija);border-radius:10px;padding:9px 10px}
+dialog.ot .ot-poruka{min-height:1.4em;font-size:14px;color:var(--tekst2);margin:8px 0 0}
+dialog.ot .ot-sitno{font-size:13px;color:var(--sivo);margin:12px 0 0}
+dialog.ot .ot-zatvori{color:var(--sivo)}
 /* ---------- Štampa / PDF ---------- */
 @media print{
   :root{color-scheme:light}
   html,body{background:#fff!important;color:#000}
-  header.top,.hero,.uvoz,.alati,#kartice,.legenda,#istorija,#plivanja,#cudni,#upozorenje,#isp-poruka,.info3,footer,#napredak{display:none!important}
+  header.top,.hero,.privatnost,.uvoz,.alati,#kartice,.legenda,#istorija,#plivanja,#cudni,#upozorenje,#isp-poruka,.info3,footer,#napredak{display:none!important}
   .matrica{background:none;border:0}
   .bazen,.bazen[hidden]{display:block!important;break-inside:avoid;margin-bottom:22px}
   .bazen .naslov-stampa{display:block;font-size:18px;margin:0 0 6px;color:#000}
@@ -742,6 +775,15 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
     </ul>
   </section>
 
+  <section class="privatnost" id="privatnost" aria-label="Privacy">
+    <div class="pv-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+    <div class="pv-tekst">
+      <p class="pv-naslov"><span data-l="en">Your data never leaves your device</span><span data-l="sr">Tvoji podaci nikad ne napuštaju tvoj uređaj</span></p>
+      <p class="pv-pod"><span data-l="en">Files are read right here in your browser. Nothing is uploaded, there is no account, no analytics and no tracking cookies. Heart rate, weight and GPS tracks stay with you: we never receive them, so we can't store or share them.</span><span data-l="sr">Fajlovi se čitaju ovde, u tvom browseru. Ništa se ne šalje, nema naloga, analitike ni kolačića za praćenje. Puls, težina i GPS trase ostaju kod tebe: mi ih nikad ne dobijamo, pa ne možemo ni da ih čuvamo ni da ih delimo.</span></p>
+    </div>
+    <a class="pv-link" href="datenschutz.html"><span data-l="en">Privacy policy</span><span data-l="sr">Politika privatnosti</span></a>
+  </section>
+
   <section class="uvoz" aria-label="Import">
     <div class="uvoz-mini" id="lapform-uvoz-mini">
       <span class="uvoz-indikator" aria-hidden="true"></span>
@@ -953,6 +995,8 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
       <div class="ik"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><svg class="wm-ikona" aria-hidden="true"><use href="#ico-swim-pro"/></svg>
       <h3><span data-l="en">Private by design</span><span data-l="sr">Privatno od starta</span></h3>
       <p><span data-l="en">No account, no install, no server. Your files are read in this browser using the official FIT SDK and never leave your device.</span><span data-l="sr">Bez naloga, instalacije i servera. Fajlovi se čitaju u ovom browseru zvaničnim FIT SDK-om i nikad ne napuštaju tvoj uređaj.</span></p>
+      <button type="button" class="pv-obrisi" id="obrisi-sve"><span data-l="en">Delete all LAPFORM data on this device</span><span data-l="sr">Obriši sve LAPFORM podatke sa ovog uređaja</span></button>
+      <p class="pv-status" id="obrisi-status" role="status" hidden></p>
     </div>
     <div class="kartica">
       <div class="ik"><svg width="22" height="22" aria-hidden="true" class="ik-zlato"><use href="#ico-stopwatch-pro"/></svg></div><svg class="wm-ikona" aria-hidden="true"><use href="#ico-stopwatch-pro"/></svg>
@@ -986,7 +1030,7 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
       </ul>
     </details>
     <div class="dno"><span>LAPFORM · <span data-l="en">Powered by the FIT SDK · Works offline</span><span data-l="sr">FIT SDK · Radi bez interneta</span></span><span><span data-l="en">Not affiliated with Garmin, Coros, Suunto, Strava or Apple.</span><span data-l="sr">Nije povezano sa kompanijama Garmin, Coros, Suunto, Strava ni Apple.</span></span></div>
-    <div class="dno prava"><span>© 2026 LAPFORM · All rights reserved</span><a href="mailto:support@lapform.app">support@lapform.app</a></div>
+    <div class="dno prava"><span>© 2026 LAPFORM · All rights reserved</span><span class="pravno"><a href="datenschutz.html"><span data-l="en">Privacy</span><span data-l="sr">Privatnost</span></a><a href="impressum.html">Impressum</a><a href="mailto:support@lapform.app">support@lapform.app</a></span></div>
   </footer>
 </main>
 
@@ -1071,6 +1115,6 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
     </div>
   </div>
 </dialog>
-<script type="module" src="app.js?v=3.2.11"></script>
+<script type="module" src="app.js?v=3.3.0"></script>
 </body>
 </html>
