@@ -4,4 +4,5 @@
   var j = localStorage.getItem('lapform:jezik') || (/^(sr|hr|bs|sh|me|cnr)\b/i.test(n) ? 'sr' : 'en'); // DE/DA samo ručnim izborom
   if (['en', 'sr', 'de', 'da'].indexOf(j) < 0) j = 'en';
   document.documentElement.dataset.jezik = j; document.documentElement.lang = j === 'sr' ? 'sr-Latn' : j;
+  if (localStorage.getItem('lapform:privatnost-ok')) document.documentElement.classList.add('pv-ok'); // traka o privatnosti zatvorena
 } catch (e) {} })();

@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#050B14">
 <link rel="icon" href="assets/lapform-ikona.svg?v=3.1.2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/lapform-ikona-180.png?v=3.1.2">
-<script src="jezik.js?v=3.3.0"></script>
+<script src="jezik.js?v=3.3.1"></script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -336,7 +336,17 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .privatnost .pv-pod{font-size:15px;color:var(--tekst2)}
 .privatnost .pv-link{flex:none;font-size:14px;font-weight:600;color:var(--zelena);text-decoration:none;border:1px solid #1C6B57;border-radius:9px;padding:7px 12px;white-space:nowrap}
 .privatnost .pv-link:hover{background:#0A2E2A}
-@media (max-width:700px){.privatnost{flex-wrap:wrap}.privatnost .pv-link{margin-left:58px}}
+.privatnost{position:relative;padding-right:52px}
+.privatnost .pv-zatvori{position:absolute;top:10px;right:10px;width:32px;height:32px;display:grid;place-items:center;padding:0;background:none;border:0;border-radius:8px;color:var(--sivo);cursor:pointer}
+.privatnost .pv-zatvori:hover{color:var(--tekst);background:#0A2E2A}
+.privatnost .pv-zatvori svg{width:18px;height:18px}
+html.pv-ok .privatnost{display:none!important}
+@media (max-width:700px){
+  .privatnost{flex-direction:column;align-items:flex-start;gap:10px;padding:14px 16px}
+  .privatnost .pv-ik{width:36px;height:36px}
+  .privatnost .pv-naslov{padding-right:40px}
+  .privatnost .pv-link{margin-left:0}
+}
 .pv-obrisi{margin-top:12px;font:inherit;font-size:14px;font-weight:600;color:var(--tekst2);background:var(--karta);border:1px solid var(--linija);border-radius:9px;padding:7px 12px;cursor:pointer}
 .pv-obrisi:hover{border-color:var(--crveno);color:var(--crveno)}
 .pv-obrisi.potvrda{border-color:var(--crveno);color:#FFF;background:#7F1D1D}
@@ -782,6 +792,7 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
       <p class="pv-pod"><span data-l="en">Files are read right here in your browser. Nothing is uploaded, there is no account, no analytics and no tracking cookies. Heart rate, weight and GPS tracks stay with you: we never receive them, so we can't store or share them.</span><span data-l="sr">Fajlovi se čitaju ovde, u tvom browseru. Ništa se ne šalje, nema naloga, analitike ni kolačića za praćenje. Puls, težina i GPS trase ostaju kod tebe: mi ih nikad ne dobijamo, pa ne možemo ni da ih čuvamo ni da ih delimo.</span></p>
     </div>
     <a class="pv-link" href="datenschutz.html"><span data-l="en">Privacy policy</span><span data-l="sr">Politika privatnosti</span></a>
+    <button type="button" class="pv-zatvori" id="privatnost-zatvori" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </section>
 
   <section class="uvoz" aria-label="Import">
@@ -1115,6 +1126,6 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
     </div>
   </div>
 </dialog>
-<script type="module" src="app.js?v=3.3.0"></script>
+<script type="module" src="app.js?v=3.3.1"></script>
 </body>
 </html>
