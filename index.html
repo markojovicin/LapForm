@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#050B14">
 <link rel="icon" href="assets/lapform-ikona.svg?v=3.1.2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/lapform-ikona-180.png?v=3.1.2">
-<script src="jezik.js?v=3.4.4"></script>
+<script src="jezik.js?v=3.4.5"></script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -440,7 +440,7 @@ body.modul-trcanje.ucitano .uvoz,body.modul-trcanje .uvoz{margin-top:0}
 .tr-sva .ses{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tr-sva .vreme{font-family:var(--mono);font-weight:700;text-align:right}
 .tr-sva .vreme .tempo{display:block;font-weight:400;font-size:11px;color:var(--sivo2)}
-.gps-lista{margin-top:18px;color:var(--tekst2);scroll-margin-top:96px} .gps-lista summary{cursor:pointer;font-weight:700} .gps-lista .legenda{margin:8px 0} .gps-lista li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0;border-bottom:1px solid rgba(148,163,184,.12)} .gps-lista li .opis{flex:1 1 260px} .gps-lista li.iskljuceno .opis{opacity:.55;text-decoration:line-through} .gps-lista .tekst{all:unset;cursor:pointer;color:var(--cijan);text-decoration:underline;font-size:13px} a.gps-link{color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer} a.gps-link:hover{color:var(--cijan)}
+.gps-lista{margin-top:18px;color:var(--tekst2);scroll-margin-top:96px} .gps-lista summary{cursor:pointer;font-weight:700} .gps-lista .legenda{margin:8px 0} .gps-lista li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0;border-bottom:1px solid rgba(148,163,184,.12)} .gps-lista li .opis{flex:1 1 260px} .gps-lista .popravljeno{color:var(--zelena)} .gps-lista li.iskljuceno .opis{opacity:.55;text-decoration:line-through} .gps-lista .tekst{all:unset;cursor:pointer;color:var(--cijan);text-decoration:underline;font-size:13px} a.gps-link{color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer} a.gps-link:hover{color:var(--cijan)}
 #tr-isk{margin-top:18px;color:var(--tekst2)} #tr-isk summary{cursor:pointer;font-weight:700} #tr-isk .tekst{all:unset;cursor:pointer;color:var(--cijan);text-decoration:underline;font-size:13px}
 .dugme-link{display:inline-block;margin:4px 8px 4px 0;color:var(--cijan);text-decoration:none;font-weight:600}
 /* moduli */
@@ -989,7 +989,7 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
     </details>
     <h3 class="alati-nasl"><span data-l="en">Running</span><span data-l="sr">Trčanje</span></h3>
     <p class="legenda alati-prazno" id="tr-isk-prazno"><span data-l="en">No excluded runs. Open a run in Run and click “Exclude this run from records”.</span><span data-l="sr">Nema isključenih trčanja. Otvori trčanje u sekciji Trčanje i klikni „Isključi ovo trčanje iz rekorda”.</span></p>
-    <details id="tr-gps" class="gps-lista" hidden><summary><span data-l="en">Runs with GPS glitches</span><span data-l="sr">Trčanja sa GPS skokovima</span> <span id="tr-gps-br"></span></summary><p class="legenda"><span data-l="en">GPS glitches are already kept out of your records automatically. Exclude a run only if its whole track is wrong.</span><span data-l="sr">GPS skokovi su već automatski izbačeni iz rekorda. Isključi trčanje samo ako mu je cela trasa pogrešna.</span></p><ul class="lista"></ul></details>
+    <details id="tr-gps" class="gps-lista" hidden><summary><span data-l="en">Runs with GPS glitches</span><span data-l="sr">Trčanja sa GPS skokovima</span> <span id="tr-gps-br"></span></summary><p class="legenda"><span data-l="en">LAPFORM repairs GPS glitches automatically: the jump is replaced by the speed your watch measured, so records use the repaired track. “Show the repair” compares the repaired and raw time. Exclude a run only if its whole track is wrong.</span><span data-l="sr">LAPFORM automatski popravlja GPS skokove: skok se zamenjuje brzinom koju je izmerio sat, pa rekordi koriste popravljenu trasu. „Prikaži popravku” upoređuje popravljeno i sirovo vreme. Isključi trčanje samo ako mu je cela trasa pogrešna.</span></p><ul class="lista"></ul></details>
     <details id="tr-isk" hidden><summary><span data-l="en">Excluded runs</span><span data-l="sr">Isključena trčanja</span></summary><ul></ul></details>
     <h3 class="alati-nasl"><span data-l="en">Cycling</span><span data-l="sr">Biciklizam</span></h3>
     <p class="legenda alati-prazno" id="bc-isk-prazno"><span data-l="en">No excluded rides. Open a ride in Bike and click “Exclude this ride from records”.</span><span data-l="sr">Nema isključenih vožnji. Otvori vožnju u sekciji Bicikl i klikni „Isključi ovu vožnju iz rekorda”.</span></p>
@@ -1150,6 +1150,6 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
     </div>
   </div>
 </dialog>
-<script type="module" src="app.js?v=3.4.4"></script>
+<script type="module" src="app.js?v=3.4.5"></script>
 </body>
 </html>
