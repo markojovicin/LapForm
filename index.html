@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#050B14">
 <link rel="icon" href="assets/lapform-ikona.svg?v=3.1.2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/lapform-ikona-180.png?v=3.1.2">
-<script src="jezik.js?v=3.4.7"></script>
+<script src="jezik.js?v=3.4.8"></script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -655,6 +655,28 @@ nav.moduli button[aria-pressed="true"] .nav-ikona{color:var(--disc);opacity:1;fi
 .info3 .ik .ik-cijan{color:#00E5FF}.info3 .ik .ik-zlato{color:#F59E0B}
 .telemetrija{display:grid;grid-template-columns:auto 1fr 1fr auto 1fr 1fr;align-items:center;gap:6px 18px;margin:0 0 16px;padding:14px 20px;border-radius:15px;background:linear-gradient(95deg,rgba(0,229,255,.08) 0%,rgba(56,189,248,.05) 50%,rgba(11,22,38,.95) 100%);border:1px solid rgba(56,189,248,.24);box-shadow:var(--shadow-3d)}
 .telemetrija[hidden]{display:none}
+.datacheck{margin:0 0 16px;padding:14px 18px 12px;border-radius:15px;background:linear-gradient(95deg,rgba(245,158,11,.07) 0%,rgba(0,229,255,.05) 55%,rgba(11,22,38,.95) 100%);border:1px solid rgba(245,158,11,.24);box-shadow:var(--shadow-3d)}
+.datacheck[hidden]{display:none}
+body.modul-vaga .datacheck,body.modul-predvidjanja .datacheck{display:none!important}
+.dc-glava{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:10px}
+.dc-naslov{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F59E0B}
+.dc-pod{font-size:12.5px;color:var(--sivo)}
+.dc-stavke{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.dc-stavka{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:0 9px;padding:9px 12px;border-radius:11px;background:rgba(9,22,36,.55);border:1px solid rgba(148,163,184,.14);color:var(--tekst);font:inherit;text-align:left}
+button.dc-stavka{cursor:pointer;transition:border-color .15s,background .15s}
+button.dc-stavka:hover,button.dc-stavka:focus-visible{border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.07)}
+.dc-stavka .dc-ik{width:20px;height:20px;color:#F59E0B}
+.dc-stavka.gps .dc-ik{color:#38BDF8}.dc-stavka.stil .dc-ik{color:var(--cijan)}.dc-stavka.pb .dc-ik{color:#F43F5E}
+.dc-stavka b{font-family:var(--mono);font-size:19px;font-weight:700;letter-spacing:-.01em}
+.dc-t{display:flex;flex-direction:column;font-size:12.5px;line-height:1.25;color:var(--tekst);min-width:0}
+.dc-t small{font-size:11px;color:var(--sivo)}
+.dc-primer{margin-top:9px;font-size:12.5px;color:var(--sivo)}
+.dc-primer b{color:var(--tekst);font-weight:600}
+.dc-sir{text-decoration:line-through;text-decoration-color:rgba(244,63,94,.7)}
+.dc-cis{color:#10B981;font-weight:600}
+.dc-primer button.tekst{color:var(--cijan);font-size:12.5px;padding:2px 4px;margin-left:2px}
+@media print{.datacheck{display:none!important}}
+@media (max-width:560px){.datacheck{padding:12px 12px 10px}.dc-stavke{grid-template-columns:1fr 1fr}.dc-stavka{grid-template-columns:auto 1fr;gap:4px 8px;padding:8px 10px}.dc-t{grid-column:1/-1;font-size:12px}.dc-t small{display:none}}
 .tm-naslov{grid-column:1/-1;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sivo2)}
 .tm-ik{width:30px;height:30px;color:var(--cijan)}
 .tm-ik.gps{color:#38BDF8}
@@ -858,6 +880,7 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
 
   <div id="napredak" hidden><span class="spin"></span><span id="napredak-tekst"></span><div id="napredak-fajl"></div></div>
   <div id="greska" role="alert" hidden></div>
+  <section id="lapform-datacheck" class="datacheck" aria-label="Data check" hidden></section>
 
   <section id="rezultati" hidden>
     <div class="alati">
@@ -1150,6 +1173,6 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
     </div>
   </div>
 </dialog>
-<script type="module" src="app.js?v=3.4.7"></script>
+<script type="module" src="app.js?v=3.4.8"></script>
 </body>
 </html>
