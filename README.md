@@ -1,4 +1,4 @@
-# LAPFORM
+# LapForm
 
 Swim, bike and run records from your watch data, decoded in your browser.
 
