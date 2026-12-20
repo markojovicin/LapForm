@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#050B14">
 <link rel="icon" href="assets/lapform-ikona.svg?v=3.1.2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/lapform-ikona-180.png?v=3.1.2">
-<script src="jezik.js?v=3.5.1"></script>
+<script src="jezik.js?v=3.5.2"></script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -419,7 +419,12 @@ body.modul-bicikl .uvoz{margin-top:0}
 .abc-naslov{font-size:28px;margin:0 0 6px}.abc-naslov em{color:var(--cijan);font-style:normal}
 .abc-beta{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--zuto);border:1px solid rgba(251,191,36,.4);border-radius:999px;padding:2px 8px;vertical-align:middle}
 .abc-savet{margin:0 0 14px}.abc-savet summary{cursor:pointer;color:var(--tekst2);font-weight:600}
-.abc-info{margin:4px 0 12px;color:var(--tekst2)}.abc-duga{color:var(--sivo);font-size:13.5px;margin-top:4px}.abc-upoz{color:var(--zuto)}
+.abc-info{margin:4px 0 12px;color:var(--tekst2)}.abc-ocena-kartica{display:flex;gap:22px;align-items:center;background:var(--karta);border:1px solid var(--linija);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+.abc-ocena-broj{font-family:var(--mono);font-size:52px;font-weight:700;line-height:1}.abc-ocena-broj small{font-size:16px;color:var(--sivo);margin-left:4px}
+.abc-ocena-broj.visoka{color:#6EE7B7}.abc-ocena-broj.srednja{color:#FDE68A}.abc-ocena-broj.niska{color:#FCA5A5}
+.abc-ocena-nasl{font-weight:700;font-size:17px;margin-bottom:4px}.abc-ocena-kartica .legenda{margin:2px 0}
+.abc-delta{font-family:var(--mono);font-size:13px;font-weight:600}.abc-delta.plus{color:#6EE7B7}.abc-delta.minus{color:#FCA5A5}
+.abc-duga{color:var(--sivo);font-size:13.5px;margin-top:4px}.abc-upoz{color:var(--zuto)}
 .abc-grafik{background:var(--karta);border:1px solid var(--linija);border-radius:12px;padding:10px 12px 8px;margin-bottom:6px}
 .abc-svg{display:block;width:100%;height:130px}.abc-traka{cursor:pointer}
 .abc-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--sivo);margin-top:6px}
@@ -978,6 +983,7 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
       <div id="abc-poruka" class="tr-poruka" role="status" hidden></div>
       <div id="abc-rez" hidden>
         <div id="abc-info" class="abc-info"></div>
+        <div id="abc-ocena"></div>
         <div id="abc-grafik"></div>
         <h3 class="alati-nasl"><span data-l="en">Block summary</span><span data-l="sr">Pregled bloka</span></h3>
         <div id="abc-pregled" class="skrol"></div>
@@ -1216,6 +1222,6 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
     </div>
   </div>
 </dialog>
-<script type="module" src="app.js?v=3.5.1"></script>
+<script type="module" src="app.js?v=3.5.2"></script>
 </body>
 </html>
