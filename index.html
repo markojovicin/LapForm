@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#050B14">
 <link rel="icon" href="assets/lapform-ikona.svg?v=3.1.2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/lapform-ikona-180.png?v=3.1.2">
-<script src="jezik.js?v=3.5.2"></script>
+<script src="jezik.js?v=3.5.3"></script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -431,6 +431,9 @@ body.modul-bicikl .uvoz{margin-top:0}
 .abc-l-v::before,.abc-l-k::before{content:"";display:inline-block;width:14px;height:2px;margin-right:6px;vertical-align:middle;background:var(--cijan)}.abc-l-k::before{background:#A855F7}
 .abc-tab{border-collapse:collapse;width:100%;font-size:14px}.abc-tab th{text-align:left;font-weight:600;color:var(--sivo);font-size:12.5px;padding:6px 8px;border-bottom:1px solid var(--linija)}
 .abc-tab td{padding:6px 8px;border-bottom:1px solid var(--linija2);vertical-align:middle}
+#drill .abc-tab select{font:inherit;font-size:13.5px;color:var(--tekst);background:var(--karta);border:1px solid var(--linija);border-radius:8px;padding:5px 6px}
+.drill-moja{display:inline-flex;gap:6px;flex-wrap:wrap}.drill-ime{font:inherit;font-size:13.5px;color:var(--tekst);background:var(--karta);border:1px solid var(--linija);border-radius:8px;padding:5px 8px;width:140px}
+.drill-neizabrano td{color:var(--sivo)}.drill-ses{color:var(--sivo);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .abc-editor tr.izabrana td{background:rgba(0,229,255,.07)}.abc-editor tr.odmor td{color:var(--sivo2)}
 .abc-sign{font-family:var(--mono);font-size:12.5px;color:var(--tekst2)}.abc-plan{color:var(--sivo);font-family:inherit;font-size:12px;margin-top:2px}
 .abc-tab select{font:inherit;font-size:13.5px;color:var(--tekst);background:var(--karta);border:1px solid var(--linija);border-radius:8px;padding:5px 6px;max-width:210px}
@@ -935,6 +938,16 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
       <button class="timeline-more" id="lapform-swim-more" type="button" hidden><span data-l="en">Show all records</span><span data-l="sr">Prikaži sve rekorde</span></button>
     </section>
 
+    <section id="drill" hidden>
+      <h2 class="sekcija"><span data-l="en">Drills</span><span data-l="sr">Drill vežbe</span></h2>
+      <p class="sekcija-pod" id="drill-pod"></p>
+      <div id="drill-pregled" class="skrol"></div>
+      <h3 class="alati-nasl"><span data-l="en">Drill intervals</span><span data-l="sr">Drill intervali</span></h3>
+      <div id="drill-lista" class="skrol"></div>
+      <button class="timeline-more" id="drill-vise" type="button" hidden></button>
+      <p class="legenda"><span data-l="en">The watch doesn't record which drill you did, so pick the type once and LapForm remembers it (only in this browser). If the session was a structured workout with equipment (kickboard, pull buoy, fins, paddles), the type is filled in for you.</span><span data-l="sr">Sat ne beleži koju vežbu si radio, pa vrstu izaberi jednom, a LapForm je pamti (samo u ovom browseru). Ako je trening bio strukturiran sa opremom (daska, pull buoy, peraja, lopatice), vrsta se popuni sama.</span></p>
+    </section>
+
   </section>
 
   <section id="trcanje" aria-labelledby="tr-h">
@@ -1196,6 +1209,6 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
     </div>
   </div>
 </dialog>
-<script type="module" src="app.js?v=3.5.2"></script>
+<script type="module" src="app.js?v=3.5.3"></script>
 </body>
 </html>
