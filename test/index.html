@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#050B14">
 <link rel="icon" href="assets/lapform-ikona.svg?v=3.1.2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/lapform-ikona-180.png?v=3.1.2">
-<script src="jezik.js?v=3.4.9"></script>
+<script src="jezik.js?v=3.5.0"></script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -415,6 +415,24 @@ body.modul-bicikl .uvoz{margin-top:0}
 .bc-nasl{font-size:20px;margin:26px 0 10px}
 #bc-isk{margin-top:18px;color:var(--tekst2)} #bc-isk summary{cursor:pointer;font-weight:700} #bc-isk .tekst{all:unset;cursor:pointer;color:var(--cijan);text-decoration:underline;font-size:13px}
 #trcanje{display:none;padding:34px 0 10px}
+.abc{margin-top:46px;padding-top:30px;border-top:1px solid var(--linija)}
+.abc-naslov{font-size:28px;margin:0 0 6px}.abc-naslov em{color:var(--cijan);font-style:normal}
+.abc-beta{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--zuto);border:1px solid rgba(251,191,36,.4);border-radius:999px;padding:2px 8px;vertical-align:middle}
+.abc-savet{margin:0 0 14px}.abc-savet summary{cursor:pointer;color:var(--tekst2);font-weight:600}
+.abc-info{margin:4px 0 12px;color:var(--tekst2)}.abc-upoz{color:var(--zuto)}
+.abc-grafik{background:var(--karta);border:1px solid var(--linija);border-radius:12px;padding:10px 12px 8px;margin-bottom:6px}
+.abc-svg{display:block;width:100%;height:130px}.abc-traka{cursor:pointer}
+.abc-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--sivo);margin-top:6px}
+.abc-l-v::before,.abc-l-k::before{content:"";display:inline-block;width:14px;height:2px;margin-right:6px;vertical-align:middle;background:var(--cijan)}.abc-l-k::before{background:#A855F7}
+.abc-tab{border-collapse:collapse;width:100%;font-size:14px}.abc-tab th{text-align:left;font-weight:600;color:var(--sivo);font-size:12.5px;padding:6px 8px;border-bottom:1px solid var(--linija)}
+.abc-tab td{padding:6px 8px;border-bottom:1px solid var(--linija2);vertical-align:middle}
+.abc-editor tr.izabrana td{background:rgba(0,229,255,.07)}.abc-editor tr.odmor td{color:var(--sivo2)}
+.abc-sign{font-family:var(--mono);font-size:12.5px;color:var(--tekst2)}.abc-plan{color:var(--sivo);font-family:inherit;font-size:12px;margin-top:2px}
+.abc-tab select{font:inherit;font-size:13.5px;color:var(--tekst);background:var(--karta);border:1px solid var(--linija);border-radius:8px;padding:5px 6px;max-width:210px}
+.abc-akc{white-space:nowrap}.abc-akc .dugme-mali{padding:4px 9px;font-size:12.5px;margin-right:4px}
+.abc-tacka{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.abc-sig{font-family:var(--mono);font-size:12px;border-radius:999px;padding:2px 8px;border:1px solid var(--linija);white-space:nowrap}
+.abc-sig.visoka{color:#A7F3D0;border-color:rgba(16,185,129,.45)}.abc-sig.srednja{color:#FDE68A;border-color:rgba(251,191,36,.45)}.abc-sig.niska{color:#FCA5A5;border-color:rgba(248,113,113,.45)}.abc-sig.rucno{color:var(--tekst2)}
 body.modul-trcanje #trcanje{display:block}
 body.modul-trcanje .hero,body.modul-trcanje #rezultati,body.modul-trcanje .info3{display:none!important}
 body.modul-trcanje.ucitano .uvoz,body.modul-trcanje .uvoz{margin-top:0}
@@ -485,7 +503,7 @@ body.modul-vaga .hero,body.modul-vaga .uvoz,body.modul-vaga #napredak,body.modul
 @media (max-width:620px){header.top .omot{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;gap:10px 12px}.moduli{order:10;margin-left:0;width:100%}.moduli button{flex:1;text-align:center;padding:7px 9px;font-size:14px}.v-statistika{grid-template-columns:repeat(2,minmax(0,1fr))}.m-polja{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body.modul-vaga footer details{display:none}
 @media print{#vaga{display:none!important}
-  body.modul-trcanje #trcanje .v-glava,body.modul-trcanje #tr-staro,body.modul-trcanje #tr-poruka,body.modul-trcanje #tr-isk,body.modul-trcanje #tr-kartice,body.modul-trcanje #tr-istorija,body.modul-trcanje .tr-nasl,body.modul-trcanje #tr-prazno{display:none!important}
+  body.modul-trcanje #trcanje .v-glava,body.modul-trcanje #tr-staro,body.modul-trcanje #tr-poruka,body.modul-trcanje #tr-isk,body.modul-trcanje #tr-kartice,body.modul-trcanje #tr-istorija,body.modul-trcanje .tr-nasl,body.modul-trcanje #tr-prazno,body.modul-trcanje #abc{display:none!important}
   body.modul-predvidjanja #predvidjanja .v-glava,body.modul-predvidjanja #pr-prazno,body.modul-predvidjanja .pr-akcije{display:none!important}
   body.modul-predvidjanja .tr-stampa{display:block;color:#000;font-size:20px;margin:0 0 10px}
   .pr-c .vreme,.pr-noga b{color:#000}.pr-t input,.pr-d,.pr-voda{color:#000;background:#fff}
@@ -943,6 +961,31 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
       <ol id="tr-istorija" class="istorija-lista"></ol>
       <button class="timeline-more" id="lapform-run-more" type="button" hidden><span data-l="en">Show all records</span><span data-l="sr">Prikaži sve rekorde</span></button>
     </div>
+    <div id="abc" class="abc" aria-labelledby="abc-h">
+      <div class="v-glava">
+        <h2 id="abc-h" class="abc-naslov"><span data-l="en">ABC <em>drills</em></span><span data-l="sr">ABC <em>vežbe</em></span> <span class="abc-beta">beta</span></h2>
+        <p class="pod"><span data-l="en">Load one run with your ABC block (FIT file). LapForm splits it into reps, recognises the drill from cadence, vertical oscillation, ground contact and speed, and you fix anything with one click. Everything stays in your browser.</span><span data-l="sr">Učitaj jedno trčanje sa ABC blokom (FIT fajl). LapForm ga deli na deonice, prepoznaje vežbu po kadenci, vertikalnoj oscilaciji, kontaktu sa tlom i brzini, a sve ispraviš jednim klikom. Sve ostaje u tvom browseru.</span></p>
+      </div>
+      <div class="alati">
+        <button id="abc-ucitaj" type="button" class="glavno"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Load FIT for ABC</span><span data-l="sr">Učitaj FIT za ABC</span></button>
+        <input id="abc-ulaz" type="file" accept=".fit,.zip,.gz" hidden>
+        <button id="abc-ponisti" type="button" class="dugme-mali" hidden><span data-l="en">Back to automatic</span><span data-l="sr">Vrati automatsko</span></button>
+      </div>
+      <details class="abc-savet"><summary><span data-l="en">How to record</span><span data-l="sr">Kako snimati</span></summary>
+        <p class="legenda"><span data-l="en">Record a normal outdoor Run with a chest strap (HRM-Pro or HRM 600). Set it once: Auto Pause off and data recording every second. During training you press nothing: walk or stand between drills and LapForm finds the reps itself.</span><span data-l="sr">Snimaj običnu aktivnost Trčanje napolju, sa trakom na grudima (HRM-Pro ili HRM 600). Jednom podesi: Auto Pauza isključena i snimanje podataka svake sekunde. Na treningu ne pritiskaš ništa: između vežbi hodaj ili stoj, a LapForm sam nalazi deonice.</span></p>
+        <p class="legenda"><span data-l="en">Without a chest strap only cadence and speed are recorded, so recognition is weaker. If you press Lap at every drill, the split is exact. Every fix you make is remembered as an example, only in this browser.</span><span data-l="sr">Bez trake se beleže samo kadenca i brzina, pa je prepoznavanje slabije. Ako pritisneš Lap na svakoj vežbi, podela je tačna. Svaka tvoja ispravka se pamti kao primer, samo u ovom browseru.</span> <button id="abc-zaboravi" type="button" class="dugme-mali"><span data-l="en">Forget learned examples</span><span data-l="sr">Zaboravi naučene primere</span></button></p>
+      </details>
+      <div id="abc-poruka" class="tr-poruka" role="status" hidden></div>
+      <div id="abc-rez" hidden>
+        <div id="abc-info" class="abc-info"></div>
+        <div id="abc-grafik"></div>
+        <h3 class="alati-nasl"><span data-l="en">Block summary</span><span data-l="sr">Pregled bloka</span></h3>
+        <div id="abc-pregled" class="skrol"></div>
+        <h3 class="alati-nasl"><span data-l="en">Reps</span><span data-l="sr">Deonice</span></h3>
+        <div id="abc-lista" class="skrol"></div>
+        <p class="legenda"><span data-l="en">Thresholds are a first version and will be tuned on real recordings. A-skip and B-skip, and the sideways drills, differ mainly in the lower leg, which the watch does not see: check those reps.</span><span data-l="sr">Pragovi su prva verzija i biće podešeni na pravim snimcima. A-skip i B-skip, kao i bočne vežbe, razlikuju se uglavnom po radu potkolenice, koju sat ne vidi: te deonice proveri.</span></p>
+      </div>
+    </div>
   </section>
 
   <section id="bicikl" aria-labelledby="bc-h">
@@ -1173,6 +1216,6 @@ body { background-image: radial-gradient(ellipse 75% 42% at 50% -10%, rgb(0 27 3
     </div>
   </div>
 </dialog>
-<script type="module" src="app.js?v=3.4.9"></script>
+<script type="module" src="app.js?v=3.5.0"></script>
 </body>
 </html>
