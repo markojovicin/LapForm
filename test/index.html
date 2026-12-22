@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#050B14">
 <link rel="icon" href="assets/lapform-ikona.svg?v=3.1.2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/lapform-ikona-180.png?v=3.1.2">
-<script src="jezik.js?v=4.2.0"></script>
+<script src="jezik.js?v=4.2.1"></script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -415,12 +415,15 @@ body.modul-predvidjanja .uvoz{margin-top:0}
 body.modul-bicikl #bicikl{display:block}
 body.modul-bicikl .hero,body.modul-bicikl #rezultati,body.modul-bicikl .info3{display:none!important}
 body.modul-bicikl .uvoz{margin-top:0}
+body:not(.modul-plivanje) #drill{display:none}
+#drill .abc-tab td{white-space:nowrap}
+@media print{#drill .v-glava .pod,#indoor .v-glava .pod,#drill .alati,#indoor .alati,#drill .abc-savet,.tr-poruka,#drill:has(#drill-rez[hidden]),#indoor:has(#bc-indoor[hidden]){display:none!important}}
 .bc-nasl{font-size:20px;margin:26px 0 10px}
 @media print{#bc-indoor .dugme-link{color:#0B1A2C!important;text-decoration:none!important}}
 #bc-indoor .dugme-link{all:unset;cursor:pointer;color:var(--cijan);text-decoration:underline}#bc-indoor .dugme-link:focus-visible{outline:2px solid var(--cijan)}.bc-int h4{margin:14px 0 4px;text-transform:none}#bc-indoor .abc-tab td,.bc-int .abc-tab td{white-space:nowrap}
 #bc-isk{margin-top:18px;color:var(--tekst2)} #bc-isk summary{cursor:pointer;font-weight:700} #bc-isk .tekst{all:unset;cursor:pointer;color:var(--cijan);text-decoration:underline;font-size:13px}
 #trcanje{display:none;padding:34px 0 10px}
-.abc{margin-top:46px;padding-top:30px;border-top:1px solid var(--linija)}
+.abc{scroll-margin-top:100px;margin-top:46px;padding-top:30px;border-top:1px solid var(--linija)}
 .abc-naslov{font-size:28px;margin:0 0 6px}.abc-naslov em{color:var(--cijan);font-style:normal}
 .abc-beta{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--zuto);border:1px solid rgba(251,191,36,.4);border-radius:999px;padding:2px 8px;vertical-align:middle}
 .abc-savet{margin:0 0 14px}.abc-savet summary{cursor:pointer;color:var(--tekst2);font-weight:600}
@@ -1160,16 +1163,30 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
       <button class="timeline-more" id="lapform-swim-more" type="button" hidden><span data-l="en">Show all records</span><span data-l="sr">Prikaži sve rekorde</span></button>
     </section>
 
-    <section id="drill" hidden>
-      <h2 class="sekcija"><span data-l="en">Drills</span><span data-l="sr">Drill vežbe</span></h2>
+  </section>
+
+  <section id="drill" class="abc" aria-labelledby="drill-h">
+    <div class="v-glava">
+      <h2 id="drill-h" class="abc-naslov"><span data-l="en">Drills</span><span data-l="sr">Drill vežbe</span></h2>
+      <p class="pod"><span data-l="en">Load a swim with drills (FIT file). LapForm lists every drill interval with distance, time and pace, and you pick which drill it was. Drills stay out of your records.</span><span data-l="sr">Učitaj plivanje sa drill vežbama (FIT fajl). LapForm izlista svaki drill interval sa distancom, vremenom i tempom, a ti izabereš koja je vežba bila. Drill ne ulazi u rekorde.</span></p>
+    </div>
+    <div class="alati">
+      <button type="button" class="glavno ucitaj-u" data-cilj="drill"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Load FIT for drills</span><span data-l="sr">Učitaj FIT za drill</span></button>
+    </div>
+    <details class="abc-savet"><summary><span data-l="en">How to record</span><span data-l="sr">Kako snimati</span></summary>
+      <p class="legenda"><span data-l="en">In a pool swim on a Garmin watch, switch to the Drill Log screen, start it before the drill, stop it at the end and enter the distance. Without that, the watch counts the drill as normal swimming and LapForm cannot tell it apart.</span><span data-l="sr">Na Garmin satu, u plivanju u bazenu, pređi na ekran Drill (Drill Log), pokreni ga pre vežbe, zaustavi na kraju i unesi distancu. Bez toga sat vežbu računa kao obično plivanje i LapForm ne može da je razlikuje.</span></p>
+    </details>
+    <div id="drill-poruka" class="tr-poruka" role="status" hidden></div>
+    <p id="drill-prazno" class="legenda"><span data-l="en">No drills in the loaded swims yet.</span><span data-l="sr">U učitanim plivanjima još nema drill vežbi.</span></p>
+    <div id="drill-rez" hidden>
       <p class="sekcija-pod" id="drill-pod"></p>
+      <h3 class="alati-nasl"><span data-l="en">By drill type</span><span data-l="sr">Pregled po vrsti</span></h3>
       <div id="drill-pregled" class="skrol"></div>
       <h3 class="alati-nasl"><span data-l="en">Drill intervals</span><span data-l="sr">Drill intervali</span></h3>
       <div id="drill-lista" class="skrol"></div>
       <button class="timeline-more" id="drill-vise" type="button" hidden></button>
       <p class="legenda"><span data-l="en">The watch doesn't record which drill you did, so pick the type once and LapForm remembers it (only in this browser). If the session was a structured workout with equipment (kickboard, pull buoy, fins, paddles), the type is filled in for you.</span><span data-l="sr">Sat ne beleži koju vežbu si radio, pa vrstu izaberi jednom, a LapForm je pamti (samo u ovom browseru). Ako je trening bio strukturiran sa opremom (daska, pull buoy, peraja, lopatice), vrsta se popuni sama.</span></p>
-    </section>
-
+    </div>
   </section>
 
   <section id="trcanje" aria-labelledby="tr-h">
@@ -1250,8 +1267,19 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
       <div id="bc-staro" class="tr-staro" role="status" hidden></div>
       <div id="bc-kartice" class="kartice5"></div>
       <div id="bc-tabele"></div>
-      <div id="bc-indoor" hidden></div>
       <p class="legenda fus-standard"><span data-l="en">Cycling has no official amateur distances, so the standard here is triathlon: 20 km (sprint), 40 km (Olympic), 90 km (70.3) and 180 km (Ironman). “Show common distances too” adds 5, 10, 50, 100 km, 100 miles and 200 km. The power curve is always shown.</span><span data-l="sr">Biciklizam nema zvanične amaterske distance, pa je ovde standard triatlon: 20 km (sprint), 40 km (olimpijski), 90 km (70.3) i 180 km (Ironman). „Prikaži i uobičajene distance” dodaje 5, 10, 50, 100 km, 100 milja i 200 km. Kriva snage se uvek prikazuje.</span></p>
+    </div>
+    <div id="indoor" class="abc" aria-labelledby="indoor-h">
+      <div class="v-glava">
+        <h2 id="indoor-h" class="abc-naslov"><span data-l="en">Indoor cycling</span><span data-l="sr">Indoor bicikl</span></h2>
+        <p class="pod"><span data-l="en">Load a ride from Zwift, Rouvy, a trainer or rollers (FIT, TCX or GPX file). LapForm finds the intervals from your power and lists each one. Without a power meter you see duration, heart rate and cadence.</span><span data-l="sr">Učitaj vožnju iz Zwifta, Rouvyja, sa trenažera ili valjaka (FIT, TCX ili GPX fajl). LapForm iz snage sam nađe intervale i izlista svaki. Bez merača snage vidiš trajanje, puls i kadencu.</span></p>
+      </div>
+      <div class="alati">
+        <button type="button" class="glavno ucitaj-u" data-cilj="indoor"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Load indoor ride</span><span data-l="sr">Učitaj indoor vožnju</span></button>
+      </div>
+      <div id="indoor-poruka" class="tr-poruka" role="status" hidden></div>
+      <p id="indoor-prazno" class="legenda"><span data-l="en">No indoor rides loaded yet.</span><span data-l="sr">Još nema učitanih indoor vožnji.</span></p>
+      <div id="bc-indoor" hidden></div>
     </div>
   </section>
 
@@ -1458,6 +1486,6 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
     </div>
   </div>
 </dialog>
-<script type="module" src="app.js?v=4.2.0"></script>
+<script type="module" src="app.js?v=4.2.1"></script>
 </body>
 </html>
