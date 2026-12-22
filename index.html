@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#050B14">
 <link rel="icon" href="assets/lapform-ikona.svg?v=3.1.2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/lapform-ikona-180.png?v=3.1.2">
-<script src="jezik.js?v=4.1.0"></script>
+<script src="jezik.js?v=4.2.0"></script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -417,6 +417,8 @@ body.modul-bicikl #bicikl{display:block}
 body.modul-bicikl .hero,body.modul-bicikl #rezultati,body.modul-bicikl .info3{display:none!important}
 body.modul-bicikl .uvoz{margin-top:0}
 .bc-nasl{font-size:20px;margin:26px 0 10px}
+@media print{#bc-indoor .dugme-link{color:#0B1A2C!important;text-decoration:none!important}}
+#bc-indoor .dugme-link{all:unset;cursor:pointer;color:var(--cijan);text-decoration:underline}#bc-indoor .dugme-link:focus-visible{outline:2px solid var(--cijan)}.bc-int h4{margin:14px 0 4px;text-transform:none}#bc-indoor .abc-tab td,.bc-int .abc-tab td{white-space:nowrap}
 #bc-isk{margin-top:18px;color:var(--tekst2)} #bc-isk summary{cursor:pointer;font-weight:700} #bc-isk .tekst{all:unset;cursor:pointer;color:var(--cijan);text-decoration:underline;font-size:13px}
 #trcanje{display:none;padding:34px 0 10px}
 .abc{margin-top:46px;padding-top:30px;border-top:1px solid var(--linija)}
@@ -1223,6 +1225,7 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
       <div id="bc-staro" class="tr-staro" role="status" hidden></div>
       <div id="bc-kartice" class="kartice5"></div>
       <div id="bc-tabele"></div>
+      <div id="bc-indoor" hidden></div>
       <p class="legenda fus-standard"><span data-l="en">Cycling has no official amateur distances, so the standard here is triathlon: 20 km (sprint), 40 km (Olympic), 90 km (70.3) and 180 km (Ironman). “Show common distances too” adds 5, 10, 50, 100 km, 100 miles and 200 km. The power curve is always shown.</span><span data-l="sr">Biciklizam nema zvanične amaterske distance, pa je ovde standard triatlon: 20 km (sprint), 40 km (olimpijski), 90 km (70.3) i 180 km (Ironman). „Prikaži i uobičajene distance” dodaje 5, 10, 50, 100 km, 100 milja i 200 km. Kriva snage se uvek prikazuje.</span></p>
     </div>
   </section>
@@ -1430,6 +1433,6 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
     </div>
   </div>
 </dialog>
-<script type="module" src="app.js?v=4.1.0"></script>
+<script type="module" src="app.js?v=4.2.0"></script>
 </body>
 </html>
