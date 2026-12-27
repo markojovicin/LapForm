@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#050B14">
 <link rel="icon" href="assets/lapform-ikona.svg?v=3.1.2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/lapform-ikona-180.png?v=3.1.2">
-<script src="jezik.js?v=4.5.0"></script>
+<script src="jezik.js?v=4.6.0"></script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -322,6 +322,10 @@ ol.duzine .r{display:block;font-size:11.5px;font-weight:400;font-family:var(--fo
 #ed-pomoc{color:var(--sivo);font-size:14px}
 .pl-opcije{display:flex;justify-content:flex-end;margin:0 0 8px}
 .prazno-ucitaj{margin-left:10px;vertical-align:middle}
+#uvoz-poruka{margin:0 0 14px;padding:10px 14px;border:1px solid var(--linija);border-radius:11px;color:var(--tekst2);font-size:14px;line-height:1.5}
+#uvoz-poruka[hidden]{display:none}
+body.modul-vaga #uvoz-poruka{display:none}
+@media print{#uvoz-poruka{display:none!important}}
 #ed-pomoc.greska{color:#FCA5A5;font-weight:600}
 #editor-lista input[type=checkbox]{width:24px;height:24px}
 .ed-akcije{display:flex;flex-wrap:wrap;gap:8px}
@@ -1078,7 +1082,7 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
     <div class="pv-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
     <div class="pv-tekst">
       <p class="pv-naslov"><span data-l="en">Your data never leaves your device</span><span data-l="sr">Tvoji podaci nikad ne napuštaju tvoj uređaj</span></p>
-      <p class="pv-pod"><span data-l="en">Files are read right here in your browser. Nothing is uploaded, there is no account, no analytics and no tracking cookies. Heart rate, weight and GPS tracks stay with you: we never receive them, so we can't store or share them.</span><span data-l="sr">Fajlovi se čitaju ovde, u tvom browseru. Ništa se ne šalje, nema naloga, analitike ni kolačića za praćenje. Puls, težina i GPS trase ostaju kod tebe: mi ih nikad ne dobijamo, pa ne možemo ni da ih čuvamo ni da ih delimo.</span></p>
+      <p class="pv-pod"><span data-l="en">Files are read right here in your browser. Nothing is uploaded, there is no account, no analytics and no tracking cookies. Heart rate, weight and GPS tracks stay with you: we never receive them, so we can't store or share them.</span><span data-l="sr">Fajlovi se čitaju ovde, u tvom browseru. Ništa se ne šalje, nema naloga, analitike ni kolačića za praćenje. Puls, težina i GPS trase ostaju kod tebe: mi ih nikad ne dobijamo, pa ne možemo ni da ih čuvamo ni da ih delimo.</span> <span class="samo-web"><span data-l="en">Loaded activities are remembered only in this browser, and you can delete them at any time.</span><span data-l="sr">Učitane aktivnosti se pamte samo u ovom browseru i možeš da ih obrišeš kad god želiš.</span></span></p>
     </div>
     <a class="pv-link" href="datenschutz.html"><span data-l="en">Privacy policy</span><span data-l="sr">Politika privatnosti</span></a>
     <button type="button" class="pv-zatvori" id="privatnost-zatvori" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -1124,6 +1128,7 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
   </section>
 
   <div id="napredak" hidden><span class="spin"></span><span id="napredak-tekst"></span><div id="napredak-fajl"></div></div>
+  <div id="uvoz-poruka" role="status" hidden></div>
   <div id="greska" role="alert" hidden></div>
   <section id="pregled" aria-labelledby="pg-h">
     <div class="pg-glava"><h1 id="pg-h"><span data-l="en">Overview</span><span data-l="sr">Pregled</span></h1><p id="pg-sazetak" class="mono"></p></div>
@@ -1367,6 +1372,8 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
       <div class="ik"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><svg class="wm-ikona" aria-hidden="true"><use href="#ico-swim-pro"/></svg>
       <h3><span data-l="en">Private by design</span><span data-l="sr">Privatno od starta</span></h3>
       <p><span data-l="en">No account, no install, no server. Your files are read in this browser using the official FIT SDK and never leave your device.</span><span data-l="sr">Bez naloga, instalacije i servera. Fajlovi se čitaju u ovom browseru zvaničnim FIT SDK-om i nikad ne napuštaju tvoj uređaj.</span></p>
+      <p id="sacuvano-broj" hidden></p>
+      <button type="button" class="pv-obrisi" id="obrisi-aktivnosti" hidden><span data-l="en">Delete saved activities only</span><span data-l="sr">Obriši samo sačuvane aktivnosti</span></button>
       <button type="button" class="pv-obrisi" id="obrisi-sve"><span data-l="en">Delete all LapForm data on this device</span><span data-l="sr">Obriši sve LapForm podatke sa ovog uređaja</span></button>
       <p class="pv-status" id="obrisi-status" role="status" hidden></p>
     </div>
@@ -1487,6 +1494,6 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
     </div>
   </div>
 </dialog>
-<script type="module" src="app.js?v=4.5.0"></script>
+<script type="module" src="app.js?v=4.6.0"></script>
 </body>
 </html>
