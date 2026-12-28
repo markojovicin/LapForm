@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#050B14">
 <link rel="icon" href="assets/lapform-ikona.svg?v=3.1.2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/lapform-ikona-180.png?v=3.1.2">
-<script src="jezik.js?v=4.6.0"></script>
+<script src="jezik.js?v=4.6.1"></script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -588,6 +588,7 @@ button,.glavno{transition:background .18s ease,border-color .18s ease,color .18s
 .progress-empty{padding:28px 8px;text-align:center;color:var(--sivo);font-size:13px}
 #istorija-lista,.istorija-lista{position:relative;list-style:none;padding:0 0 0 27px;margin:18px 0 10px;display:grid;gap:0}
 #istorija-lista:before,.istorija-lista:before{content:"";position:absolute;left:8px;top:8px;bottom:14px;width:1px;background:linear-gradient(var(--cijan),rgba(0,229,255,.08))}
+#tr-istorija{padding-left:27px} /* mesto za vremensku liniju, kao u plivanju */
 #istorija-lista li,.istorija-lista li{position:relative;display:grid;grid-template-columns:minmax(90px,130px) auto auto minmax(100px,1fr) auto;align-items:center;gap:10px;padding:12px 14px;margin:0 0 8px;border:1px solid rgba(148,163,184,.11);border-radius:11px;background:rgba(12,25,40,.72);cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
 #istorija-lista li{grid-template-columns:minmax(90px,130px) auto auto minmax(100px,1fr) auto auto}
 #istorija-lista li:before,.istorija-lista li:before{content:"";position:absolute;left:-24px;top:50%;width:9px;height:9px;transform:translateY(-50%);border-radius:50%;background:var(--c,var(--cijan));border:2px solid #07111E;box-shadow:0 0 0 2px color-mix(in srgb,var(--c,var(--cijan)) 28%,transparent)}
@@ -611,10 +612,15 @@ body.ucitano .uvoz .uvoz-mini{display:flex!important;align-items:center;gap:10px
 @media(max-width:700px){
  .moduli button{padding:7px 8px!important;gap:5px;font-size:12px!important}.nav-ikona{width:15px;height:15px}
  .progress-wrap{padding:12px}.progress-plot svg{height:160px}
- #istorija-lista li,.istorija-lista li{grid-template-columns:1fr auto;gap:4px 10px;padding:11px}
- #istorija-lista li .ses,.istorija-lista li .ses{display:none}
- #istorija-lista li .vreme,.istorija-lista li .vreme{grid-column:2;grid-row:1/3}
- .timeline-delta{grid-column:2;grid-row:3}
+ /* istorija rekorda: levo datum, pa stil i distanca u istom redu; desno vreme, tempo i napredak */
+ :is(#istorija-lista,#tr-istorija){padding-right:10px}
+ :is(#istorija-lista,#tr-istorija) li{grid-template-columns:auto 1fr auto;gap:4px 10px;padding:11px}
+ :is(#istorija-lista,#tr-istorija) li .ses{display:none}
+ :is(#istorija-lista,#tr-istorija) li time{grid-column:1/3;grid-row:1}
+ :is(#istorija-lista,#tr-istorija) li .st{grid-column:1;grid-row:2}
+ :is(#istorija-lista,#tr-istorija) li .d{grid-column:2;grid-row:2;text-align:left;white-space:nowrap}
+ :is(#istorija-lista,#tr-istorija) li .vreme{grid-column:3;grid-row:1/3;white-space:nowrap}
+ :is(#istorija-lista,#tr-istorija) li .timeline-delta{grid-column:3;grid-row:3}
  .uvoz-mini-vreme{max-width:36vw;font-size:9px}
 }
 @media print{
@@ -854,14 +860,14 @@ body.modul-pregled .hero,body.modul-pregled #rezultati,body.modul-pregled .info3
 .pg-f b{font-size:20px}
 .pg-f-p{font-size:12px;color:var(--sivo)}
 .pg-nap{margin:0;font-size:13px;color:var(--sivo)}
-@media (max-width:560px){.pg-lista button{grid-template-columns:10px 1fr auto;gap:4px 10px}.pg-lista time{grid-column:2;grid-row:2;order:5}.pg-p-d{grid-column:3;grid-row:2;text-align:right}.pg-lista i{grid-row:1}.pg-sport,.pg-panel{padding:16px}}
+@media (max-width:560px){.pg-lista button{grid-template-columns:10px 1fr auto;gap:4px 10px}.pg-lista time{grid-column:2;grid-row:2;order:5}.pg-p-d{grid-column:3;grid-row:2;text-align:right}.pg-lista i{grid-column:1;grid-row:1}.pg-p-naz{grid-column:2;grid-row:1}.pg-p-vr{grid-column:3;grid-row:1;text-align:right;white-space:nowrap}.pg-sport,.pg-panel{padding:16px}}
 
 .stil-k::before,.stil-k::after{display:none!important}
 .najduze-k{background:var(--karta)!important;border:1px solid var(--linija)!important;box-shadow:none!important}
 .najduze-k .vel{color:var(--tekst)!important}
 .pg-panel .pg-link{margin-top:4px}
 .pg-lista time{white-space:nowrap}
-.pg-lista button{grid-template-columns:auto 10px 1fr auto auto}
+@media (min-width:561px){.pg-lista button{grid-template-columns:auto 10px 1fr auto auto}}
 @media (max-width:620px){
  nav.moduli{overflow-x:auto;flex-wrap:nowrap!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
  nav.moduli::-webkit-scrollbar{display:none}
@@ -874,6 +880,27 @@ body.modul-pregled .hero,body.modul-pregled #rezultati,body.modul-pregled .info3
 }
 @media (max-width:560px){.uvoz-mini-primer{max-width:52vw}}
 .stil-k .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* telefon: kartice su uske, pa linija napretka ide dole desno (pored značke), a naziv i datum dobijaju celu širinu */
+@media (max-width:620px){
+ .stil-k .naz{padding-right:0}
+ .stil-k .meta{white-space:normal;font-size:11px!important}
+ .stil-k>.lapform-spark{top:auto;bottom:15px;right:14px;width:56px;height:22px}
+}
+@media (max-width:359px){.stil-k>.lapform-spark{display:none}}
+/* telefon: drill intervali u dva reda, bez vodoravnog pomeranja */
+@media (max-width:700px){
+ #drill-lista table,#drill-lista tbody{display:block}
+ #drill-lista thead{display:none}
+ #drill-lista tr{display:grid;grid-template-columns:1.2fr .9fr 1fr 1.35fr;gap:6px 8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linija2)}
+ #drill-lista td{padding:0;border:0;font-size:13px;text-align:right}
+ #drill-lista td:first-child{text-align:left}
+ #drill-lista .drill-ses,#drill-lista .drill-op{grid-row:2;grid-column:1/3;text-align:left}
+ #drill-lista .drill-op{color:var(--sivo);white-space:normal}
+ #drill-lista .drill-izbor{grid-row:2;grid-column:3/5}
+ #drill-lista tr:has(.drill-ses) .drill-op{grid-row:3}
+ #drill-lista .drill-op.nema{display:none}
+ #drill-lista .drill-izbor select,#drill-lista .drill-moja,#drill-lista .drill-ime{width:100%;max-width:100%;box-sizing:border-box}
+}
 /*SVETLA-OD*/
 /* ===== LapForm 4.1 · svetla tema (html[data-tema=svetla]) – isti raspored, boje za belu podlogu, kontrast WCAG AA ===== */
 .tema-dugme{display:inline-flex;align-items:center;justify-content:center;min-width:40px}
@@ -1469,6 +1496,6 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
     </div>
   </div>
 </dialog>
-<script type="module" src="app.js?v=4.6.0"></script>
+<script type="module" src="app.js?v=4.6.1"></script>
 </body>
 </html>
