@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#050B14">
 <link rel="icon" href="assets/lapform-ikona.svg?v=3.1.2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/lapform-ikona-180.png?v=3.1.2">
-<script src="jezik.js?v=4.13.0"></script>
+<script src="jezik.js?v=4.14.0"></script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -200,7 +200,7 @@ table.rek{border-collapse:collapse;width:100%;min-width:max-content}
 .alati-traka{margin-bottom:6px}
 .alati-prazno{margin:6px 2px 10px}
 .alati-crta{border:0;border-top:1px solid var(--linija);margin:40px 0 30px}
-#vaga #cudni,#vaga details#plivanja{margin-top:8px}
+#pog-pl-popravke #cudni,#pog-pl-popravke details#plivanja{margin-top:8px}
 .legenda{color:var(--sivo2);font-size:13.5px;margin:12px 2px 30px}
 
 h2.sekcija{font-size:22px;letter-spacing:-.02em;margin:34px 0 4px}
@@ -1035,6 +1035,27 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
   #lapform-spotlight::before,#lapform-spotlight::after,.stil-k.pr-k::before,.stil-k.pr-k::after{display:none!important}
   .spot-chip,#pr-period,#pr-masa,#pr-visina,#pr-ow,#pr-bc{background:#fff!important;color:#111!important;border:1px solid #cbd5e1!important}
 }
+/* ===================== Poglavlja u sportovima (4.14.0): naslov u listi, klik otvara sadržaj nadole. ===================== */
+body:not(.modul-plivanje) #poglavlja-plivanje{display:none}
+.poglavlja{margin-top:22px}
+.poglavlje{scroll-margin-top:var(--zag,64px);border-top:1px solid var(--linija)}
+.poglavlja>.poglavlje:last-of-type{border-bottom:1px solid var(--linija)}
+.poglavlje>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;min-height:44px;background:var(--bg)}
+.poglavlje>summary::-webkit-details-marker{display:none}
+.poglavlje>summary:focus-visible{outline:2px solid var(--cijan);outline-offset:-2px}
+.pog-tekst{min-width:0}
+.pog-h{font-size:21px;line-height:1.25;letter-spacing:-.01em;margin:0;color:var(--tekst)}
+.pog-pod{display:block;margin-top:3px;font-size:14px;line-height:1.4;color:var(--sivo)}
+.pog-str{flex:none;color:var(--sivo);transition:transform .15s}
+.poglavlje[open]>summary .pog-str{transform:rotate(180deg)}
+.pog-telo{padding:6px 0 34px}
+.pog-telo :is(section,details,#tabele){scroll-margin-top:calc(var(--zag,64px) + 66px)}
+.pog-telo :is(.abc-naslov,h2.sekcija,h2.tr-nasl){font-size:18px}
+.pog-telo>.abc:first-child,.pog-telo>.abc[hidden]+.abc{border-top:0;margin-top:0;padding-top:0}
+.poglavlje:has(>.pog-telo>:is(#rezultati,#tr-rezultati,#bc-rezultati)[hidden]),#pog-pl-otvorena:not(:has(#otvorena-voda)),body:not(.ucitano) :is(#pog-pl-trening,.pog-popravke,.alati-precice){display:none}
+@media screen{.poglavlje[open]>summary .pog-pod{display:none}.poglavlje[open]>summary{padding:12px 0;position:sticky;top:var(--zag,64px);z-index:5;border-bottom:1px solid var(--linija)}.poglavlje>summary:hover .pog-h,.poglavlje>summary:hover .pog-str{color:var(--cijan)}}
+@media (prefers-reduced-motion:reduce){.pog-str{transition:none}}
+@media print{.pog-str,.pog-pod,.pog-popravke,#pog-pl-rekordi>summary,#pog-tr-rekordi>summary,#pog-bc-rekordi>summary,#pog-pl-trening>summary,#pog-pl-drill:has(#drill-rez[hidden]),#pog-bc-indoor:has(#bc-indoor[hidden]),#pog-tr-abc:has(#abc-rez[hidden]){display:none!important}.poglavlje,.poglavlja>.poglavlje:last-of-type{border:0}.poglavlje>summary{background:none;padding:14px 0 4px}.pog-h{color:#0B1A2C}.pog-telo{padding:0}}
 </style>
 </head>
 <body class="bez-ext">
@@ -1223,6 +1244,10 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
   </section>
   <section id="lapform-datacheck" class="datacheck" aria-label="Data check" hidden></section>
 
+  <div id="poglavlja-plivanje" class="poglavlja">
+  <details class="poglavlje" id="pog-pl-rekordi">
+    <summary><span class="pog-tekst"><h2 class="pog-h" id="pog-pl-rekordi-h"><span data-l="en">Records</span><span data-l="sr">Rekordi</span></h2><span class="pog-pod"><span data-l="en">Best times by stroke and distance, and how they improved</span><span data-l="sr">Najbolja vremena po stilu i distanci i kako su padala</span></span></span><svg class="pog-str" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="pog-telo">
   <section id="rezultati" hidden>
     <div class="alati">
       <div id="tabovi" role="tablist" aria-label="Pool length"></div>
@@ -1254,7 +1279,11 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
     </section>
 
   </section>
-
+    </div>
+  </details>
+  <details class="poglavlje" id="pog-pl-trening">
+    <summary><span class="pog-tekst"><h2 class="pog-h" id="pog-pl-trening-h"><span data-l="en">Workout review</span><span data-l="sr">Vrednovanje treninga</span></h2><span class="pog-pod"><span data-l="en">Workout card, pace by set and heartbeats per 100 m</span><span data-l="sr">Kartica treninga, tempo po serijama i otkucaji na 100 m</span></span></span><svg class="pog-str" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="pog-telo">
   <section id="trening" class="abc" aria-labelledby="trening-h" hidden>
     <div class="v-glava">
       <h2 id="trening-h" class="abc-naslov"><span data-l="en">Workout card</span><span data-l="sr">Kartica treninga</span></h2>
@@ -1297,10 +1326,19 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
       <p class="legenda"><span data-l="en">This is not a technique score. A lower heart rate at the same pace can come from better technique, but also from fitness or rest. The first minute of each swim is left out of the heart rate because the pulse is still rising.</span><span data-l="sr">Ovo nije ocena tehnike. Niži puls pri istom tempu može da dođe od bolje tehnike, ali i od kondicije ili odmora. Prvi minut svake deonice ne ulazi u puls, jer srce tada tek ubrzava.</span></p>
     </div>
   </section>
-
+    </div>
+  </details>
+  <details class="poglavlje" id="pog-pl-otvorena">
+    <summary><span class="pog-tekst"><h2 class="pog-h" id="pog-pl-otvorena-h"><span data-l="en">Open water</span><span data-l="sr">Otvorena voda</span></h2><span class="pog-pod"><span data-l="en">Swims outside the pool</span><span data-l="sr">Plivanja van bazena</span></span></span><svg class="pog-str" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="pog-telo">
+    <!-- ovde ulazi section#otvorena-voda; dok ga nema, poglavlje se ne vidi (CSS) -->
+    </div>
+  </details>
+  <details class="poglavlje" id="pog-pl-drill">
+    <summary><span class="pog-tekst"><h2 class="pog-h" id="drill-h"><span data-l="en">Drills</span><span data-l="sr">Drill vežbe</span></h2><span class="pog-pod"><span data-l="en">Every drill interval with distance, time and pace</span><span data-l="sr">Svaki drill interval sa distancom, vremenom i tempom</span></span></span><svg class="pog-str" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="pog-telo">
   <section id="drill" class="abc" aria-labelledby="drill-h">
     <div class="v-glava">
-      <h2 id="drill-h" class="abc-naslov"><span data-l="en">Drills</span><span data-l="sr">Drill vežbe</span></h2>
       <p class="pod"><span data-l="en">Load a swim with drills (FIT file). LapForm lists every drill interval with distance, time and pace, and you pick which drill it was. Drills stay out of your records.</span><span data-l="sr">Učitaj plivanje sa drill vežbama (FIT fajl). LapForm izlista svaki drill interval sa distancom, vremenom i tempom, a ti izabereš koja je vežba bila. Drill ne ulazi u rekorde.</span></p>
     </div>
     <div class="alati">
@@ -1323,6 +1361,20 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
       <p class="legenda"><span data-l="en">Lengths entered as a drill because the watch missed them are marked “Added length” when the pace is impossible. If one looks like a normal pace, choose “Added length” under Type yourself.</span><span data-l="sr">Dužine upisane kroz drill jer ih je sat propustio LapForm sam označi kao „Dodata dužina“ kad je tempo nemoguć. Ako takav unos ima običan tempo, izaberi mu vrstu „Dodata dužina“.</span></p>
     </div>
   </section>
+    </div>
+  </details>
+  <details class="poglavlje pog-popravke" id="pog-pl-popravke">
+    <summary><span class="pog-tekst"><h2 class="pog-h" id="pog-pl-popravke-h"><span data-l="en">Swimming fixes</span><span data-l="sr">Popravke plivanja</span></h2><span class="pog-pod"><span data-l="en">Pool lengths, and strokes or lengths the watch got wrong</span><span data-l="sr">Dužina bazena, stil i dužine koje je sat pogrešno upisao</span></span></span><svg class="pog-str" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="pog-telo">
+    <details id="cudni" hidden><summary><span data-l="en">Swims in a pool of unusual length</span><span data-l="sr">Plivanja u bazenu neobične dužine</span></summary><ul class="lista"></ul></details>
+    <details id="plivanja">
+      <summary><span data-l="en">All swims, my pools &amp; corrections</span><span data-l="sr">Sva plivanja, moji bazeni i ispravke</span></summary>
+      <div id="masovno"></div>
+      <ul id="lista-plivanja" class="lista"></ul>
+    </details>
+    </div>
+  </details>
+  </div>
 
   <section id="trcanje" aria-labelledby="tr-h">
     <div class="v-glava">
@@ -1330,6 +1382,10 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
       <p class="pod"><span data-l="en">Best times from 100 m to the marathon, found anywhere inside your runs, per year and all-time. GPS jumps are detected and kept out, and you can exclude any run.</span><span data-l="sr">Najbolja vremena od 100 m do maratona, bilo gde unutar tvojih trčanja, po godinama i ukupno. GPS skokovi se otkrivaju i ne ulaze u rekord, a svako trčanje možeš da isključiš.</span></p>
     </div>
     <p id="tr-prazno" class="legenda"><span data-l="en">Load your watch data above (export file) to see your running records.</span><span data-l="sr">Učitaj podatke sa sata gore (izvoz) da vidiš rekorde u trčanju.</span> <button type="button" class="prazno-ucitaj"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Load data</span><span data-l="sr">Učitaj podatke</span></button></p>
+    <div class="poglavlja">
+  <details class="poglavlje" id="pog-tr-rekordi">
+    <summary><span class="pog-tekst"><h2 class="pog-h" id="pog-tr-rekordi-h"><span data-l="en">Records</span><span data-l="sr">Rekordi</span></h2><span class="pog-pod"><span data-l="en">Best times from 100 m to the marathon, and how they improved</span><span data-l="sr">Najbolja vremena od 100 m do maratona i kako su padala</span></span></span><svg class="pog-str" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="pog-telo">
     <div id="tr-rezultati" hidden>
       <div class="standard-traka"><svg class="std-ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.2 2.9 7.9 7 9.5 4.1-1.6 7-5.3 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg><div><div class="std-nasl"><b>World Athletics</b> <span data-l="sr">(bivša IAAF) · staza i drum</span><span data-l="en">(formerly IAAF) · track and road</span></div><div class="std-tekst"><span data-l="sr">Distance i stilovi kao u zvaničnim disciplinama; vremena su tvoja lična, iz sata, i nisu zvanično ratifikovani rekordi.</span><span data-l="en">Events follow the official rules; times are your own, from your watch, and are not officially ratified records.</span> <a href="https://worldathletics.org/about-iaaf/documents/book-of-rules" target="_blank" rel="noopener"><span data-l="sr">Pravila</span><span data-l="en">Rules</span></a></div></div></div>
       <div class="alati"><div id="tr-info"></div>
@@ -1353,9 +1409,13 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
       <ol id="tr-istorija" class="istorija-lista"></ol>
       <button class="timeline-more" id="lapform-run-more" type="button" hidden><span data-l="en">Show all records</span><span data-l="sr">Prikaži sve rekorde</span></button>
     </div>
+    </div>
+  </details>
+  <details class="poglavlje" id="pog-tr-abc">
+    <summary><span class="pog-tekst"><h2 class="pog-h" id="abc-h"><span data-l="en">ABC drills</span><span data-l="sr">ABC vežbe</span> <span class="abc-beta">beta</span></h2><span class="pog-pod"><span data-l="en">A-skip, B-skip, high knees and other drills from your FIT file</span><span data-l="sr">A-skip, B-skip, visoki skip i druge vežbe iz tvog FIT fajla</span></span></span><svg class="pog-str" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="pog-telo">
     <div id="abc" class="abc" aria-labelledby="abc-h">
       <div class="v-glava">
-        <h2 id="abc-h" class="abc-naslov"><span data-l="en">ABC <em>drills</em></span><span data-l="sr">ABC <em>vežbe</em></span> <span class="abc-beta">beta</span></h2>
         <p class="pod"><span data-l="en">Load one run with your ABC block (FIT file). LapForm splits it into reps, recognises the drill from cadence, vertical oscillation, ground contact and speed, and you fix anything with one click. Everything stays in your browser.</span><span data-l="sr">Učitaj jedno trčanje sa ABC blokom (FIT fajl). LapForm ga deli na deonice, prepoznaje vežbu po kadenci, vertikalnoj oscilaciji, kontaktu sa tlom i brzini, a sve ispraviš jednim klikom. Sve ostaje u tvom browseru.</span></p>
       </div>
       <div class="alati">
@@ -1379,6 +1439,17 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
         <p class="legenda"><span data-l="en">Thresholds are a first version and will be tuned on real recordings. A-skip and B-skip, and the sideways drills, differ mainly in the lower leg, which the watch does not see: check those reps.</span><span data-l="sr">Pragovi su prva verzija i biće podešeni na pravim snimcima. A-skip i B-skip, kao i bočne vežbe, razlikuju se uglavnom po radu potkolenice, koju sat ne vidi: te deonice proveri.</span></p>
       </div>
     </div>
+    </div>
+  </details>
+  <details class="poglavlje pog-popravke" id="pog-tr-popravke">
+    <summary><span class="pog-tekst"><h2 class="pog-h" id="pog-tr-popravke-h"><span data-l="en">Running fixes</span><span data-l="sr">Popravke trčanja</span></h2><span class="pog-pod"><span data-l="en">GPS glitches and excluded runs</span><span data-l="sr">GPS skokovi i isključena trčanja</span></span></span><svg class="pog-str" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="pog-telo">
+    <p class="legenda alati-prazno" id="tr-isk-prazno"><span data-l="en">No excluded runs. Open a run in Run and click “Exclude this run from records”.</span><span data-l="sr">Nema isključenih trčanja. Otvori trčanje u sekciji Trčanje i klikni „Isključi ovo trčanje iz rekorda”.</span></p>
+    <details id="tr-gps" class="gps-lista" hidden><summary><span data-l="en">Runs with GPS glitches</span><span data-l="sr">Trčanja sa GPS skokovima</span> <span id="tr-gps-br"></span></summary><p class="legenda"><span data-l="en">LapForm repairs GPS glitches automatically: the jump is replaced by the speed your watch measured, so records use the repaired track. “Show the repair” compares the repaired and raw time. Exclude a run only if its whole track is wrong.</span><span data-l="sr">LapForm automatski popravlja GPS skokove: skok se zamenjuje brzinom koju je izmerio sat, pa rekordi koriste popravljenu trasu. „Prikaži popravku” upoređuje popravljeno i sirovo vreme. Isključi trčanje samo ako mu je cela trasa pogrešna.</span></p><ul class="lista"></ul></details>
+    <details id="tr-isk" hidden><summary><span data-l="en">Excluded runs</span><span data-l="sr">Isključena trčanja</span></summary><ul></ul></details>
+    </div>
+  </details>
+    </div>
   </section>
 
   <section id="bicikl" aria-labelledby="bc-h">
@@ -1387,6 +1458,10 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
       <p class="pod"><span data-l="en">Fastest 5 km to 200 km found anywhere inside your rides, best power for 5 s to 60 min (if you ride with a power meter), biggest climbs in 5–60 min, and your longest rides. GPS jumps are repaired, and you can exclude any ride.</span><span data-l="sr">Najbrži 5 km do 200 km bilo gde unutar tvojih vožnji, najbolja snaga od 5 s do 60 min (ako voziš sa meračem snage), najveći usponi za 5–60 min i najduže vožnje. GPS skokovi se ispravljaju, a svaku vožnju možeš da isključiš.</span></p>
     </div>
     <p id="bc-prazno" class="legenda"><span data-l="en">Load your watch data above (export file) to see your cycling records.</span><span data-l="sr">Učitaj podatke sa sata gore (izvoz) da vidiš rekorde u biciklizmu.</span> <button type="button" class="prazno-ucitaj"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Load data</span><span data-l="sr">Učitaj podatke</span></button></p>
+    <div class="poglavlja">
+  <details class="poglavlje" id="pog-bc-rekordi">
+    <summary><span class="pog-tekst"><h2 class="pog-h" id="pog-bc-rekordi-h"><span data-l="en">Records</span><span data-l="sr">Rekordi</span></h2><span class="pog-pod"><span data-l="en">Best times, power, climbs and longest rides</span><span data-l="sr">Najbolja vremena, snaga, usponi i najduže vožnje</span></span></span><svg class="pog-str" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="pog-telo">
     <div id="bc-rezultati" hidden>
       <div class="standard-traka"><svg class="std-ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.2 2.9 7.9 7 9.5 4.1-1.6 7-5.3 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg><div><div class="std-nasl"><b>World Triathlon</b> <span data-l="sr">· distance biciklističkog dela</span><span data-l="en">· bike-leg distances</span></div><div class="std-tekst"><span data-l="sr">Za amaterski drumski biciklizam UCI nema zvanične distance, pa se koriste triatlon distance (20 / 40 / 90 / 180 km). Distance i stilovi kao u zvaničnim disciplinama; vremena su tvoja lična, iz sata, i nisu zvanično ratifikovani rekordi.</span><span data-l="en">UCI has no official amateur road distances, so triathlon bike legs are used (20 / 40 / 90 / 180 km). Events follow the official rules; times are your own, from your watch, and are not officially ratified records.</span> <a href="https://triathlon.org/documents/competition-rules" target="_blank" rel="noopener"><span data-l="sr">Pravila</span><span data-l="en">Rules</span></a></div></div></div>
       <div class="alati"><div id="bc-info"></div>
@@ -1404,9 +1479,13 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
       <div id="bc-tabele"></div>
       <p class="legenda fus-standard"><span data-l="en">Cycling has no official amateur distances, so the standard here is triathlon: 20 km (sprint), 40 km (Olympic), 90 km (70.3) and 180 km (Ironman). “Show common distances too” adds 5, 10, 50, 100 km, 100 miles and 200 km. The power curve is always shown.</span><span data-l="sr">Biciklizam nema zvanične amaterske distance, pa je ovde standard triatlon: 20 km (sprint), 40 km (olimpijski), 90 km (70.3) i 180 km (Ironman). „Prikaži i uobičajene distance” dodaje 5, 10, 50, 100 km, 100 milja i 200 km. Kriva snage se uvek prikazuje.</span></p>
     </div>
+    </div>
+  </details>
+  <details class="poglavlje" id="pog-bc-indoor">
+    <summary><span class="pog-tekst"><h2 class="pog-h" id="indoor-h"><span data-l="en">Indoor cycling</span><span data-l="sr">Indoor bicikl</span></h2><span class="pog-pod"><span data-l="en">Zwift, Rouvy, trainer and rollers</span><span data-l="sr">Zwift, Rouvy, trenažer i valjci</span></span></span><svg class="pog-str" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="pog-telo">
     <div id="indoor" class="abc" aria-labelledby="indoor-h">
       <div class="v-glava">
-        <h2 id="indoor-h" class="abc-naslov"><span data-l="en">Indoor cycling</span><span data-l="sr">Indoor bicikl</span></h2>
         <p class="pod"><span data-l="en">Load a ride from Zwift, Rouvy, a trainer or rollers (FIT, TCX or GPX file). LapForm finds the intervals from your power and lists each one. Without a power meter you see duration, heart rate and cadence.</span><span data-l="sr">Učitaj vožnju iz Zwifta, Rouvyja, sa trenažera ili valjaka (FIT, TCX ili GPX fajl). LapForm iz snage sam nađe intervale i izlista svaki. Bez merača snage vidiš trajanje, puls i kadencu.</span></p>
       </div>
       <div class="alati">
@@ -1415,6 +1494,17 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
       <div id="indoor-poruka" class="tr-poruka" role="status" hidden></div>
       <p id="indoor-prazno" class="legenda"><span data-l="en">No indoor rides loaded yet.</span><span data-l="sr">Još nema učitanih indoor vožnji.</span></p>
       <div id="bc-indoor" hidden></div>
+    </div>
+    </div>
+  </details>
+  <details class="poglavlje pog-popravke" id="pog-bc-popravke">
+    <summary><span class="pog-tekst"><h2 class="pog-h" id="pog-bc-popravke-h"><span data-l="en">Cycling fixes</span><span data-l="sr">Popravke bicikla</span></h2><span class="pog-pod"><span data-l="en">GPS glitches and excluded rides</span><span data-l="sr">GPS skokovi i isključene vožnje</span></span></span><svg class="pog-str" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="pog-telo">
+    <p class="legenda alati-prazno" id="bc-isk-prazno"><span data-l="en">No excluded rides. Open a ride in Bike and click “Exclude this ride from records”.</span><span data-l="sr">Nema isključenih vožnji. Otvori vožnju u sekciji Bicikl i klikni „Isključi ovu vožnju iz rekorda”.</span></p>
+    <details id="bc-gps" class="gps-lista" hidden><summary><span data-l="en">Rides with GPS glitches</span><span data-l="sr">Vožnje sa GPS skokovima</span> <span id="bc-gps-br"></span></summary><p class="legenda"><span data-l="en">GPS glitches are already repaired automatically. Exclude a ride only if its whole track is wrong.</span><span data-l="sr">GPS skokovi su već automatski ispravljeni. Isključi vožnju samo ako joj je cela trasa pogrešna.</span></p><ul class="lista"></ul></details>
+    <details id="bc-isk" hidden><summary><span data-l="en">Excluded rides</span><span data-l="sr">Isključene vožnje</span></summary><ul></ul></details>
+    </div>
+  </details>
     </div>
   </section>
 
@@ -1444,28 +1534,14 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
 
     <div class="v-glava alati-glava">
       <h1 id="alati-h"><span data-l="en">Data <em>fixes</em></span><span data-l="sr">Ispravke <em>podataka</em></span></h1>
-      <p class="pod"><span data-l="en">Everything that cleans your data in one place: pool lengths, swims with an unusual pool, excluded runs and rides, and moving fixes between browsers. Records in Swim, Run and Bike update right away.</span><span data-l="sr">Sve što čisti tvoje podatke na jednom mestu: dužine bazena, plivanja u neobičnom bazenu, isključena trčanja i vožnje i prenos ispravki između browsera. Rekordi u plivanju, trčanju i biciklu se odmah preračunaju.</span></p>
+      <p class="pod"><span data-l="en">Move your fixes between browsers here. The fixes themselves are in each sport, in the last chapter.</span><span data-l="sr">Ovde prenosiš ispravke između browsera. Same popravke su u svakom sportu, u poslednjem poglavlju.</span></p>
     </div>
     <div class="v-traka alati-traka"><button id="uvezi-isp" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Import fixes</span><span data-l="sr">Uvezi ispravke</span></button>
       <button id="izvezi-isp" type="button"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Export fixes</span><span data-l="sr">Izvezi ispravke</span></button>
       <input id="ulaz-isp" type="file" accept=".json,application/json" hidden>
       <span id="alat-poruka" class="v-status" role="status" hidden></span>
     </div>
-    <h3 class="alati-nasl"><span data-l="en">Swimming</span><span data-l="sr">Plivanje</span></h3>
-    <details id="cudni" hidden><summary><span data-l="en">Swims in a pool of unusual length</span><span data-l="sr">Plivanja u bazenu neobične dužine</span></summary><ul class="lista"></ul></details>
-    <details id="plivanja">
-      <summary><span data-l="en">All swims, my pools &amp; corrections</span><span data-l="sr">Sva plivanja, moji bazeni i ispravke</span></summary>
-      <div id="masovno"></div>
-      <ul id="lista-plivanja" class="lista"></ul>
-    </details>
-    <h3 class="alati-nasl"><span data-l="en">Running</span><span data-l="sr">Trčanje</span></h3>
-    <p class="legenda alati-prazno" id="tr-isk-prazno"><span data-l="en">No excluded runs. Open a run in Run and click “Exclude this run from records”.</span><span data-l="sr">Nema isključenih trčanja. Otvori trčanje u sekciji Trčanje i klikni „Isključi ovo trčanje iz rekorda”.</span></p>
-    <details id="tr-gps" class="gps-lista" hidden><summary><span data-l="en">Runs with GPS glitches</span><span data-l="sr">Trčanja sa GPS skokovima</span> <span id="tr-gps-br"></span></summary><p class="legenda"><span data-l="en">LapForm repairs GPS glitches automatically: the jump is replaced by the speed your watch measured, so records use the repaired track. “Show the repair” compares the repaired and raw time. Exclude a run only if its whole track is wrong.</span><span data-l="sr">LapForm automatski popravlja GPS skokove: skok se zamenjuje brzinom koju je izmerio sat, pa rekordi koriste popravljenu trasu. „Prikaži popravku” upoređuje popravljeno i sirovo vreme. Isključi trčanje samo ako mu je cela trasa pogrešna.</span></p><ul class="lista"></ul></details>
-    <details id="tr-isk" hidden><summary><span data-l="en">Excluded runs</span><span data-l="sr">Isključena trčanja</span></summary><ul></ul></details>
-    <h3 class="alati-nasl"><span data-l="en">Cycling</span><span data-l="sr">Biciklizam</span></h3>
-    <p class="legenda alati-prazno" id="bc-isk-prazno"><span data-l="en">No excluded rides. Open a ride in Bike and click “Exclude this ride from records”.</span><span data-l="sr">Nema isključenih vožnji. Otvori vožnju u sekciji Bicikl i klikni „Isključi ovu vožnju iz rekorda”.</span></p>
-    <details id="bc-gps" class="gps-lista" hidden><summary><span data-l="en">Rides with GPS glitches</span><span data-l="sr">Vožnje sa GPS skokovima</span> <span id="bc-gps-br"></span></summary><p class="legenda"><span data-l="en">GPS glitches are already repaired automatically. Exclude a ride only if its whole track is wrong.</span><span data-l="sr">GPS skokovi su već automatski ispravljeni. Isključi vožnju samo ako joj je cela trasa pogrešna.</span></p><ul class="lista"></ul></details>
-    <details id="bc-isk" hidden><summary><span data-l="en">Excluded rides</span><span data-l="sr">Isključene vožnje</span></summary><ul></ul></details>
+    <div class="v-traka alati-precice"><button type="button" data-poglavlje="pog-pl-popravke"><span data-l="en">Swimming fixes</span><span data-l="sr">Popravke plivanja</span></button><button type="button" data-poglavlje="pog-bc-popravke"><span data-l="en">Cycling fixes</span><span data-l="sr">Popravke bicikla</span></button><button type="button" data-poglavlje="pog-tr-popravke"><span data-l="en">Running fixes</span><span data-l="sr">Popravke trčanja</span></button></div>
     <hr class="alati-crta">
     <div class="v-glava">
       <h1 id="vaga-h"><span data-l="en">Scale <em>to Garmin</em></span><span data-l="sr">Vaga <em>u Garmin</em></span></h1>
@@ -1624,6 +1700,6 @@ html[data-tema=svetla] .celija.najnovije{background-color:#EAF5FA}
     </div>
   </div>
 </dialog>
-<script type="module" src="app.js?v=4.13.0"></script>
+<script type="module" src="app.js?v=4.14.0"></script>
 </body>
 </html>
