@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#050B14">
 <link rel="icon" href="assets/lapform-ikona.svg?v=3.1.2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/lapform-ikona-180.png?v=3.1.2">
-<script src="jezik.js?v=4.14.0"></script>
+<script src="jezik.js?v=4.15.0"></script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -455,6 +455,21 @@ body:not(.modul-plivanje) #ekonomija{display:none}
 .ek-link{all:unset;cursor:pointer;color:var(--cijan);text-decoration:underline}.ek-link:focus-visible{outline:2px solid var(--cijan)}
 @media print{#ekonomija .v-glava .pod,#ekonomija .alati,#ek-staro,#ek-vise,#ekonomija:has(#ek-rez[hidden]){display:none!important}.ek-link{color:inherit!important;text-decoration:none!important}}
 body:not(.modul-plivanje) #drill{display:none}
+.ov-birac{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 14px}.ov-birac select{font:inherit;font-size:15px;color:var(--tekst);background:var(--karta);border:1px solid var(--linija);border-radius:10px;padding:9px 10px;max-width:100%;min-width:0;text-overflow:ellipsis}
+.ov-glavno{display:flex;gap:14px 28px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.ov-glavno>div:last-child{flex:1;min-width:240px}.ov-glavno .legenda{margin:8px 0 0}
+.ov-broj{font-family:var(--mono);font-size:44px;font-weight:700;line-height:1.05}.ov-broj small{display:block;font-size:18px;font-weight:500;color:var(--tekst2);margin-top:6px}
+.ov-izbor{border:1px solid var(--linija);border-radius:12px;background:var(--karta);padding:4px 14px 12px;margin:0 0 14px;min-width:0}.ov-izbor legend{font-weight:600;font-size:14px;padding:0 6px}
+.ov-red{display:grid;grid-template-columns:22px 1fr auto 108px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--linija2);cursor:pointer}.ov-red:has(input:disabled){color:var(--sivo);cursor:default}
+.ov-red input{width:18px;height:18px;margin:0;accent-color:var(--cijan)}.ov-red small{display:block;color:var(--sivo);font-size:12.5px}.ov-m,.ov-t{font-family:var(--mono);font-size:14px;text-align:right;white-space:nowrap}.ov-t{color:var(--tekst2)}.ov-red.izabrana .ov-m{font-weight:700}
+.ov-polje{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:12px;font-size:14px;color:var(--tekst2)}.ov-polje input{font:inherit;font-size:16px;width:96px;color:var(--tekst);background:var(--bg2);border:1px solid var(--linija);border-radius:8px;padding:7px 9px}
+.ov-okvir{background:var(--karta);border:1px solid var(--linija);border-radius:12px;padding:10px 12px;margin-bottom:14px}.ov-okvir .legenda{margin:8px 0 0}
+.ov-svg{display:block;width:100%;max-width:640px;margin:0 auto;height:auto;cursor:crosshair}.ov-svg path,.ov-svg polyline{fill:none;stroke-linecap:round}.ov-trag{stroke:var(--c-pl);stroke-width:2.5}.ov-rupa{stroke:var(--upoz);stroke-dasharray:1 5}.ov-pravo{stroke:var(--sivo);stroke-width:1;stroke-dasharray:4 4}
+.ov-okret{fill:var(--bg);stroke:var(--tekst);stroke-width:2}.ov-start{fill:var(--cijan)}.ov-cilj{fill:var(--tekst)}
+.ov-l::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--tekst)}.ov-l.start::before{background:var(--cijan)}.ov-l.okret::before{background:none;box-shadow:inset 0 0 0 2px var(--tekst)}.ov-l.rupa::before{width:14px;height:0;border-radius:0;background:none;border-top:2px dotted var(--upoz);vertical-align:middle}
+.ov-podaci{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}.ov-podaci div{border-top:1px solid var(--linija);padding-top:8px}.ov-podaci dt{font-size:12.5px;color:var(--sivo)}.ov-podaci dd{margin:2px 0 0;font-family:var(--mono);font-size:17px}
+.ov-deonice td{white-space:nowrap}#otvorena-voda .abc-savet{margin-top:16px}
+@media (max-width:480px){.ov-red{grid-template-columns:20px 1fr auto;gap:2px 10px}.ov-red input{grid-row:1/3}.ov-naziv{grid-row:1/3}.ov-m,.ov-t{grid-column:3}.ov-podaci{grid-template-columns:1fr 1fr}.ov-deonice{font-size:12px}.ov-deonice th{font-size:11px}.ov-deonice th,.ov-deonice td{padding:6px 3px}}
+@media print{#pog-pl-otvorena{display:none!important}}
 body:not(.modul-plivanje) #trening{display:none}
 .tk-izbor{display:flex;gap:8px;max-width:520px;margin-bottom:14px}.tk-plivanje{flex:1;min-width:0}
 #trening select{font:inherit;font-size:15px;color:var(--tekst);background:var(--karta);border:1px solid var(--linija);border-radius:10px;padding:9px 10px;max-width:100%}.tk-plivanje select{width:100%;text-overflow:ellipsis}
@@ -1330,9 +1345,8 @@ body:not(.modul-plivanje) #poglavlja-plivanje{display:none}
     </div>
   </details>
   <details class="poglavlje" id="pog-pl-otvorena">
-    <summary><span class="pog-tekst"><h2 class="pog-h" id="pog-pl-otvorena-h"><span data-l="en">Open water</span><span data-l="sr">Otvorena voda</span></h2><span class="pog-pod"><span data-l="en">Swims outside the pool</span><span data-l="sr">Plivanja van bazena</span></span></span><svg class="pog-str" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <summary><span class="pog-tekst"><h2 class="pog-h" id="pog-pl-otvorena-h"><span data-l="en">Open water</span><span data-l="sr">Otvorena voda</span> <span class="abc-beta">beta</span></h2><span class="pog-pod"><span data-l="en">Swims outside the pool</span><span data-l="sr">Plivanja van bazena</span></span></span><svg class="pog-str" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="pog-telo">
-    <!-- ovde ulazi section#otvorena-voda; dok ga nema, poglavlje se ne vidi (CSS) -->
     </div>
   </details>
   <details class="poglavlje" id="pog-pl-drill">
@@ -1671,6 +1685,6 @@ body:not(.modul-plivanje) #poglavlja-plivanje{display:none}
     </div>
   </div>
 </dialog>
-<script type="module" src="app.js?v=4.14.0"></script>
+<script type="module" src="app.js?v=4.15.0"></script>
 </body>
 </html>
