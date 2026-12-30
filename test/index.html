@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#050B14">
 <link rel="icon" href="assets/lapform-ikona.svg?v=3.1.2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/lapform-ikona-180.png?v=3.1.2">
-<script src="jezik.js?v=4.18.0"></script>
+<script src="jezik.js?v=4.18.1"></script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -479,7 +479,7 @@ body:not(.modul-plivanje) #trening{display:none}
 #tk-poruka,#rk-poruka,#kartica-trcanja-poruka{max-width:520px;margin:0 0 14px;padding:10px 14px;border:1px solid var(--linija);border-radius:10px;font-size:14.5px;color:var(--tekst2)}#tk-poruka[hidden],#rk-poruka[hidden],#kartica-trcanja-poruka[hidden]{display:none}
 #tk-okvir,#rk-okvir{max-width:520px;aspect-ratio:4/5}#tk-slika,#rk-slika{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--linija)}
 html[data-tema=svetla] :is(#tk-sacuvaj,#rk-sacuvaj,#ed-sacuvaj){color:#fff!important}
-#rk-okvir[hidden],#rk-tip[hidden],#rk-opcije[hidden],#pog-tr-trening[hidden]{display:none!important}
+#kartica-trcanja .tk-izbor[hidden],#rk-bez[hidden],#rk-okvir[hidden],#rk-tip[hidden],#rk-opcije[hidden],#pog-tr-trening[hidden]{display:none!important}
 .rk-tip{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin-bottom:14px}.rk-tip label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--tekst2);min-width:0}.rk-tip select{width:100%;text-overflow:ellipsis}
 @media (max-width:480px){.rk-tip{grid-template-columns:1fr}}
 @media print{#trening,#pog-tr-trening{display:none!important}}
@@ -1466,6 +1466,7 @@ body:not(.modul-plivanje) #poglavlja-plivanje{display:none}
     </div>
     <p id="rk-poruka" role="status" hidden></p>
     <p id="kartica-trcanja-poruka" role="status" hidden></p>
+    <p id="rk-bez" class="legenda" hidden></p>
     <div class="alati tk-opcije"><button type="button" class="ucitaj-u" id="rk-dodaj" data-cilj="kartica-trcanja"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M4 16v4h16v-4"/></svg> <span data-l="en">Add run file or export</span><span data-l="sr">Dodaj fajl trčanja ili izvoz</span></button></div>
     <div id="rk-okvir"></div>
     <p class="legenda"><span data-l="en">The type comes from your pace, your repeats and your own best times. Track is recognised from the shape of the run, trail from your watch profile or the climb. If something is wrong, choose the right one above and LapForm remembers it for that run.</span><span data-l="sr">Vrsta se određuje iz tempa, ponavljanja i tvojih najboljih vremena. Staza se prepoznaje po obliku trčanja, a trail po profilu na satu ili usponu. Ako nešto nije tačno, izaberi pravo iznad i LapForm to pamti za to trčanje.</span></p>
@@ -1761,6 +1762,6 @@ body:not(.modul-plivanje) #poglavlja-plivanje{display:none}
     </div>
   </div>
 </dialog>
-<script type="module" src="app.js?v=4.18.0"></script>
+<script type="module" src="app.js?v=4.18.1"></script>
 </body>
 </html>
