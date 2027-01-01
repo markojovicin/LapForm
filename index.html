@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#050B14">
 <link rel="icon" href="assets/lapform-ikona.svg?v=3.1.2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/lapform-ikona-180.png?v=3.1.2">
-<script src="jezik.js?v=4.20.1"></script>
+<script src="jezik.js?v=4.21.0"></script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -283,17 +283,32 @@ ol.duzine .sumnjiva{color:var(--crveno);font-weight:600}
 ol.duzine .r{display:block;font-size:11.5px;font-weight:400;font-family:var(--font)}
 @media (max-width:480px){ol.duzine{columns:1}}
 .zatvori{display:flex;justify-content:flex-end;padding:0 22px 20px}
-#reset-sync .glava{display:flex;justify-content:space-between;align-items:center;padding:20px 24px 4px}
-#reset-sync .glava h3{margin:0;font-size:21px}
-#reset-sync .telo{padding:4px 24px 24px}
-#reset-sync p{margin:6px 0 16px;color:var(--sivo);font-size:15px}
-#reset-sync fieldset{border:0;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-#reset-sync legend{padding:0;margin-bottom:8px;font-weight:700;font-size:14.5px;color:var(--tekst2)}
-#reset-sync fieldset label{position:relative;cursor:pointer}
-#reset-sync fieldset label input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-#reset-sync fieldset label>span{display:block;padding:9px 14px;border:1px solid var(--linija);border-radius:10px;font-size:14.5px;font-weight:600;color:var(--tekst2)}
-#reset-sync fieldset input:checked+span{border-color:var(--cijan);color:var(--cijan)}
-#reset-sync fieldset input:focus-visible+span{outline:2px solid var(--cijan);outline-offset:2px}
+:is(#reset-sync,#arhiva) .glava{display:flex;justify-content:space-between;align-items:center;padding:20px 24px 4px}
+:is(#reset-sync,#arhiva) .glava h3{margin:0;font-size:21px}
+:is(#reset-sync,#arhiva) .telo{padding:4px 24px 24px}
+:is(#reset-sync,#arhiva) p{margin:6px 0 16px;color:var(--sivo);font-size:15px}
+:is(#reset-sync,#arhiva) fieldset{border:0;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+:is(#reset-sync,#arhiva) legend{padding:0;margin-bottom:8px;font-weight:700;font-size:14.5px;color:var(--tekst2)}
+:is(#reset-sync,#arhiva) fieldset label{position:relative;cursor:pointer}
+:is(#reset-sync,#arhiva) fieldset label input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+:is(#reset-sync,#arhiva) fieldset label>span{display:block;padding:9px 14px;border:1px solid var(--linija);border-radius:10px;font-size:14.5px;font-weight:600;color:var(--tekst2)}
+:is(#reset-sync,#arhiva) fieldset input:checked+span{border-color:var(--cijan);color:var(--cijan)}
+:is(#reset-sync,#arhiva) fieldset input:focus-visible+span{outline:2px solid var(--cijan);outline-offset:2px}
+#arhiva .ar-svi{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:700;font-size:14.5px;cursor:pointer}
+#arhiva input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(--cijan)}
+#ar-lista{list-style:none;margin:0;padding:0;max-height:38vh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--linija);border-radius:10px}
+#ar-lista li+li{border-top:1px solid var(--linija)}
+#ar-lista label{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 12px;font-size:14.5px;cursor:pointer}
+#ar-lista .ar-opis{flex:1;min-width:0;overflow-wrap:anywhere}
+#ar-lista small{display:block;color:var(--sivo);font-size:13px}
+#ar-lista .ar-km{font:13px var(--mono);color:var(--tekst2);white-space:nowrap}
+#ar-jos{margin-top:10px;min-height:44px}#ar-jos[hidden]{display:none}
+#arhiva .ar-dno{display:flex;flex-wrap:wrap;gap:10px;margin:10px -24px -24px;padding:12px 24px 16px;position:sticky;bottom:0;background:var(--karta);border-top:1px solid var(--linija)}
+#arhiva .ar-dno .pv-obrisi{margin:0;min-height:44px;flex:1 1 200px}
+#arhiva .ar-dno .pv-obrisi:disabled{opacity:.45;cursor:default}
+#arhiva .ar-status{color:var(--zelena)}
+.alati-arhiva p{margin:18px 0 10px;color:var(--tekst2);font-size:15px}
+#arhiva-otvori-mini[hidden]{display:none!important}
 #rs-dan{font:inherit;font-size:14.5px;color:var(--tekst);background:var(--bg2);border:1px solid var(--linija);border-radius:10px;padding:8px 12px;color-scheme:dark}
 html[data-tema=svetla] #rs-dan{color-scheme:light}
 #rs-rucno{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;font-size:14.5px;color:var(--tekst2);cursor:pointer}
@@ -664,7 +679,7 @@ button,.glavno{transition:background .18s ease,border-color .18s ease,color .18s
 .timeline-more:hover{background:rgba(0,229,255,.12)}
 .uvoz-mini{display:none}
 @media (max-width:1320px){#otvori-vodic .duzi{display:none}}
-@media (max-width:560px){body.ucitano .uvoz .uvoz-mini .uvoz-mini-vreme{display:none}body.ucitano .uvoz .uvoz-mini .uvoz-mini-dugme{margin-left:auto}}
+@media (max-width:560px){body.ucitano .uvoz .uvoz-mini #arhiva-otvori-mini{margin-left:0}body.ucitano .uvoz .uvoz-mini .uvoz-mini-vreme{display:none}body.ucitano .uvoz .uvoz-mini .uvoz-mini-dugme{margin-left:auto}}
 body.ucitano .uvoz{margin:8px auto 14px!important;padding:0!important;min-height:44px!important;height:44px!important;overflow:hidden!important;border:1px solid rgba(0,229,255,.16)!important;border-radius:11px!important;background:rgba(9,22,36,.86)!important;box-shadow:0 7px 20px rgba(0,0,0,.16)}
 body.ucitano .uvoz>*:not(.uvoz-mini){display:none!important}
 body.ucitano .uvoz .uvoz-mini{display:flex!important;align-items:center;gap:10px;height:44px;padding:0 13px}
@@ -1217,6 +1232,7 @@ body:not(.modul-plivanje) #poglavlja-plivanje{display:none}
       <button type="button" class="uvoz-mini-dugme samo-ext" id="lapform-sync-garmin"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg><span data-l="en">Sync Garmin</span><span data-l="sr">Sinhronizuj Garmin</span></button>
       <button type="button" class="uvoz-mini-dugme samo-ext" id="reset-otvori-mini"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg><span data-l="en">Download again</span><span data-l="sr">Ponovo preuzmi</span></button>
       <button type="button" class="uvoz-mini-dugme" id="lapform-add-file"><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-4-4 4 4 4-4"/><path d="M4 17v3h16v-3"/></svg><span data-l="en">Add files</span><span data-l="sr">Dodaj fajlove</span></button>
+      <button type="button" class="uvoz-mini-dugme samo-web" id="arhiva-otvori-mini" data-arhiva hidden><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg><span data-l="en">Delete activities</span><span data-l="sr">Obriši treninge</span></button>
     </div>
     <div class="kartica sync samo-ext">
       <h2><span data-l="en">Direct import from Garmin Connect</span><span data-l="sr">Direktan uvoz iz Garmin Connect-a</span></h2>
@@ -1596,6 +1612,10 @@ body:not(.modul-plivanje) #poglavlja-plivanje{display:none}
       <span id="alat-poruka" class="v-status" role="status" hidden></span>
     </div>
     <div class="v-traka alati-precice"><button type="button" data-poglavlje="pog-pl-popravke"><span data-l="en">Swimming fixes</span><span data-l="sr">Popravke plivanja</span></button><button type="button" data-poglavlje="pog-bc-popravke"><span data-l="en">Cycling fixes</span><span data-l="sr">Popravke bicikla</span></button><button type="button" data-poglavlje="pog-tr-popravke"><span data-l="en">Running fixes</span><span data-l="sr">Popravke trčanja</span></button></div>
+    <div class="samo-web alati-arhiva">
+      <p><span data-l="en">Delete all activities saved on this device, or only some of them.</span><span data-l="sr">Obriši sve treninge sačuvane na ovom uređaju ili samo neke od njih.</span></p>
+      <div class="v-traka"><button type="button" data-arhiva><svg class="btn-ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg> <span data-l="en">Delete activities</span><span data-l="sr">Obriši treninge</span></button></div>
+    </div>
     <hr class="alati-crta">
     <div class="v-glava">
       <h1 id="vaga-h"><span data-l="en">Scale <em>to Garmin</em></span><span data-l="sr">Vaga <em>u Garmin</em></span></h1>
@@ -1632,7 +1652,7 @@ body:not(.modul-plivanje) #poglavlja-plivanje{display:none}
       <h3><span data-l="en">Private by design</span><span data-l="sr">Privatno od starta</span></h3>
       <p><span data-l="en">No account, no install, no server. Your files are read in this browser using the official FIT SDK and never leave your device.</span><span data-l="sr">Bez naloga, instalacije i servera. Fajlovi se čitaju u ovom browseru zvaničnim FIT SDK-om i nikad ne napuštaju tvoj uređaj.</span></p>
       <p id="sacuvano-broj" hidden></p>
-      <button type="button" class="pv-obrisi" id="obrisi-aktivnosti" hidden><span data-l="en">Delete saved activities only</span><span data-l="sr">Obriši samo sačuvane aktivnosti</span></button>
+      <button type="button" class="pv-obrisi samo-web" id="obrisi-aktivnosti" data-arhiva hidden><span data-l="en">Delete activities</span><span data-l="sr">Obriši treninge</span></button>
       <button type="button" class="pv-obrisi" id="obrisi-sve"><span data-l="en">Delete all LapForm data on this device</span><span data-l="sr">Obriši sve LapForm podatke sa ovog uređaja</span></button>
       <p class="pv-status" id="obrisi-status" role="status" hidden></p>
     </div>
@@ -1671,6 +1691,23 @@ body:not(.modul-plivanje) #poglavlja-plivanje{display:none}
     <div class="dno prava"><span>© 2026 LapForm · All rights reserved</span><span class="pravno"><a href="datenschutz.html"><span data-l="en">Privacy</span><span data-l="sr">Privatnost</span></a><a href="impressum.html">Impressum</a><a href="mailto:support@lapform.app">support@lapform.app</a></span></div>
   </footer>
 </main>
+
+<dialog id="arhiva" aria-labelledby="ar-h">
+  <div class="glava"><h3 id="ar-h"><span data-l="en">Delete activities</span><span data-l="sr">Obriši treninge</span></h3><button class="dugme-mali" type="button" data-zatvori aria-label="Close">✕</button></div>
+  <div class="telo">
+    <p id="ar-prazno"><span data-l="en">No activities are saved on this device.</span><span data-l="sr">Na ovom uređaju nema sačuvanih treninga.</span></p>
+    <p class="ar-status" id="ar-status" role="status" hidden></p>
+    <div id="ar-sadrzaj">
+      <p><span data-l="en">They are deleted only in this browser, and your fixes stay. If you add the same file again, they come back.</span><span data-l="sr">Brišu se samo iz ovog browsera, a tvoje ispravke ostaju. Ako ponovo dodaš isti fajl, vraćaju se.</span></p>
+      <fieldset id="ar-sport"><legend><span data-l="en">Sport</span><span data-l="sr">Sport</span></legend></fieldset>
+      <fieldset id="ar-godina"><legend><span data-l="en">Period</span><span data-l="sr">Period</span></legend></fieldset>
+      <label class="ar-svi"><input type="checkbox" id="ar-svi"> <span id="ar-svi-tekst"></span></label>
+      <ul id="ar-lista"></ul>
+      <button type="button" class="tekst" id="ar-jos" hidden></button>
+      <div class="ar-dno"><button type="button" class="pv-obrisi" id="ar-izabrano" disabled></button><button type="button" class="pv-obrisi" id="ar-sve"></button></div>
+    </div>
+  </div>
+</dialog>
 
 <dialog id="vodic" aria-labelledby="vodic-h">
   <div class="glava"><h3 id="vodic-h"><span class="vodic-n-garmin"><span data-l="en">Get your Garmin export</span><span data-l="sr">Kako da dobiješ Garmin izvoz</span></span><span class="vodic-n-ostalo" hidden><span data-l="en">How to export your data</span><span data-l="sr">Kako da izvezem podatke</span></span></h3><button class="dugme-mali" type="button" data-zatvori>✕</button></div>
@@ -1754,6 +1791,6 @@ body:not(.modul-plivanje) #poglavlja-plivanje{display:none}
     </div>
   </div>
 </dialog>
-<script type="module" src="app.js?v=4.20.1"></script>
+<script type="module" src="app.js?v=4.21.0"></script>
 </body>
 </html>
