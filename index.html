@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#050B14">
 <link rel="icon" href="assets/lapform-ikona.svg?v=3.1.2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/lapform-ikona-180.png?v=3.1.2">
-<script src="jezik.js?v=4.21.0"></script>
+<script src="jezik.js?v=4.22.0"></script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -368,6 +368,14 @@ body.modul-vaga #uvoz-poruka{display:none}
 #bazeni-sajt summary{cursor:pointer;color:var(--sivo);font-size:14.5px;padding:4px 0}
 #bazeni-sajt details{margin-top:10px}#bazeni-sajt form>details:first-child{margin-top:0}
 #bazeni-sajt .bs-pomoc{font-size:13px;margin:4px 0 12px}
+#bazeni-sajt .bs-mapa-dugme{display:block;margin-top:10px;min-height:40px}
+#bazeni-sajt .bs-mapa canvas{display:block;max-width:100%;height:auto;margin-top:12px;border-radius:12px}
+#bazeni-sajt .bs-izvor{font-size:12px;color:var(--sivo);margin:6px 0 0}
+#bazeni-sajt .bs-mapa .bs-pomoc{margin:10px 0}
+#bazeni-sajt .bs-predlozi{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px;color:var(--sivo)}
+#bazeni-sajt .bs-predlozi button{font:inherit;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--linija);background:transparent;color:var(--tekst);cursor:pointer;text-align:left}
+#bazeni-sajt .bs-predlozi button span{color:var(--sivo);font-size:12.5px}
+#bazeni-sajt .bs-predlozi button[aria-pressed=true]{border-color:var(--cijan);color:var(--cijan)}
 #ed-pomoc.greska{color:#FCA5A5;font-weight:600}
 #editor-lista input[type=checkbox]{width:24px;height:24px}
 .ed-akcije{display:flex;flex-wrap:wrap;gap:8px}
@@ -1654,6 +1662,7 @@ body:not(.modul-plivanje) #poglavlja-plivanje{display:none}
       <p id="sacuvano-broj" hidden></p>
       <button type="button" class="pv-obrisi samo-web" id="obrisi-aktivnosti" data-arhiva hidden><span data-l="en">Delete activities</span><span data-l="sr">Obriši treninge</span></button>
       <button type="button" class="pv-obrisi" id="obrisi-sve"><span data-l="en">Delete all LapForm data on this device</span><span data-l="sr">Obriši sve LapForm podatke sa ovog uređaja</span></button>
+      <p class="bs-pomoc samo-web"><span data-l="en">This also deletes your fixes and pool names. To keep them, first use “Export fixes” in Tools.</span><span data-l="sr">Ovo briše i ispravke i imena bazena. Ako želiš da ih zadržiš, prvo u Alatima izaberi „Izvezi ispravke“.</span></p>
       <p class="pv-status" id="obrisi-status" role="status" hidden></p>
     </div>
     <div class="kartica">
@@ -1698,7 +1707,7 @@ body:not(.modul-plivanje) #poglavlja-plivanje{display:none}
     <p id="ar-prazno"><span data-l="en">No activities are saved on this device.</span><span data-l="sr">Na ovom uređaju nema sačuvanih treninga.</span></p>
     <p class="ar-status" id="ar-status" role="status" hidden></p>
     <div id="ar-sadrzaj">
-      <p><span data-l="en">They are deleted only in this browser, and your fixes stay. If you add the same file again, they come back.</span><span data-l="sr">Brišu se samo iz ovog browsera, a tvoje ispravke ostaju. Ako ponovo dodaš isti fajl, vraćaju se.</span></p>
+      <p><span data-l="en">They are deleted only in this browser. Your fixes and pool names stay. If you add the same file again, they come back.</span><span data-l="sr">Brišu se samo iz ovog browsera, a tvoje ispravke i imena bazena ostaju. Ako ponovo dodaš isti fajl, vraćaju se.</span></p>
       <fieldset id="ar-sport"><legend><span data-l="en">Sport</span><span data-l="sr">Sport</span></legend></fieldset>
       <fieldset id="ar-godina"><legend><span data-l="en">Period</span><span data-l="sr">Period</span></legend></fieldset>
       <label class="ar-svi"><input type="checkbox" id="ar-svi"> <span id="ar-svi-tekst"></span></label>
@@ -1791,6 +1800,6 @@ body:not(.modul-plivanje) #poglavlja-plivanje{display:none}
     </div>
   </div>
 </dialog>
-<script type="module" src="app.js?v=4.21.0"></script>
+<script type="module" src="app.js?v=4.22.0"></script>
 </body>
 </html>
